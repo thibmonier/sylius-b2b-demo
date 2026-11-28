@@ -15,7 +15,11 @@ final class SymfonyVersionTest extends TestCase
 {
     public function testTheKernelRunsOnSymfony82OrLater(): void
     {
-        self::assertTrue(version_compare(Kernel::VERSION, '8.2.0', '>='), \sprintf('Symfony %s is installed, 8.2.0 or later is expected.', Kernel::VERSION));
+        // Read through reflection: PHPStan folds Kernel::VERSION to the installed version and flags the assertion as constant.
+        $version = (new \ReflectionClassConstant(Kernel::class, 'VERSION'))->getValue();
+        self::assertIsString($version);
+
+        self::assertTrue(version_compare($version, '8.2.0', '>='), \sprintf('Symfony %s is installed, 8.2.0 or later is expected.', $version));
     }
 
     public function testTheInstalledFrameworkBundleIsSymfony82OrLater(): void
