@@ -45,7 +45,7 @@ final class PlatformHealthSettingsTest extends TestCase
         $line = $this->crontabLine('tmonier:health:record');
 
         self::assertSame(1, preg_match('#^(\d+) \* \* \* \*#', $line, $match), $line);
-        self::assertNotContains((int) $match[1], [0, 15, 20, 25, 30, 35, 40, 42, 44, 45, 46, 48, 50, 55], 'The minute must not fall on another task of the crontab.');
+        self::assertNotContains((int) ($match[1] ?? -1), [0, 15, 20, 25, 30, 35, 40, 42, 44, 45, 46, 48, 50, 55], 'The minute must not fall on another task of the crontab.');
     }
 
     public function testTheAsyncTransportSendsItsFailedMessagesToADoctrineFailureTransport(): void

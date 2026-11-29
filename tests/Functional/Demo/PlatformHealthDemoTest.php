@@ -250,6 +250,8 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
     private function resultsAfterARecord(): Crawler
     {
         $this->record();
+        // The client of the next request boots its own kernel; the database keeps what the command wrote.
+        self::ensureKernelShutdown();
         $client = $this->sophieClient();
 
         return $this->results($client, $client->request('GET', self::URL));
