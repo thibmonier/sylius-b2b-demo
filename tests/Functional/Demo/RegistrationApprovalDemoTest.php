@@ -219,8 +219,10 @@ final class RegistrationApprovalDemoTest extends DemoAdminWebTestCase
         self::assertCount(1, $row, 'the pending registration is listed');
         $token = (string) $row->filter(\sprintf('[data-test-tmonier-%s] input[name="_csrf_token"]', $decision))->attr('value');
 
+        // Symfony 8.2 keeps the messages of the earlier requests (the welcome email of the registration): keep only those of the decision.
+        $alreadySent = \count($this->getMailerMessages());
         $client->request('POST', \sprintf('/admin/registration-approvals/%d/%s', $this->intValue('SELECT id FROM sylius_customer WHERE email = ?', [$email]), $decision), ['_csrf_token' => $token, 'reason' => $reason]);
-        $mails = $this->getMailerMessages();
+        $mails = \array_slice($this->getMailerMessages(), $alreadySent);
         self::assertResponseRedirects('/admin/registration-approvals');
 
         return $mails;
