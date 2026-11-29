@@ -214,13 +214,15 @@ jobs:
             # The files of the shard, split by weight (tests/ci-test-weights.json): phpunit.shard.xml.
             # Each shard writes its coverage in PHP format (merged by the `tests` job) and a JUnit log (durations per file).
             # --colors=never: the summaries below read the output as text
+            # --log-events-text: the events of the shard, where each deprecation names who triggered it (US-325, read by
+            # bin/ci-deprecation-report in the `tests` job)
             - name: PHPUnit with coverage (shard ${{ matrix.shard }}/4)
               env:
                   SHARD: ${{ matrix.shard }}
               run: |
-                  mkdir -p build/cov build/junit
+                  mkdir -p build/cov build/junit build/events
                   php bin/ci-test-shard --shard="$SHARD" --of="$SHARDS"
-                  vendor/bin/phpunit -c phpunit.shard.xml --colors=never --coverage-php "build/cov/shard-${SHARD}.cov" --log-junit "build/junit/shard-${SHARD}.xml"
+                  vendor/bin/phpunit -c phpunit.shard.xml --colors=never --coverage-php "build/cov/shard-${SHARD}.cov" --log-junit "build/junit/shard-${SHARD}.xml" --log-events-text "build/events/shard-${SHARD}.txt"
 
             # Durations of the slowest test files of the shard, even when a test failed (T-323-01).
             - name: Slowest test files of the shard
@@ -294,6 +296,15 @@ jobs:
                   {
                     echo "### Slowest test files (20)"
                     php bin/ci-test-report slowest --top=20 shards/junit/*.xml
+                  } >> "$GITHUB_STEP_SUMMARY"
+
+            # US-325: the deprecations of the four shards, the ones of the dependencies apart from the ones of the demo.
+            # Informative: no threshold, the number is read at each Symfony upgrade.
+            - name: Deprecations (dependencies and demo)
+              run: |
+                  {
+                    echo "### Deprecations: dependencies and demo"
+                    php bin/ci-deprecation-report shards/events/*.txt
                   } >> "$GITHUB_STEP_SUMMARY"
 
             # No test lost (US-323): the shards ran exactly the tests of the full suite, file by file. A test file that no

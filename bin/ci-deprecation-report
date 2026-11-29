@@ -3,4 +3,72 @@
 
 declare(strict_types=1);
 
-// US-325 (T-325-03): stub, the report is written by the commit that turns the test green.
+/*
+ * US-325 (T-325-03): counts the deprecations of the PHPUnit shards of the CI, the ones that come from the dependencies
+ * apart from the ones that come from the demo. Reads the event logs written by `phpunit --log-events-text`, one per shard.
+ *
+ *   php bin/ci-deprecation-report EVENTS...    # Markdown table: one row per log, then the total
+ *
+ * Each "Test Triggered Deprecation" and "Test Triggered PHP Deprecation" event names who triggered it ("issue triggered
+ * by <caller> calling into <callee>"). It is a demo one when the caller or the callee is first-party code or test code
+ * (the demo calls a deprecated API, or a deprecated API of the demo is called), and when PHPUnit cannot tell (unknown);
+ * otherwise a dependency calls into a dependency or into PHP. A test that is rerun, or a deprecation triggered by many
+ * tests, is counted once per log, as the PHPUnit summary does (file, line and message); the logs are added up, so a
+ * deprecation seen by 4 shards counts 4 times, as in the figure of US-324.
+ *
+ * Informative only: it never fails on a number of deprecations. Exit codes: 0 done, 2 usage error or unreadable log.
+ */
+
+const USAGE = "usage: php bin/ci-deprecation-report EVENTS...\n";
+const HEADER = '/^Test Triggered (?:PHP )?Deprecation \((.*)\) in (.+:\d+)$/';
+
+function fail(string $message): never
+{
+    fwrite(STDERR, $message . "\n");
+    exit(2);
+}
+
+function isFromTheDemo(string $details): bool
+{
+    if (1 !== preg_match('/issue triggered by (.+) calling into (.+?)(?:, [a-z ]+)*$/', $details, $match)) {
+        return true;
+    }
+
+    return 1 === preg_match('/first-party code|test code/', $match[1] . ' ' . $match[2]);
+}
+
+/**
+ * @return array{dependencies: int, demo: int}
+ */
+function count_deprecations(string $log): array
+{
+    $content = is_file($log) ? file_get_contents($log) : false;
+    if (false === $content) {
+        fail("Unreadable event log: $log");
+    }
+    $seen = [];
+    $lines = explode("\n", $content);
+    foreach ($lines as $index => $line) {
+        if (1 === preg_match(HEADER, $line, $header)) {
+            $seen[$header[2] . ' ' . ($lines[$index + 1] ?? '')] = isFromTheDemo($header[1]);
+        }
+    }
+    $demo = count(array_filter($seen));
+
+    return ['dependencies' => count($seen) - $demo, 'demo' => $demo];
+}
+
+$logs = array_slice($_SERVER['argv'] ?? [], 1);
+if ([] === $logs || [] !== array_filter($logs, static fn (string $log): bool => str_starts_with($log, '--'))) {
+    fail(USAGE);
+}
+
+$total = ['dependencies' => 0, 'demo' => 0];
+echo "| Log | Dependencies | Demo | Total |\n|---|---|---|---|\n";
+foreach ($logs as $log) {
+    $figures = count_deprecations($log);
+    printf("| `%s` | %d | %d | %d |\n", basename($log), $figures['dependencies'], $figures['demo'], array_sum($figures));
+    $total['dependencies'] += $figures['dependencies'];
+    $total['demo'] += $figures['demo'];
+}
+printf("| **Total** | %d | %d | %d |\n", $total['dependencies'], $total['demo'], array_sum($total));
