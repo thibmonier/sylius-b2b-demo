@@ -6,6 +6,7 @@ namespace App\Demo\Http;
 
 use App\Demo\Webhook\DemoWebhookTarget;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,6 +32,7 @@ final readonly class DemoGateListener
         private DemoConfigurationGuard $guard,
         private InternalRequestToken $internalToken,
         private VisitorIpResolver $visitors,
+        #[Target('demo_gate')]
         private RateLimiterFactoryInterface $demoGateLimiter,
         #[Autowire(param: 'demo.mode')]
         private bool $demoMode,

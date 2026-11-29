@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-11-29T11:17:58Z",
+    "generated_at": "2026-11-29T17:01:31Z",
     "plugins": {
         "sylius-admin-order-creation-plugin": {
             "version": {
@@ -186,8 +186,8 @@
                 "checked_at": "2026-11-29"
             },
             "ci": {
-                "value": "failure",
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/46126198673",
+                "value": "success",
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/46275526044",
                 "checked_at": "2026-11-29"
             },
             "phpstan": {
@@ -201,13 +201,13 @@
                 "checked_at": "2026-11-29"
             },
             "tests": {
-                "value": 67,
+                "value": 68,
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/main/tests",
                 "checked_at": "2026-11-29"
             },
             "coverage": {
-                "value": 89.79,
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/140921976424",
+                "value": 89.8,
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/141386463256",
                 "checked_at": "2026-11-29"
             }
         },
@@ -1395,7 +1395,7 @@
     "delivery": {
         "ci": {
             "value": "success",
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/46249981313",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/46271867120",
             "checked_at": "2026-11-29"
         },
         "phpstan": {
@@ -1424,13 +1424,13 @@
             "checked_at": "2026-11-29"
         },
         "tests": {
-            "value": 368,
+            "value": 370,
             "source": "https://github.com/thibmonier/sylius-b2b-demo/tree/main/tests",
             "checked_at": "2026-11-29"
         },
         "coverage": {
             "value": 93.16,
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/141307582578",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/141376237981",
             "checked_at": "2026-11-29"
         }
     }

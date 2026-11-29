@@ -8,6 +8,7 @@ use App\Demo\Webhook\DemoWebhookTarget;
 use App\Demo\Webhook\ReceivedWebhookStore;
 use App\Entity\Webhook\ReceivedWebhook;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,6 +33,7 @@ final readonly class WebhookReceiverController
         private WebhookSigner $signer,
         private DemoWebhookTarget $target,
         private ReceivedWebhookStore $store,
+        #[Target('demo_webhook_receiver')]
         private RateLimiterFactoryInterface $demoWebhookReceiverLimiter,
     ) {
     }
