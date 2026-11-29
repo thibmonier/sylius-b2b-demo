@@ -1121,14 +1121,14 @@ sprints:
     capacity_points: 15
     goal: "Le plugin de santé garde trente jours d'historique et montre si une sonde empire, la démo passe en Symfony 8.2 avant la fin de support de 8.1, et sa CI rend son verdict en moins de 10 minutes."
     stories:
-      - {id: US-309, title: "Historique : instantané périodique, frise par sonde sur 30 jours, purge configurable", points: 5, status: review}  # T-309-01..05 ; plugin de santé, release v0.7.0, puis démo en ^0.7 ; décisions de Thibaut du 2026-11-28 : commande et cron, statut seul, frise par jour, 30 jours
+      - {id: US-309, title: "Historique : instantané périodique, frise par sonde sur 30 jours, purge configurable", points: 5, status: done}  # T-309-01..05 ; plugin de santé, release v0.7.0, puis démo en ^0.7 ; décisions de Thibaut du 2026-11-28 : commande et cron, statut seul, frise par jour, 30 jours
       - {id: US-324, title: "Démo en Symfony 8.2 avant la fin de support de Symfony 8.1", points: 3, status: done}  # T-324-01..03 ; après US-323 ; fiche écrite à la planification
       - {id: US-323, title: "Dette : le job Quality and smoke tests de la CI de la démo dure 20 minutes", points: 3, status: done}  # T-323-01..04 ; première PR de la démo du sprint
     sprint_tasks:
       - {id: T-TECH-61-01, title: "Sprint 60 clos (ROTI 5, A-60 approuvées), current_sprint 61, sprint 61 planifié, fiches US-309 et US-324", type: OPS, hours: 1.5, status: done}
       - {id: T-TECH-61-02, title: "A-60-1 et A-60-2 : règles 38 et 39 de la consigne des workers", type: DOC, hours: 0.5, status: done}  # écrites à la planification le 2026-11-28
-      - {id: T-TECH-61-03, title: "A-60-3 : enquête bornée à 1 h sur l'erreur de segmentation de sylius-php:8.5-alpine pendant les fixtures de la démo", type: TEST, hours: 1, status: to-do}
-      - {id: T-TECH-61-04, title: "Dernière tâche : compat-refresh puis proof-refresh relus ; CI de main suivie ; relevé tmonier:health:check après déploiement, symfony_version ok et frise visible", type: OPS, hours: 1.5, status: to-do}
+      - {id: T-TECH-61-03, title: "A-60-3 : enquête bornée à 1 h sur l'erreur de segmentation de sylius-php:8.5-alpine pendant les fixtures de la démo", type: TEST, hours: 1, status: done}  # 2026-11-29 : segfault non reproduit (fixtures, 3 resets, 512 Mo), limite et conduite écrites dans docs/tests-locaux.md
+      - {id: T-TECH-61-04, title: "Dernière tâche : compat-refresh puis proof-refresh relus ; CI de main suivie ; relevé tmonier:health:check après déploiement, symfony_version ok et frise visible", type: OPS, hours: 1.5, status: done}  # 2026-11-29 : déploiement 92722a06 de 3f74520, 23 lignes au relevé de 12:10, heartbeat ok, frise vue
       - {id: T-309-01, title: "Entité HealthRecord, table, migration du plugin, history.retention_days, tests rouges du tableau de cas", type: DB, hours: 3, status: done}
       - {id: T-309-02, title: "Commande tmonier:health:record : mesure sans cache, une ligne par sonde, purge, bornes J-30 et J-31", type: BE, hours: 3, status: done}
       - {id: T-309-03, title: "Frise de 30 cases sous chaque sonde, pire statut du jour, aucun relevé, texte par case, sans JavaScript", type: FE-WEB, hours: 4, status: done}
@@ -1167,7 +1167,7 @@ backlog:
   - {id: US-306, title: "Sondes des plugins de conformité : gpsr, digital-product-passport, withdrawal", points: 3, status: backlog}  # EPIC-22, Should ; sprint 61
   - {id: US-307, title: "Commande tmonier:health:check : sortie texte ou JSON, code de sortie 0/1/2, filtres --category et --only", points: 3, status: done}  # sprint 59 (planifié le 2026-11-26) ; EPIC-23, Must ; sprint 60
   - {id: US-308, title: "Point d'entrée HTTP JSON protégé par jeton, deux niveaux de détail, limitation de débit", points: 5, status: done}  # sprint 60 (planifié le 2026-11-27) ; fiche écrite ; EPIC-23, Must ; sprint 60 ; généralise le /healthz manuel de la démo (US-049) ; touche .railway/railway.ts, à arbitrer
-  - {id: US-309, title: "Historique : instantané périodique, frise par sonde sur 30 jours, purge configurable", points: 5, status: review}  # EPIC-23, Must (passée de Should à Must par l'arbitrage de Thibaut du 2026-11-22) ; sprint 61
+  - {id: US-309, title: "Historique : instantané périodique, frise par sonde sur 30 jours, purge configurable", points: 5, status: done}  # EPIC-23, Must (passée de Should à Must par l'arbitrage de Thibaut du 2026-11-22) ; sprint 61
   - {id: US-310, title: "Alertes à la transition d'état : message Messenger, courriel et webhook sortant, temporisation anti-faux-positif", points: 5, status: backlog}  # EPIC-23, Should ; sprint 61 ; les deux canaux retenus (arbitrage du 2026-11-22) ; dépend d'US-309
   - {id: US-311, title: "Export du rapport de santé : page imprimable et JSON daté pour une revue d'exploitation", points: 3, status: backlog}  # EPIC-23, Could ; non planifiée
   - {id: US-312, title: "Santé de la plateforme : page Preuve technique, fixtures produisant une alerte volontaire, capture et post d'annonce", points: 3, status: backlog}  # EPIC-23, Should ; sprint 61 ; EPIC-13 pour le post

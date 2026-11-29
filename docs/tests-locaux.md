@@ -40,6 +40,28 @@ docker run --rm -v "$PWD":/app -w /app \
 - **Les plugins sur l'hôte** : `bin/compat-refresh`, `bin/proof-refresh` et `bin/proof-check` ont besoin de `gh` et tournent avec le PHP de l'hôte.
 - **Durées mesurées** sur une copie neuve, avec les images déjà téléchargées : `composer install` 5 min 45 s, `yarn install && yarn build` 1 min 40 s, `bin/run-tests` sur `CartPageTest` 4 min. Cette dernière durée comprend la création, les migrations et les fixtures de la base.
 
+## Erreur de segmentation de `sylius-php:8.5-alpine` aux fixtures (A-60-3)
+
+Constat du sprint 60 : pendant la préparation du vert de #246, l'image `ghcr.io/sylius/sylius-php:8.5-alpine` a planté (erreur de segmentation) au chargement des fixtures, et Docker (OrbStack) s'était bloqué peu avant puis rétabli. Enquête bornée à 1 h le 2026-11-29 (OrbStack, 10 CPU, 16 Go, PHP de l'image avec `opcache.enable_cli=On` et JIT désactivé par défaut, `zend.max_allowed_stack_size=0`).
+
+**Non reproduit.** Tout est passé, dans l'image `8.5-alpine`, contre le MySQL de `compose.yaml` :
+
+| Essai | Résultat |
+|---|---|
+| `cache:clear`, migrations, `sylius:fixtures:load demo` sur base neuve (`memory_limit=-1`) | code 0, 158 s |
+| `bin/run-tests tests/Functional/Demo/PlatformHealthDemoTest.php` (14 tests) | code 0, 98 s |
+| `DEMO_MODE=1 app:demo:reset`, 3 passes d'affilée | code 0 à chaque passe, 34 à 54 s |
+| `sylius:fixtures:load demo` avec `--memory=512m --memory-swap=512m` sur le conteneur | code 0, 28 s (pas de mort par manque de mémoire) |
+
+Les pistes `-d opcache.enable_cli=0`, `-d opcache.jit=off`, `USE_ZEND_ALLOC=0`, `8.4-alpine` et `8.5` Debian n'ont pas été jouées : sans plantage à contourner, elles ne départageraient rien.
+
+**Cause probable (non démontrée).** Un plantage ponctuel de l'environnement Docker, pas du code de la démo : le blocage d'OrbStack du même sprint, le même jour, va dans ce sens, et six chargements complets de la suite `demo` n'ont rien produit. Aucune trace (`core`, `dmesg`) n'avait été gardée, donc rien ne permet d'incriminer musl, l'opcache ou la pile PHP.
+
+**Limite et conduite à tenir.**
+
+- Un code de sortie **139** (ou « Segmentation fault ») pendant les fixtures dans Docker : relancer une fois la même commande ; si Docker répond mal (`docker ps` lent), redémarrer OrbStack puis relancer. Sans cela, ne pas creuser : la CI fait foi pour le vert.
+- Si le plantage revient de façon répétée, garder avant tout la commande exacte, l'étape (nom de la fixture affichée en dernier par `Running fixture "…"`), le code de sortie et `docker info` (mémoire allouée), puis essayer dans cet ordre `php -d opcache.enable_cli=0`, `USE_ZEND_ALLOC=0`, l'image `8.4-alpine`. Pour une trace : `apk add gdb` dans le conteneur lancé avec `--cap-add=SYS_PTRACE`, puis `gdb -batch -ex run -ex bt --args php bin/console sylius:fixtures:load demo -n`.
+
 ## Une commande
 
 ```bash

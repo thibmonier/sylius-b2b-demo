@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-11-29T09:17:17Z",
+    "generated_at": "2026-11-29T11:17:58Z",
     "plugins": {
         "sylius-admin-order-creation-plugin": {
             "version": {
@@ -1395,7 +1395,7 @@
     "delivery": {
         "ci": {
             "value": "success",
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/46244715411",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/46249981313",
             "checked_at": "2026-11-29"
         },
         "phpstan": {
@@ -1430,7 +1430,7 @@
         },
         "coverage": {
             "value": 93.16,
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/141290683662",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/141307582578",
             "checked_at": "2026-11-29"
         }
     }
