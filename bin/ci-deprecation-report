@@ -1,0 +1,6 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// US-325 (T-325-03): stub, the report is written by the commit that turns the test green.
