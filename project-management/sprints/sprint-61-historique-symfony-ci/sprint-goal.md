@@ -35,6 +35,7 @@ Arbitrages de Thibaut, le 2026-11-28 :
 | 2026-11-29 | Recette Flex `symfony/security-csrf` 8.2 écartée : la démo configure déjà les identifiants CSRF (`demo_framework.yaml`) et la déconnexion sans état n'est couverte par aucun test | Thibaut |
 | 2026-11-29 | Dépréciations venues des dépendances (`sylius/resource-bundle`, `api-platform/metadata`) inscrites au backlog : [US-325](../../backlog/user-stories/US-325.md) | Thibaut |
 | 2026-11-29 | Test instable de `sylius-b2b-mcp-plugin` inscrit au backlog : [US-326](../../backlog/user-stories/US-326.md). Le run planifié 46126198673 sur `main` (bb53950) a échoué sous postgres:17, les fixtures tirent un e-mail en double (contrainte `uniq_7e82d5e6e7927c74`), même SHA vert la veille | Thibaut |
+| 2026-11-29 | Redéploiement de la démo sur `3f74520` après l'échec passager de la construction (archive du plugin de santé v0.7.0 illisible) ; décisions de #252 confirmées : table d'historique exclue de la remise à zéro, US-323 et US-324 en done, rétention par défaut de 30 jours | Thibaut |
 
 ## Découpage
 
