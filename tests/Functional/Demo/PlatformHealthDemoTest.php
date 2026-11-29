@@ -13,7 +13,9 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**
@@ -28,6 +30,12 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
     private const URL = '/admin/platform-health';
 
     private const ROLE = 'ROLE_PLATFORM_HEALTH_VIEW';
+
+    private const RECORD_COMMAND = 'tmonier:health:record';
+
+    private const RECORD_TABLE = 'tmonier_platform_health_record';
+
+    private bool $recorded = false;
 
     /**
      * The probes of the plugin (v0.4) by category, all measured on the demo, the two of the demo itself (US-321) and
@@ -65,6 +73,16 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             'trade_credit.stale_reservations',
         ],
     ];
+
+    protected function tearDown(): void
+    {
+        if ($this->recorded) {
+            $this->db()->executeStatement('DELETE FROM ' . self::RECORD_TABLE);
+            $this->recorded = false;
+        }
+
+        parent::tearDown();
+    }
 
     public function testEveryPublicAdminAccountOfTheCatalogueCarriesTheRoleAfterTheFixturesLoad(): void
     {
@@ -126,6 +144,40 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
         self::assertTrue($connection->createSchemaManager()->tablesExist(['tmonier_platform_health_heartbeat']));
     }
 
+    public function testThePluginMigrationCreatedTheHistoryTable(): void
+    {
+        self::bootKernel();
+
+        self::assertTrue($this->db()->createSchemaManager()->tablesExist([self::RECORD_TABLE]));
+    }
+
+    public function testTheHistoryCommandOfThePluginIsRegistered(): void
+    {
+        self::assertTrue((new Application(self::bootKernel()))->has(self::RECORD_COMMAND));
+    }
+
+    public function testTheHistoryCommandSucceedsOnTheDemo(): void
+    {
+        self::assertSame(0, $this->record()->getStatusCode());
+    }
+
+    public function testEveryProbeHasItsStripAfterARecord(): void
+    {
+        self::assertCount(23, $this->resultsAfterARecord()->filter('[data-test-health-history]'));
+    }
+
+    public function testEveryStripShowsThirtyDays(): void
+    {
+        self::assertCount(23 * 30, $this->resultsAfterARecord()->filter('[data-test-health-history-day]'));
+    }
+
+    public function testOnlyTheDayOfTheRecordIsMeasuredInEveryStrip(): void
+    {
+        $measured = $this->resultsAfterARecord()->filter('[data-test-health-history-day]:not([data-test-health-history-status="none"])');
+
+        self::assertCount(23, $measured);
+    }
+
     public function testEveryWatchedTableIsATableOfTheDemo(): void
     {
         self::bootKernel();
@@ -182,6 +234,25 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
         $this->postToComponent($client, $rendered, 'refresh');
         self::assertResponseIsSuccessful('The refresh of the component is read-only: the guard of the demo must let it through.');
         self::assertStringContainsString('data-test-health-category="environment"', (string) $client->getResponse()->getContent());
+    }
+
+    private function record(): CommandTester
+    {
+        $application = new Application(self::bootKernel());
+        self::assertTrue($application->has(self::RECORD_COMMAND), 'The health plugin must provide ' . self::RECORD_COMMAND . '.');
+        $this->recorded = true;
+        $tester = new CommandTester($application->find(self::RECORD_COMMAND));
+        $tester->execute([]);
+
+        return $tester;
+    }
+
+    private function resultsAfterARecord(): Crawler
+    {
+        $this->record();
+        $client = $this->sophieClient();
+
+        return $this->results($client, $client->request('GET', self::URL));
     }
 
     /**

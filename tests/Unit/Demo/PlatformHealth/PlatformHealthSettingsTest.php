@@ -18,14 +18,34 @@ final class PlatformHealthSettingsTest extends TestCase
 {
     private const HEARTBEAT_TABLE = 'tmonier_platform_health_heartbeat';
 
+    private const RECORD_TABLE = 'tmonier_platform_health_record';
+
     public function testEveryCommandOfTheCrontabHasAHeartbeatAtTheRhythmOfItsFastestCron(): void
     {
         self::assertSame($this->crontabRhythms(), $this->heartbeats());
     }
 
-    public function testTheCrontabRunsSixteenCommands(): void
+    public function testTheCrontabRunsSeventeenCommands(): void
     {
-        self::assertCount(16, $this->crontabRhythms());
+        self::assertCount(17, $this->crontabRhythms());
+    }
+
+    public function testTheHistoryOfTheChecksIsRecordedEveryHour(): void
+    {
+        self::assertSame('1h', $this->crontabRhythms()['tmonier:health:record'] ?? null);
+    }
+
+    public function testTheHistoryOfTheChecksHasAHourlyHeartbeat(): void
+    {
+        self::assertSame('1h', $this->heartbeats()['tmonier:health:record'] ?? null);
+    }
+
+    public function testTheHistoryRecordIsNotScheduledInTheBusyNightSlots(): void
+    {
+        $line = $this->crontabLine('tmonier:health:record');
+
+        self::assertSame(1, preg_match('#^(\d+) \* \* \* \*#', $line, $match), $line);
+        self::assertNotContains((int) $match[1], [0, 15, 20, 25, 30, 35, 40, 42, 44, 45, 46, 48, 50, 55], 'The minute must not fall on another task of the crontab.');
     }
 
     public function testTheAsyncTransportSendsItsFailedMessagesToADoctrineFailureTransport(): void
@@ -47,11 +67,11 @@ final class PlatformHealthSettingsTest extends TestCase
         self::assertSame(['async' => 'in-memory://', 'failed' => 'in-memory://'], $transports);
     }
 
-    public function testTheNightlyResetKeepsTheHeartbeats(): void
+    public function testTheNightlyResetKeepsTheHeartbeatsAndTheHistory(): void
     {
         $purger = Typed::find($this->yaml('config/packages/demo_fixtures.yaml'), 'sylius_fixtures', 'suites', 'demo', 'listeners', 'orm_purger');
 
-        self::assertSame([self::HEARTBEAT_TABLE], Typed::find($purger, 'options', 'exclude'));
+        self::assertSame([self::HEARTBEAT_TABLE, self::RECORD_TABLE], Typed::find($purger, 'options', 'exclude'));
     }
 
     public function testTheTablesKeptSmallByAPurgeAreWatched(): void
@@ -128,6 +148,16 @@ final class PlatformHealthSettingsTest extends TestCase
         return $rhythms;
     }
 
+    private function crontabLine(string $command): string
+    {
+        foreach (file($this->path('docker/crontab'), \FILE_IGNORE_NEW_LINES | \FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+            if (!str_starts_with($line, '#') && str_contains($line, '/app/bin/console ' . $command . ' ')) {
+                return $line;
+            }
+        }
+        self::fail('No cron line for ' . $command);
+    }
+
     private function rhythm(string $schedule): string
     {
         if ('* * * * *' === $schedule) {
@@ -136,6 +166,9 @@ final class PlatformHealthSettingsTest extends TestCase
         if (1 === preg_match('#^\*/(\d+) \* \* \* \*$#', $schedule, $match)) {
             return $match[1] . 'm';
         }
+        if (1 === preg_match('#^\d+ \* \* \* \*$#', $schedule)) {
+            return '1h';
+        }
         self::assertSame(1, preg_match('#^\d+ \d+ \* \* \*$#', $schedule), 'Schedule without a known rhythm: ' . $schedule);
 
         return '1d';
@@ -143,7 +176,7 @@ final class PlatformHealthSettingsTest extends TestCase
 
     private function seconds(string $rhythm): int
     {
-        return (int) $rhythm * ['m' => 60, 'd' => 86400][substr($rhythm, -1)];
+        return (int) $rhythm * ['m' => 60, 'h' => 3600, 'd' => 86400][substr($rhythm, -1)];
     }
 
     /** @return array<string, string> */
