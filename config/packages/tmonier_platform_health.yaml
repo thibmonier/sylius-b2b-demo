@@ -42,6 +42,7 @@ tmonier_sylius_platform_health:
             'tmonier:b2b-mcp:purge': '1d'
             'tmonier:admin-order:purge-drafts': '1d'
             'app:demo:reset': '1d'
+            'tmonier:health:record': '1h'
             'sylius:remove-expired-carts': '1d'
             'sylius:cancel-unpaid-orders': '1d'
 

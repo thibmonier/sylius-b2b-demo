@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d59eb0ed0de5dad813a412cc0414b386",
+    "content-hash": "412f09670ed68f356f26f037a35fba26",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -18651,16 +18651,16 @@
         },
         {
             "name": "tmonier/sylius-platform-health-plugin",
-            "version": "v0.6.0",
+            "version": "v0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-platform-health-plugin.git",
-                "reference": "4a4c9e3a347c85a8a731466b2520921353336798"
+                "reference": "0796999f84adf35fbb15c4f10ac54beb392e3a2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-platform-health-plugin/zipball/4a4c9e3a347c85a8a731466b2520921353336798",
-                "reference": "4a4c9e3a347c85a8a731466b2520921353336798",
+                "url": "https://api.github.com/repos/thibmonier/sylius-platform-health-plugin/zipball/0796999f84adf35fbb15c4f10ac54beb392e3a2e",
+                "reference": "0796999f84adf35fbb15c4f10ac54beb392e3a2e",
                 "shasum": ""
             },
             "require": {
@@ -18733,9 +18733,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-platform-health-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/tree/v0.6.0"
+                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/tree/v0.7.0"
             },
-            "time": "2026-11-28T08:56:54+00:00"
+            "time": "2026-11-29T08:53:35+00:00"
         },
         {
             "name": "tmonier/sylius-punchout-cxml-plugin",

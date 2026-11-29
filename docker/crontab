@@ -38,8 +38,14 @@ CRON_TZ=Europe/Paris
 # Nightly demo reset (US-012, US-033) at 03:00 Paris time — full purge + fixture reload (one transaction) + cache
 # warm-up. No redirection: supercronic forwards the stdout (DEMO_RESET_OK) and the stderr (DEMO_RESET_FAILED) of the
 # job to the container logs, where Railway shows them, and logs the non-zero exit code. It ends well before the
-# 04:xx tasks and the 03:xx slot is empty.
+# 04:xx tasks; the only other task of the 03:xx slot is the hourly health record at :10, below (a probe read during
+# the reset is recorded as it measures, and the history table is kept by the reset).
 0 3 * * * php -d memory_limit=1G /app/bin/console app:demo:reset --no-interaction
+
+# Platform health history (US-309): one row per probe and per hour, the status only, then the purge beyond 30 days
+# (tmonier_sylius_platform_health.history.retention_days). Minute 10: after the 03:00 reset, before the 04:15 tasks, and on
+# no slot of the table above. The command measures without the cache of the page and exits 0 even when a probe throws.
+10 * * * * php /app/bin/console tmonier:health:record --no-interaction
 
 # Sylius core
 50 4 * * * php /app/bin/console sylius:remove-expired-carts --no-interaction

@@ -31,6 +31,10 @@ Arbitrages de Thibaut, le 2026-11-28 :
 
 | Date | Décision | Par |
 |------|----------|-----|
+| 2026-11-28 | Borne J-30 de la purge d'historique acceptée telle qu'implémentée : coupure à l'instant exact `now - retention_days` | Thibaut |
+| 2026-11-29 | Recette Flex `symfony/security-csrf` 8.2 écartée : la démo configure déjà les identifiants CSRF (`demo_framework.yaml`) et la déconnexion sans état n'est couverte par aucun test | Thibaut |
+| 2026-11-29 | Dépréciations venues des dépendances (`sylius/resource-bundle`, `api-platform/metadata`) inscrites au backlog : [US-325](../../backlog/user-stories/US-325.md) | Thibaut |
+| 2026-11-29 | Test instable de `sylius-b2b-mcp-plugin` inscrit au backlog : [US-326](../../backlog/user-stories/US-326.md). Le run planifié 46126198673 sur `main` (bb53950) a échoué sous postgres:17, les fixtures tirent un e-mail en double (contrainte `uniq_7e82d5e6e7927c74`), même SHA vert la veille | Thibaut |
 
 ## Découpage
 

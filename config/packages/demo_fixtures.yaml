@@ -7,8 +7,9 @@ sylius_fixtures:
                 orm_purger:
                     # T-TECH-58-03: the heartbeats of the scheduled tasks describe the installation, not the demo data;
                     # purging them every night would show every daily command as "no heartbeat yet" until it runs.
+                    # US-309: same for the history of the checks, a strip of 30 days that the reset must not empty at 03:00.
                     options:
-                        exclude: ['tmonier_platform_health_heartbeat']
+                        exclude: ['tmonier_platform_health_heartbeat', 'tmonier_platform_health_record']
                 logger: ~
                 # US-048: end-of-load marker, written after the last fixture (read by docker/entrypoint.sh).
                 demo_load_marker: ~
