@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Demo\Http;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,6 +25,7 @@ final readonly class ShopRateLimitListener
     public function __construct(
         private VisitorIpResolver $visitors,
         private InternalRequestToken $internalToken,
+        #[Target('demo_shop')]
         private RateLimiterFactoryInterface $demoShopLimiter,
         #[Autowire(param: 'demo.mode')]
         private bool $demoMode,

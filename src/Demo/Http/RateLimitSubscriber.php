@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Demo\Http;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -56,17 +57,29 @@ final readonly class RateLimitSubscriber
 
     public function __construct(
         private VisitorIpResolver $visitors,
+        #[Target('demo_login')]
         private RateLimiterFactoryInterface $demoLoginLimiter,
+        #[Target('demo_public')]
         private RateLimiterFactoryInterface $demoPublicLimiter,
+        #[Target('demo_forms')]
         private RateLimiterFactoryInterface $demoFormsLimiter,
+        #[Target('demo_punchout_start')]
         private RateLimiterFactoryInterface $demoPunchoutStartLimiter,
+        #[Target('demo_punchout_order')]
         private RateLimiterFactoryInterface $demoPunchoutOrderLimiter,
+        #[Target('demo_punchout_oci_return')]
         private RateLimiterFactoryInterface $demoPunchoutOciReturnLimiter,
+        #[Target('demo_api_auth')]
         private RateLimiterFactoryInterface $demoApiAuthLimiter,
+        #[Target('demo_api_write')]
         private RateLimiterFactoryInterface $demoApiWriteLimiter,
+        #[Target('demo_mcp')]
         private RateLimiterFactoryInterface $demoMcpLimiter,
+        #[Target('demo_export')]
         private RateLimiterFactoryInterface $demoExportLimiter,
+        #[Target('demo_journey')]
         private RateLimiterFactoryInterface $demoJourneyLimiter,
+        #[Target('demo_fleet')]
         private RateLimiterFactoryInterface $demoFleetLimiter,
         #[Autowire(param: 'demo.mode')]
         private bool $demoMode,
