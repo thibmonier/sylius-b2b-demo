@@ -41,14 +41,14 @@ Format : ce qui a marché, ce qui a coûté, actions SMART (comme aux sprints 56
 - **Un worker de plus en boucle** (règle 42 appliquée) : du temps de pilotage perdu, mais borné cette fois.
 - **US-326 ne peut pas être close dans le sprint :** sa DoD exige un run planifié hebdomadaire, qui tombe après la fin de l'exécution.
 
-## Actions (SMART), à approuver par Thibaut
+## Actions (SMART), approuvées par Thibaut le 2026-11-30
 
 | ID | Action | Responsable | Échéance | Mesure | Statut |
 |----|--------|-------------|----------|--------|--------|
-| A-62-1 | Constater le run planifié de `sylius-b2b-mcp-plugin` du 2026-12-05 et passer US-326 et T-326-02 à « done » dans une PR de suivi ; s'il est rouge, le relire avant toute autre action et le soumettre à Thibaut | orchestrateur | 2026-12-05 | lien du run et statut d'US-326 dans `.bmad/sprint-status.yaml` | proposée |
-| A-62-2 | `bin/ci-deprecation-report` compte aussi dans la part de la démo toute dépréciation dont le message nomme une classe `App\`, quelle que soit la pile ; avec un test rouge avant le correctif (règle 39) | orchestrateur | sprint 63 | une dépréciation `Relying solely … App\…` ajoutée dans un test est comptée côté démo | proposée |
-| A-62-3 | Avant de pousser un rouge dans un plugin à matrice, passer PHPStan au moins sur la version de Symfony la plus basse et sur la plus haute de la matrice (précision de la règle 40) | orchestrateur | consigne du sprint 63 | aucun job de matrice d'un rouge du sprint 63 arrêté avant PHPUnit | proposée |
+| A-62-1 | Constater le run planifié de `sylius-b2b-mcp-plugin` du 2026-12-05 et passer US-326 et T-326-02 à « done » dans une PR de suivi ; s'il est rouge, le relire avant toute autre action et le soumettre à Thibaut | orchestrateur | 2026-12-05 | lien du run et statut d'US-326 dans `.bmad/sprint-status.yaml` | faite le 2026-12-07 : run [47499657851](https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/47499657851) vert (9 jobs), US-326 « done » |
+| A-62-2 | `bin/ci-deprecation-report` compte aussi dans la part de la démo toute dépréciation dont le message nomme une classe `App\`, quelle que soit la pile ; avec un test rouge avant le correctif (règle 39) | orchestrateur | sprint 63 | une dépréciation `Relying solely … App\…` ajoutée dans un test est comptée côté démo | approuvée, sprint 63 |
+| A-62-3 | Avant de pousser un rouge dans un plugin à matrice, passer PHPStan au moins sur la version de Symfony la plus basse et sur la plus haute de la matrice (précision de la règle 40) | orchestrateur | consigne du sprint 63 | aucun job de matrice d'un rouge du sprint 63 arrêté avant PHPUnit | approuvée, consigne du sprint 63 |
 
 ## ROTI
 
-À donner par Thibaut.
+**5/5**, donné par Thibaut le 2026-11-30.
