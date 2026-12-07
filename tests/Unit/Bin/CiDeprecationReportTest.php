@@ -11,6 +11,8 @@ use Symfony\Component\Process\Process;
 /**
  * US-325 (scenario 4): bin/ci-deprecation-report reads the event logs of the PHPUnit shards (--log-events-text) and
  * counts the deprecations that come from the dependencies apart from those that come from the demo, for the job summary.
+ * A-62-2 (sprint 63): a deprecation whose message names an App\ class is a demo one, even when PHPUnit attributes it to a
+ * dependency (deprecations raised while the container is compiled).
  */
 final class CiDeprecationReportTest extends TestCase
 {
@@ -58,6 +60,24 @@ final class CiDeprecationReportTest extends TestCase
         $process = $this->report([$log]);
 
         self::assertStringContainsString('| `shard-1.txt` | 0 | 3 | 3 |', $process->getOutput());
+    }
+
+    public function testADeprecationWhoseMessageNamesADemoClassIsCountedAsADemoOne(): void
+    {
+        $log = $this->log('shard-1.txt', [$this->deprecation(self::THIRD_TO_THIRD, 'vendor/symfony/dependency-injection/Compiler/AutowirePass.php', 450, 'Since symfony/dependency-injection 8.2: Autowiring the "App\\Mcp\\DemoToolLoader" service by argument name is deprecated, use #[Target] instead.')]);
+
+        $process = $this->report([$log]);
+
+        self::assertStringContainsString('| `shard-1.txt` | 0 | 1 | 1 |', $process->getOutput());
+    }
+
+    public function testAClassOfAnotherNamespaceThatContainsAppStaysADependencyOne(): void
+    {
+        $log = $this->log('shard-1.txt', [$this->deprecation(self::THIRD_TO_THIRD, 'vendor/a/Foo.php', 12, 'The "Acme\\App\\Foo" and "MyApp\\Bar" classes are deprecated.')]);
+
+        $process = $this->report([$log]);
+
+        self::assertStringContainsString('| `shard-1.txt` | 1 | 0 | 1 |', $process->getOutput());
     }
 
     public function testAPhpDeprecationRaisedByADependencyIsCountedAsADependencyOne(): void
