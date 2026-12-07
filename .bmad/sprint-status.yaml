@@ -1,6 +1,6 @@
 # Statut des sprints (BMAD v6), écrivain unique : l'orchestrateur
 project: sylius-b2b-demo
-current_sprint: 62
+current_sprint: 63
 sprints:
   sprint-1:
     name: sprint-1-walking-skeleton
@@ -1163,6 +1163,32 @@ sprints:
       - {id: T-326-01, title: "Enquête bornée à 4 h : run 46126198673, reproduction sous postgres:17, fixture ou test du doublon nommé", type: TEST, hours: 4, status: done}  # cause : fixture shop_user random 20, Faker sans graine
       - {id: T-326-02, title: "Rouge vu en CI sur la matrice, correctif déterministe sans retry, 20 exécutions vertes postgres:17 et MySQL, CI planifiée verte", type: TEST, hours: 2, status: done}  # rouge 46268790602, vert 46274644903, 20+20 locaux verts ; run planifié 47499657851 du 2026-12-05 vert
     notes: "PLANIFIÉ le 2026-11-29. Demande de Thibaut du 2026-11-29 (« Traite les ») : périmètre US-325 et US-326, 4 points sur 15 (27 %) ; A-61-1 à A-61-3 approuvées (ROTI du sprint 61 : 5) et écrites comme règles 40 à 42. Contraintes : US-326 dans le plugin MCP en parallèle ; démo une PR à la fois : planification, US-325, puis T-TECH-62-03 ; A-57-4 reste à Thibaut (2026-12-01)."
+  sprint-63:
+    name: sprint-63-deprecations-demo-et-mcp-0-3
+    status: in-progress  # planifié et lancé le 2026-12-07
+    sprint_id: "sprint-63"
+    start_date: "2027-03-04"  # créneau prévisionnel, comme les sprints 54 à 62 ; exécution réelle depuis le 2026-12-07
+    end_date: "2027-03-18"
+    capacity_points: 15
+    goal: "Une dépréciation qui nomme une classe de la démo est comptée côté démo, le journal d'un morceau PHPUnit en échec est lisible dans son artefact, et la démo et le plugin b2b-mcp tournent sur sylius/mcp-server-plugin 0.3."
+    stories:
+      - {id: US-328, title: "CI : le journal var/log/test.log d'un morceau PHPUnit en échec est publié", points: 1, status: ready-for-dev}  # T-328-01..02 ; démo, après T-TECH-63-03
+      - {id: US-275, title: "Serveur MCP de Sylius 0.3 : plugin b2b-mcp", points: 2, status: in-progress}  # T-275-01..03 ; redécoupée le 2026-12-07 après la mesure (≈ 4 points) : plugin seul ici, la démo dans US-329
+      - {id: US-329, title: "Démo sur le serveur MCP de Sylius 0.3 (point d'entrée /mcp/shop)", points: 2, status: ready-for-dev}  # T-329-01..03 ; après la release d'US-275 et la fusion d'US-328
+    sprint_tasks:
+      - {id: T-TECH-63-01, title: "Sprint 62 clos (#266), current_sprint 63, sprint 63 planifié", type: OPS, hours: 1, status: done}
+      - {id: T-TECH-63-02, title: "A-62-3 : règle 43 de la consigne des workers (PHPStan sur le Symfony le plus bas et le plus haut de la matrice avant un rouge)", type: DOC, hours: 0.5, status: done}  # écrite à la planification le 2026-12-07
+      - {id: T-TECH-63-03, title: "A-62-2 : bin/ci-deprecation-report compte côté démo toute dépréciation dont le message nomme une classe App\\, rouge vu en CI d'abord", type: TEST, hours: 2, status: to-do}
+      - {id: T-TECH-63-04, title: "Dernière tâche : compat-refresh puis proof-refresh relus ; CI de main suivie ; relevé tmonier:health:check après le déploiement de la montée MCP", type: OPS, hours: 1, status: to-do}
+      - {id: T-328-01, title: "Étape if: failure() qui copie var/log/test.log dans build/log/, rouge provoqué sur une branche jetable, artefact vérifié", type: OPS, hours: 1.5, status: to-do}
+      - {id: T-328-02, title: "Run vert sans log/, check-pinned-refs et zizmor verts, CI de main suivie", type: OPS, hours: 0.5, status: to-do}
+      - {id: T-275-01, title: "Mesure bornée à 3 h : sylius/mcp-server-plugin 0.3.x, API de mcp/sdk 0.3 → 0.9 dans le plugin b2b-mcp, audit Composer", type: DOC, hours: 3, status: done}  # 2026-12-07 : v0.3.1, mcp-bundle 0.15, mcp/sdk 0.9.0, audit vert ; 75 erreurs PHPStan, mcp.registry par serveur, /mcp/shop ; ≈ 4 points, redécoupage décidé par Thibaut
+      - {id: T-275-02, title: "Plugin b2b-mcp sur ^0.3 : outils, registre par serveur, /mcp/shop, rouge vu en CI, PHPStan Symfony ^7.4 et ^8.0, matrice verte, README FR/EN, CLAUDE.md, CHANGELOG", type: BE, hours: 8, status: to-do}
+      - {id: T-275-03, title: "PR de release du plugin b2b-mcp, tag et Packagist sur GO de Thibaut", type: OPS, hours: 0.5, status: to-do}
+      - {id: T-329-01, title: "Test de l'ancien point d'entrée /_mcp, rouge vu en CI d'abord, proof.json", type: TEST, hours: 1.5, status: to-do}
+      - {id: T-329-02, title: "Démo sur ^0.3 et la nouvelle version du plugin : /mcp/shop dans routes, durcissement, accès par canal, guide MCP, config/demo", type: BE, hours: 3, status: to-do}
+      - {id: T-329-03, title: "CI de main suivie ; vérification en lecture seule après déploiement", type: OPS, hours: 0.5, status: to-do}
+    notes: "PLANIFIÉ le 2026-12-07. Choix de Thibaut du 2026-12-07 (« Dette CI + MCP 0.3 ») : A-62-2 (T-TECH-63-03), US-328 et US-275, 4 points sur 15 (27 %) ; mesure T-275-01 le 2026-12-07 : ≈ 4 points, US-275 redécoupée (plugin, 2 points) et US-329 créée (démo, 2 points), gardée au sprint par Thibaut : 5 points (33 %) ; A-62-3 écrite comme règle 43 ; US-327 attend les secrets Dependency-Track ; EPIC-22 reste au backlog. Contraintes : plugin MCP en parallèle dès le début ; démo une PR à la fois : planification, T-TECH-63-03, US-328, US-329 (après la version du plugin), T-TECH-63-04."
 backlog:
   # --- Nouveau plugin « santé de la plateforme » (demande de Thibaut du 2026-11-22) : EPIC-20 à EPIC-23, US-286 à US-312, 27 stories, 113 points, sprints 56 à 61 proposés. Arbitrages du 2026-11-22 : périmètre complet, sondes de plugins par suggest + vérification de classe, historique en base dès la v1, alertes courriel + webhook-outbox. Fiches rédigées pour le sprint 56 seulement (US-286 à US-288) ; les autres au cadrage de leur sprint.
   - {id: US-286, title: "Spike santé de la plateforme : ce que Symfony, Sylius et l'écosystème fournissent déjà", points: 3, status: done}  # EPIC-20, Must ; sprint 56 ; fiche écrite
@@ -1207,8 +1233,9 @@ backlog:
   - {id: US-325, title: "Dette : dépréciations de Symfony 8.2 venues des dépendances (sylius/resource-bundle, api-platform/metadata)", points: 2, status: done}  # dette technique, Should ; sprint 62 (planifié le 2026-11-29) ; relevé d'US-324 (342 dépréciations, 2 familles amont) ; inscrite sur décision de Thibaut du 2026-11-29
   - {id: US-326, title: "Dette : test instable de sylius-b2b-mcp-plugin sous postgres:17 (e-mail en double dans les fixtures)", points: 2, status: done}  # dette technique, Should ; sprint 62 ; done le 2026-12-07 (run planifié 47499657851 vert) (planifié le 2026-11-29) ; run planifié 46126198673 sur main (bb53950), contrainte uniq_7e82d5e6e7927c74, même SHA vert la veille ; inscrite sur décision de Thibaut du 2026-11-29
   - {id: US-327, title: "Chaîne d'approvisionnement : SBOM de chaque push sur main envoyé à Dependency-Track", points: 3, status: backlog}  # suite d'US-081 (EPIC-10), Should ; à planifier ; demande de Thibaut du 2026-12-02 : envoi à chaque push sur main (pas de release pour la démo), instance Dependency-Track existante, secrets DEPENDENCY_TRACK_URL et DEPENDENCY_TRACK_API_KEY créés par Thibaut
-  - {id: US-328, title: "CI : le journal var/log/test.log d'un morceau PHPUnit en échec est publié", points: 1, status: backlog}  # outillage CI, Should ; à planifier ; décision de Thibaut du 2026-12-04 après deux 500 inexpliquées sur la CI de main après #261
-  - {id: US-275, title: "Serveur MCP de Sylius 0.3 : plugin b2b-mcp puis démo", points: 3, status: todo}  # EPIC-10, Should ; à planifier ; remise au backlog par Thibaut le 2026-11-23 : v0.3.1 exige symfony/mcp-bundle ^0.15, qui accepte mcp/sdk 0.9 (avis GHSA-f4rf-6ghj-mhr6 corrigé) ; ordre : plugin b2b-mcp (contrainte, API mcp/sdk 0.3 → 0.9, à mesurer d'abord, redécoupage si > 3 points), publication, puis démo
+  - {id: US-328, title: "CI : le journal var/log/test.log d'un morceau PHPUnit en échec est publié", points: 1, status: ready-for-dev}  # outillage CI, Should ; sprint 63 (planifié le 2026-12-07) ; décision de Thibaut du 2026-12-04 après deux 500 inexpliquées sur la CI de main après #261
+  - {id: US-329, title: "Démo sur le serveur MCP de Sylius 0.3 (point d'entrée /mcp/shop)", points: 2, status: ready-for-dev}  # EPIC-10, Should ; sprint 63 ; redécoupée d'US-275 le 2026-12-07 (décision de Thibaut)
+  - {id: US-275, title: "Serveur MCP de Sylius 0.3 : plugin b2b-mcp", points: 2, status: in-progress}  # EPIC-10, Should ; sprint 63 (planifié le 2026-12-07) ; redécoupée le 2026-12-07 : plugin seul, 2 points, démo dans US-329 ; remise au backlog par Thibaut le 2026-11-23 : v0.3.1 exige symfony/mcp-bundle ^0.15, qui accepte mcp/sdk 0.9 (avis GHSA-f4rf-6ghj-mhr6 corrigé) ; ordre : plugin b2b-mcp (contrainte, API mcp/sdk 0.3 → 0.9, à mesurer d'abord, redécoupage si > 3 points), publication, puis démo
   # --- Feuille de route innovation (2026-10-28) : EPIC-16 à EPIC-19, US-210 à US-237 ; sprints proposés, aucune section de sprint créée
   - {id: US-210, title: "Spike copilote d'achat : format de rejeu, adaptateur LLM et recoupement Sylius Plus", points: 3, status: done}  # EPIC-16, Must ; sprint 34 (proposé) ; décision de Thibaut du 2026-10-28
   - {id: US-211, title: "Copilote d'achat : squelette du plugin, widget du compte et adaptateur rejoué", points: 5, status: done}  # EPIC-16, Must ; sprint 37 ; décision de Thibaut du 2026-10-30
