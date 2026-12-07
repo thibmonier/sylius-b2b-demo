@@ -9,10 +9,10 @@
   - Les familles de dépréciations sont relevées, et chacune a sa source amont (ou l'absence de correctif).
   - Le résumé de la CI sépare les dépréciations des dépendances de celles de la démo.
   - Les 15 dépréciations qui venaient en réalité de la démo sont corrigées dans la même PR.
-- **US-326 est en revue.**
+- **US-326 est « done »** (2026-12-07).
   - La cause est établie, le correctif est fusionné, le rouge a été vu en CI puis le vert, et 20 + 20 exécutions locales sont vertes.
-  - Il ne manque que le run planifié de `main` du plugin, le samedi 2026-12-05 à 1 h UTC (cron `0 1 * * 6`).
-- **Chiffres :** 2 points « done » sur 4 engagés (capacité 15, engagement à 27 %), puis 4 sur 4 si le run du 2026-12-05 est vert. 10 tâches sur 11 sont faites, et la dernière (T-326-02) attend ce run.
+  - Le run planifié de `main` du plugin du 2026-12-05 (cron `0 1 * * 6`, parti à 08:32 UTC) est vert sur e3b6fb5 : [47499657851](https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/47499657851), 9 jobs dont postgres:17.
+- **Chiffres :** 4 points « done » sur 4 engagés (capacité 15, engagement à 27 %). Les 11 tâches sont faites.
 - **Release :** aucune, le correctif d'US-326 ne touche que l'application de test.
 - **Production :**
   - 5d6a693 (#256) a été déployé du premier coup le 2026-11-29 à 19:26 UTC ; A-61-2 n'a pas eu à servir.
@@ -23,9 +23,9 @@
 | Story | Points | PR | Rouge prouvé en CI | Statut |
 |-------|--------|----|--------------------|--------|
 | [US-325](../../backlog/user-stories/US-325.md) dépréciations amont de Symfony 8.2 | 2 | démo [#256](https://github.com/thibmonier/sylius-b2b-demo/pull/256) | `326541f` (run 46273451303, 8 échecs d'assertion) ; `5427451` (run 46286042282, 15 échecs d'assertion) | **Done** |
-| [US-326](../../backlog/user-stories/US-326.md) test instable du plugin MCP (e-mail en double aux fixtures) | 2 | MCP [#19](https://github.com/thibmonier/sylius-b2b-mcp-plugin/pull/19) ; fiche dans démo [#257](https://github.com/thibmonier/sylius-b2b-demo/pull/257) | `317e88d` (run 46268790602, échecs d'assertion sur les 7 jobs PHPUnit de la matrice) | **Review** (run planifié du 2026-12-05) |
+| [US-326](../../backlog/user-stories/US-326.md) test instable du plugin MCP (e-mail en double aux fixtures) | 2 | MCP [#19](https://github.com/thibmonier/sylius-b2b-mcp-plugin/pull/19) ; fiche dans démo [#257](https://github.com/thibmonier/sylius-b2b-demo/pull/257) | `317e88d` (run 46268790602, échecs d'assertion sur les 7 jobs PHPUnit de la matrice) | **Done** (run planifié [47499657851](https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/47499657851)) |
 
-**Livré : 2/4 points, 4/4 attendus au 2026-12-05.** Vélocité, en comptant US-326 : 4. Sprint court de dette, choisi à la planification. Vélocités précédentes : 11 au sprint 61, 14 au sprint 60, 13 au sprint 59.
+**Livré : 4/4 points.** Vélocité : 4. Sprint court de dette, choisi à la planification. Vélocités précédentes : 11 au sprint 61, 14 au sprint 60, 13 au sprint 59.
 
 ## Démonstration
 
@@ -85,10 +85,10 @@ Aucune story ajoutée. Une action de la rétro propose d'améliorer l'attributio
 ## Hors sprint
 
 - 2026-12-01 : relevé Railway par service (A-57-4), à la charge de Thibaut.
-- 2026-12-05 à 1 h UTC : run planifié de `sylius-b2b-mcp-plugin`. S'il est vert, US-326 passe à « done ».
+- 2026-12-05 : run planifié de `sylius-b2b-mcp-plugin` vert ([47499657851](https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/47499657851)), US-326 passée à « done » le 2026-12-07.
 - Familles amont à surveiller avant Symfony 9.0 : `RouteLoaderInterface` (`sylius/resource-bundle`) et `TemplateController` (`sylius/sylius`).
 
 ## Reste à faire
 
-1. Constater le run planifié du 2026-12-05, puis passer US-326 et T-326-02 à « done ».
+1. ~~Constater le run planifié du 2026-12-05, puis passer US-326 et T-326-02 à « done ».~~ Fait le 2026-12-07.
 2. Planifier le sprint 63. Candidates : US-300 à US-302 (sondes métier, Must d'EPIC-22), US-322, US-320.
