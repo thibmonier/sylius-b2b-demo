@@ -86,7 +86,7 @@ final class TranscriptLoaderTest extends TestCase
         yield 'JWT' => ['voici ' . implode('.', ['eyJhbGciOiJFZERTQSJ9', 'eyJzdWIiOiIxMjMifQ', 'c2lnbmF0dXJl']), 'token'];
         yield 'access token in a URL' => ['https://exemple.test/cb?access_token=abcdef1234567890', 'token'];
         yield 'long opaque string' => ['la clé est 0123456789abcdef0123456789abcdef0123', 'token'];
-        yield 'localhost' => ['Le serveur répond sur http://localhost:8080/_mcp', 'local'];
+        yield 'localhost' => ['Le serveur répond sur http://localhost:8080/mcp/shop', 'local'];
         yield 'loopback address' => ['Essaie 127.0.0.1 en local', 'local'];
         yield 'local domain' => ['sur demo.local', 'local'];
     }
@@ -109,7 +109,7 @@ final class TranscriptLoaderTest extends TestCase
 
     public function testAnOrdinaryUrlOfThePublicSiteIsAccepted(): void
     {
-        $yaml = str_replace('Liste mes dernières commandes.', 'Connecte-toi à https://sylius-b2b.thibaut-monier.fr/_mcp', $this->yaml());
+        $yaml = str_replace('Liste mes dernières commandes.', 'Connecte-toi à https://sylius-b2b.thibaut-monier.fr/mcp/shop', $this->yaml());
 
         self::assertCount(4, $this->load($yaml)->exchanges ?? []);
     }

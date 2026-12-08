@@ -46,7 +46,7 @@ final class McpGuideTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertGreaterThanOrEqual(5, $crawler->filter('[data-mcp-step]')->count());
-        self::assertSelectorTextContains('[data-mcp-server-url]', 'http://localhost/_mcp');
+        self::assertSelectorTextContains('[data-mcp-server-url]', 'http://localhost/mcp/shop');
         self::assertStringContainsString('claire@acme.example', $crawler->filter('[data-mcp-step="3"]')->text());
     }
 
@@ -70,7 +70,7 @@ final class McpGuideTest extends WebTestCase
 
         $config = json_decode(trim($crawler->filter('[data-mcp-config]')->text()), true, 512, \JSON_THROW_ON_ERROR);
         self::assertIsArray($config);
-        self::assertSame('http://localhost/_mcp', Typed::at($config, 'mcpServers', 'fournitures-pro-demo', 'args', 2));
+        self::assertSame('http://localhost/mcp/shop', Typed::at($config, 'mcpServers', 'fournitures-pro-demo', 'args', 2));
     }
 
     public function testEveryLocalLinkOfTheGuideLeadsSomewhere(): void
@@ -97,12 +97,12 @@ final class McpGuideTest extends WebTestCase
         self::assertArrayHasKey('registration_endpoint', $server, 'no client ID to type: the assistant registers itself');
         self::assertStringEndsWith('/mcp-oauth/authorize', Typed::string(Typed::at($server, 'authorization_endpoint'), 'authorization_endpoint'));
 
-        $client->request('GET', '/.well-known/oauth-protected-resource/_mcp');
+        $client->request('GET', '/.well-known/oauth-protected-resource/mcp/shop');
         self::assertResponseIsSuccessful();
         $resource = json_decode((string) $client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
         self::assertIsArray($resource);
         self::assertIsString($resource['resource'] ?? null);
-        self::assertStringEndsWith('/_mcp', $resource['resource']);
+        self::assertStringEndsWith('/mcp/shop', $resource['resource']);
     }
 
     public function testTheAssistantOfClaireListsHerOrdersAndNobodyElses(): void

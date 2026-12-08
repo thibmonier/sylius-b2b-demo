@@ -17,8 +17,14 @@ final class McpHostProcessor implements EnvVarProcessorInterface
 
     public function getEnv(string $prefix, string $name, \Closure $getEnv): string
     {
-        // US-329, red commit: not implemented yet.
-        return self::FALLBACK;
+        $value = $getEnv($name);
+        if (!\is_string($value)) {
+            return self::FALLBACK;
+        }
+
+        $host = parse_url(str_contains($value, '://') ? $value : 'https://' . trim($value), \PHP_URL_HOST);
+
+        return \is_string($host) && '' !== $host ? strtolower($host) : self::FALLBACK;
     }
 
     public static function getProvidedTypes(): array

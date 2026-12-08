@@ -146,7 +146,7 @@ final class HardeningTest extends WebTestCase
         yield 'API sign-up' => ['/api/v2/shop/customers', 'DEMO_RATE_LIMIT_API_WRITE'];
         yield 'API cart' => ['/api/v2/shop/orders', 'DEMO_RATE_LIMIT_API_WRITE'];
         yield 'MCP OAuth registration' => ['/mcp-oauth/register', 'DEMO_RATE_LIMIT_API_WRITE'];
-        yield 'MCP' => ['/_mcp', 'DEMO_RATE_LIMIT_MCP'];
+        yield 'MCP' => ['/mcp/shop', 'DEMO_RATE_LIMIT_MCP'];
     }
 
     public function testReadingTheApiIsNotLimited(): void

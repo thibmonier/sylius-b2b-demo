@@ -17,9 +17,9 @@ final class McpServerUrlTest extends TestCase
     /** @return iterable<string, array{string, string, string}> */
     public static function publicSites(): iterable
     {
-        yield 'seen through localhost' => ['https://sylius-b2b.thibaut-monier.fr', 'http://localhost/_mcp', 'https://sylius-b2b.thibaut-monier.fr/_mcp'];
-        yield 'seen through the platform domain' => ['https://sylius-b2b.thibaut-monier.fr', 'https://demo.up.railway.app/_mcp', 'https://sylius-b2b.thibaut-monier.fr/_mcp'];
-        yield 'trailing slash' => ['https://sylius-b2b.thibaut-monier.fr/', 'http://127.0.0.1:8123/_mcp', 'https://sylius-b2b.thibaut-monier.fr/_mcp'];
+        yield 'seen through localhost' => ['https://sylius-b2b.thibaut-monier.fr', 'http://localhost/mcp/shop', 'https://sylius-b2b.thibaut-monier.fr/mcp/shop'];
+        yield 'seen through the platform domain' => ['https://sylius-b2b.thibaut-monier.fr', 'https://demo.up.railway.app/mcp/shop', 'https://sylius-b2b.thibaut-monier.fr/mcp/shop'];
+        yield 'trailing slash' => ['https://sylius-b2b.thibaut-monier.fr/', 'http://127.0.0.1:8123/mcp/shop', 'https://sylius-b2b.thibaut-monier.fr/mcp/shop'];
     }
 
     #[DataProvider('publicSites')]
@@ -42,6 +42,6 @@ final class McpServerUrlTest extends TestCase
     #[DataProvider('nonPublicDefaults')]
     public function testWithoutAPublicDefaultTheAddressOfTheRequestIsKept(string $defaultUri): void
     {
-        self::assertSame('http://localhost/_mcp', (new McpServerUrl($defaultUri))->forRequest('http://localhost/_mcp'));
+        self::assertSame('http://localhost/mcp/shop', (new McpServerUrl($defaultUri))->forRequest('http://localhost/mcp/shop'));
     }
 }

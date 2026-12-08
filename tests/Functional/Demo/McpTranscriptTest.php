@@ -105,7 +105,7 @@ final class McpTranscriptTest extends WebTestCase
     {
         yield 'token' => ['Authorization: Bearer 9f8e7d6c5b4a39281716'];
         yield 'e-mail address' => ['Écris à claire@acme.example'];
-        yield 'local URL' => ['Va sur http://localhost:8080/_mcp'];
+        yield 'local URL' => ['Va sur http://localhost:8080/mcp/shop'];
     }
 
     #[DataProvider('sensitiveTexts')]
@@ -125,9 +125,9 @@ final class McpTranscriptTest extends WebTestCase
 
         $page = self::createClient()->request('GET', '/fr_FR/mcp');
 
-        self::assertSame('https://sylius-b2b.exemple.test/_mcp', trim($page->filter('[data-mcp-server-url]')->text()));
+        self::assertSame('https://sylius-b2b.exemple.test/mcp/shop', trim($page->filter('[data-mcp-server-url]')->text()));
         self::assertStringNotContainsString('localhost', $page->filter('[data-mcp-config]')->text());
-        self::assertStringContainsString('https://sylius-b2b.exemple.test/_mcp', $page->filter('[data-mcp-config]')->text());
+        self::assertStringContainsString('https://sylius-b2b.exemple.test/mcp/shop', $page->filter('[data-mcp-config]')->text());
         self::assertStringNotContainsString('localhost', $page->filter('[data-mcp-step="2"]')->text());
     }
 

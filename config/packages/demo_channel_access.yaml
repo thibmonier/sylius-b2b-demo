@@ -22,7 +22,7 @@ tmonier_sylius_channel_access:
         # PunchOut (cXML / OCI): authenticated by the buyer credentials.
         - '/punchout/*'
         # MCP server and its OAuth endpoints: authenticated by token.
-        - '/_mcp'
+        - '/mcp/shop'
         - '/mcp-oauth/*'
         - '/.well-known/*'
         # Product feeds (access token on the B2B feeds, see demo_hidden_prices_feeds).

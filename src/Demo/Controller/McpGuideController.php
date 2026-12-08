@@ -32,7 +32,7 @@ final readonly class McpGuideController
     public function __invoke(): Response
     {
         return new Response($this->twig->render('demo/mcp.html.twig', [
-            'server_url' => $this->serverUrl->forRequest($this->urlGenerator->generate('_mcp_endpoint', [], UrlGeneratorInterface::ABSOLUTE_URL)),
+            'server_url' => $this->serverUrl->forRequest($this->urlGenerator->generate('_mcp_endpoint_sylius_shop', [], UrlGeneratorInterface::ABSOLUTE_URL)),
             // A hosted assistant (Claude, ChatGPT) cannot pass the HTTP basic authentication of the private demo.
             'private_demo' => $this->gate->isActive(),
             'transcript' => $this->transcript(),

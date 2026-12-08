@@ -64,7 +64,7 @@ final class TrustedProxiesTest extends WebTestCase
         $crawler = $client->getCrawler();
         // US-103: the address announced for the server and its configuration is the public one (DEFAULT_URI), never the
         // platform domain the visitor came by.
-        self::assertSame('https://sylius-b2b.site.example/_mcp', $crawler->filter('[data-mcp-server-url]')->text());
+        self::assertSame('https://sylius-b2b.site.example/mcp/shop', $crawler->filter('[data-mcp-server-url]')->text());
         self::assertStringNotContainsString('demo.example.test', $crawler->filter('[data-mcp-config]')->text());
         // The canonical address of the page (US-078) is the one of DEFAULT_URI, whatever host the visitor came by.
         self::assertSame('https://sylius-b2b.site.example/fr_FR/mcp', $crawler->filter('link[rel="canonical"]')->attr('href'));

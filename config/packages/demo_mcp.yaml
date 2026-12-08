@@ -1,0 +1,18 @@
+# US-329: symfony/mcp-bundle 0.15 protects the MCP server against DNS rebinding and accepts only `localhost` unless the
+# hosts of the shop are listed. They are the ones the demo already knows: the public address (DEFAULT_URI: the custom host or
+# the Railway domain), the optional custom host (DEMO_PUBLIC_HOST) and the domain Railway generated (RAILWAY_PUBLIC_DOMAIN).
+# An unset variable gives `localhost`, already allowed.
+parameters:
+    env(RAILWAY_PUBLIC_DOMAIN): ''
+
+mcp:
+    servers:
+        sylius_shop:
+            http:
+                allowed_hosts:
+                    - 'localhost'
+                    - '127.0.0.1'
+                    - '[::1]'
+                    - '%env(demo_mcp_host:DEFAULT_URI)%'
+                    - '%env(demo_mcp_host:DEMO_PUBLIC_HOST)%'
+                    - '%env(demo_mcp_host:RAILWAY_PUBLIC_DOMAIN)%'
