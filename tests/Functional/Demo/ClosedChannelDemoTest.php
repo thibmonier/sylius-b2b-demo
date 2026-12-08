@@ -43,7 +43,7 @@ final class ClosedChannelDemoTest extends WebTestCase
     {
         $client = $this->closedChannelClient();
 
-        foreach (['/punchout/cxml', '/_mcp', '/feeds/google_b2b', '/mcp-oauth/token', '/punchout/transfer'] as $path) {
+        foreach (['/punchout/cxml', '/mcp/shop', '/feeds/google_b2b', '/mcp-oauth/token', '/punchout/transfer'] as $path) {
             $client->request('GET', $path);
 
             self::assertFalse($client->getResponse()->isRedirect('/fr_FR/login'), $path . ' answered with the login redirect');

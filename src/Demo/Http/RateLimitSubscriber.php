@@ -42,7 +42,7 @@ final readonly class RateLimitSubscriber
         'sylius_api_shop_customer_post' => ['POST', 'api_write'],
         'sylius_api_shop_order_post' => ['POST', 'api_write'],
         'tmonier_b2b_mcp_oauth_register' => ['POST', 'api_write'],
-        '_mcp_endpoint' => ['POST', 'mcp'],
+        '_mcp_endpoint_sylius_shop' => ['POST', 'mcp'],
         'app_demo_punchout_simulator_start' => ['POST', 'punchout_start'],
         'app_demo_punchout_simulator_order' => ['POST', 'punchout_order'],
         'app_demo_punchout_simulator_oci_start' => ['POST', 'punchout_start'],

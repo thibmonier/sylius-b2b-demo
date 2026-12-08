@@ -64,7 +64,7 @@ trait McpAccess
         if (null !== $session) {
             $server['HTTP_MCP_SESSION_ID'] = $session;
         }
-        $client->request('POST', '/_mcp', server: $server, content: (string) json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method] + ([] !== $params ? ['params' => $params] : [])));
+        $client->request('POST', '/mcp/shop', server: $server, content: (string) json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method] + ([] !== $params ? ['params' => $params] : [])));
     }
 
     /** Opens an MCP session as the protocol does (initialize) and returns its identifier. */

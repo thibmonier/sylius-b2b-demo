@@ -2,11 +2,11 @@
 
 **Durée** : 2027-03-04 → 2027-03-18. C'est le créneau prévisionnel, comme pour les sprints 54 à 62. L'exécution réelle commence le 2026-12-07.
 **Capacité** : 15 points + tâches techniques
-**Engagement** : **5 points (3 stories), soit 33 % de la capacité** + 4 tâches techniques, dont deux faites à la planification. Périmètre choisi par Thibaut le 2026-12-07 (« Dette CI + MCP 0.3 »). US-327 attend les secrets Dependency-Track ; EPIC-22 reste au backlog.
+**Engagement** : **6 points (4 stories), soit 40 % de la capacité** + 4 tâches techniques, dont deux faites à la planification. Périmètre choisi par Thibaut le 2026-12-07 (« Dette CI + MCP 0.3 »). US-327 attend les secrets Dependency-Track ; EPIC-22 reste au backlog. Le 2026-12-08, Thibaut ajoute US-330 (Sylius 2.3.4, 1 point).
 
 ## Sprint Goal
 
-Une dépréciation qui nomme une classe de la démo est comptée côté démo, le journal d'un morceau PHPUnit en échec est lisible dans son artefact, et la démo et le plugin b2b-mcp tournent sur `sylius/mcp-server-plugin` 0.3.
+Une dépréciation qui nomme une classe de la démo est comptée côté démo, le journal d'un morceau PHPUnit en échec est lisible dans son artefact, la démo et le plugin b2b-mcp tournent sur `sylius/mcp-server-plugin` 0.3, et la démo sur Sylius 2.3.4.
 
 ## Stories
 
@@ -15,6 +15,7 @@ Une dépréciation qui nomme une classe de la démo est comptée côté démo, l
 | [US-328](../../backlog/user-stories/US-328.md) | CI : le journal `var/log/test.log` d'un morceau PHPUnit en échec est publié | `sylius-b2b-demo` | 1 | Should |
 | [US-275](../../backlog/user-stories/US-275.md) | Serveur MCP de Sylius 0.3 : plugin b2b-mcp | `sylius-b2b-mcp-plugin` | 2 | Should |
 | [US-329](../../backlog/user-stories/US-329.md) | Démo sur le serveur MCP de Sylius 0.3 (point d'entrée `/mcp/shop`) | `sylius-b2b-demo` | 2 | Should |
+| [US-330](../../backlog/user-stories/US-330.md) | Démo sur Sylius 2.3.4 (télémétrie extraite dans `sylius/telemetry` ^1.1) | `sylius-b2b-demo` | 1 | Should |
 
 ## Décisions de cadrage (2026-12-07)
 
@@ -31,6 +32,7 @@ Une dépréciation qui nomme une classe de la démo est comptée côté démo, l
 | Date | Décision | Par |
 |------|----------|-----|
 | 2026-12-07 | Mesure T-275-01 : ≈ 4 points au lieu de 3 (75 erreurs PHPStan d'API de mcp/sdk 0.9, registre par serveur, point d'entrée `/mcp/shop`). US-275 se limite au plugin (2 points) ; la démo passe dans US-329 (2 points), gardée au sprint 63. Engagement porté à 5 points | Thibaut |
+| 2026-12-08 | Sylius 2.3.4 publiée (avec 2.2.14, 2.1.18, 2.0.19, 1.14.23…), sans avis de sécurité ; la télémétrie passe dans `sylius/telemetry` ^1.1. US-330 (1 point) est ajoutée au sprint, après US-329. Engagement porté à 6 points | Thibaut |
 
 ## Découpage
 
@@ -39,12 +41,13 @@ Une dépréciation qui nomme une classe de la démo est comptée côté démo, l
 | T-328-01 à 02 | US-328 | OPS | [US-328-tasks.md](tasks/US-328-tasks.md) | 2 h |
 | T-275-01 à 03 | US-275 | DOC, BE, TEST, OPS | [US-275-tasks.md](tasks/US-275-tasks.md) | 11,5 h |
 | T-329-01 à 03 | US-329 | TEST, BE, OPS | [US-329-tasks.md](tasks/US-329-tasks.md) | 5 h |
+| T-330-01 à 02 | US-330 | OPS | [US-330-tasks.md](tasks/US-330-tasks.md) | 2,5 h |
 | T-TECH-63-01 | — | OPS | Sprint 62 clos (#266), `current_sprint` passe à 63, sprint 63 planifié | 1 h |
 | T-TECH-63-02 | — | DOC | **A-62-3** : règle 43 de la consigne des workers | 0,5 h |
 | T-TECH-63-03 | — | TEST | **A-62-2** : `bin/ci-deprecation-report` compte côté démo toute dépréciation dont le message nomme une classe `App\`. PHPUnit attribue aux dépendances les dépréciations levées à la compilation du conteneur. Une ligne de test par cas, le rouge vu en CI avant le correctif, puis le résumé de `main` relevé avant et après | 2 h |
 | T-TECH-63-04 | — | OPS | **Dernière tâche** : `compat-refresh` puis `proof-refresh` relus, CI de `main` suivie, relevé `tmonier:health:check` après le déploiement de la montée MCP | 1 h |
 
-**Total** : 23 h, dont 4,5 h faites : 1,5 h à la planification (T-TECH-63-01 et T-TECH-63-02) et 3 h de mesure (T-275-01).
+**Total** : 25,5 h, dont 4,5 h faites : 1,5 h à la planification (T-TECH-63-01 et T-TECH-63-02) et 3 h de mesure (T-275-01).
 
 ## Actions de Thibaut (hors capacité)
 
@@ -59,7 +62,8 @@ Une dépréciation qui nomme une classe de la démo est comptée côté démo, l
   2. T-TECH-63-03 ;
   3. US-328 ;
   4. US-329, après la version du plugin ;
-  5. T-TECH-63-04.
+  5. US-330 (Sylius 2.3.4) ;
+  6. T-TECH-63-04.
 - Le rouge provoqué d'US-328 se fait sur une branche jetable, jamais fusionnée et sans PR. Elle ne compte pas comme une PR empilée.
 - Lock écrit avec Composer 2.10.3. On n'ignore aucun avis de l'audit Composer : `policy.advisories.block` reste actif.
 
@@ -73,7 +77,8 @@ graph LR
     M2 --> M3[T-275-03 release, GO de Thibaut]
     S328 --> D4[US-329 démo ^0.3]
     M3 --> D4
-    D4 --> T04[T-TECH-63-04 relevé et preuve]
+    D4 --> S330[US-330 Sylius 2.3.4]
+    S330 --> T04[T-TECH-63-04 relevé et preuve]
 ```
 
 ## Portes
