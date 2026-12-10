@@ -2,7 +2,7 @@
 # Demo image (ADR-0002): FrankenPHP (Caddy) serves the shop, supercronic runs the scheduled tasks.
 
 # Base images are pinned by digest (US-081); Dependabot proposes the updates (tag and digest move together).
-ARG PHP_IMAGE=dunglas/frankenphp:1-php8.5-bookworm@sha256:e673b1932022450620304b18543d9437205fb5ded3daf25fadf7d777fa4cd0b8
+ARG PHP_IMAGE=dunglas/frankenphp:1-php8.5-bookworm@sha256:1c93e185caab12704e65ebd654ac2e35c9469424d9451ab75689a73f9ec935d2
 
 FROM ${PHP_IMAGE} AS base
 ARG TARGETARCH
@@ -16,13 +16,13 @@ ARG SUPERCRONIC_SHA256_AMD64=a53ae236602c7338aba3fbaff40bda6300eae3b9fedb8261eb0
 ARG SUPERCRONIC_SHA256_ARM64=02aa0cb229ba09050cba6638059dadb9eedc2276632ea43d6a57a2f8c1629dd5
 # Date of the last Debian security fix taken: changing it rebuilds the apt layer below. Comments inside a RUN do not
 # count in the build cache key, so a new fix that only edits them keeps the cached layer with the old package.
-ARG APT_SECURITY_REFRESH=2026-11-27
+ARG APT_SECURITY_REFRESH=2026-12-09
 WORKDIR /app
 RUN install-php-extensions intl gd zip exif pdo_mysql opcache apcu bcmath \
  && apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libjpeg62-turbo libxrender1 libxext6 xfonts-75dpi xfonts-base \
  # The pinned base image ships linux-libc-dev 6.1.187 (CVE-2026-98621, CRITICAL, fixed in 6.1.190; CVE-2026-99362, CRITICAL,
- # fixed in 6.1.192-3, 2026-11-27) and libbrotli1 1.0.9-2+b6 (CVE-2026-111497, CRITICAL, fixed in 1.0.9-2+deb12u1): upgraded
+ # fixed in 6.1.192-3, 2026-11-27; CVE-2026-139281, CRITICAL, fixed in 6.1.194-1, 2026-12-09) and libbrotli1 1.0.9-2+b6 (CVE-2026-111497, CRITICAL, fixed in 1.0.9-2+deb12u1): upgraded
  # on their own (bump APT_SECURITY_REFRESH above for a new fix).
  && apt-get install -y --no-install-recommends --only-upgrade linux-libc-dev libbrotli1 \
  && case "${TARGETARCH}" in \
