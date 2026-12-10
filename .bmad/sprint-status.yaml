@@ -1,6 +1,6 @@
 # Statut des sprints (BMAD v6), écrivain unique : l'orchestrateur
 project: sylius-b2b-demo
-current_sprint: 63
+current_sprint: 64
 sprints:
   sprint-1:
     name: sprint-1-walking-skeleton
@@ -1165,7 +1165,7 @@ sprints:
     notes: "PLANIFIÉ le 2026-11-29. Demande de Thibaut du 2026-11-29 (« Traite les ») : périmètre US-325 et US-326, 4 points sur 15 (27 %) ; A-61-1 à A-61-3 approuvées (ROTI du sprint 61 : 5) et écrites comme règles 40 à 42. Contraintes : US-326 dans le plugin MCP en parallèle ; démo une PR à la fois : planification, US-325, puis T-TECH-62-03 ; A-57-4 reste à Thibaut (2026-12-01)."
   sprint-63:
     name: sprint-63-deprecations-demo-et-mcp-0-3
-    status: review  # planifié et lancé le 2026-12-07 ; exécuté jusqu'au 2026-12-10 ; revue et rétro écrites le 2026-12-10 (6/6 points) ; ROTI 5 (Thibaut, 2026-12-10) ; A-63-1 (Rector en local, consigne du sprint 64), A-63-2 (tâche du sprint 64) et A-63-3 (sprint 64) approuvées ; 69 dépréciations de la démo → US-332 (sprint 64)
+    status: done  # clos le 2026-12-10 (#275 fusionnée, CI de main verte, run 48506910227) ; planifié et lancé le 2026-12-07 ; exécuté jusqu'au 2026-12-10 ; revue et rétro écrites le 2026-12-10 (6/6 points) ; ROTI 5 (Thibaut, 2026-12-10) ; A-63-1 (Rector en local, consigne du sprint 64), A-63-2 (tâche du sprint 64) et A-63-3 (sprint 64) approuvées ; 69 dépréciations de la démo → US-332 (sprint 64)
     sprint_id: "sprint-63"
     start_date: "2027-03-04"  # créneau prévisionnel, comme les sprints 54 à 62 ; exécution réelle depuis le 2026-12-07
     end_date: "2027-03-18"
@@ -1194,6 +1194,35 @@ sprints:
       - {id: T-330-01, title: "Sylius 2.3.4 et sylius/telemetry ^1.1 (Composer 2.10.3, audit vert) ; télémétrie toujours absente en prod (RemoveTelemetryServicesPass, TelemetryAbsentInProdTest) ; compat-refresh", type: OPS, hours: 2, status: done}
       - {id: T-330-02, title: "CI de main suivie ; après le déploiement, relevé tmonier:health:check en lecture seule", type: OPS, hours: 0.5, status: done}  # 2026-12-10 : 22 ok, 1 warning (environment.opcache, SAPI CLI)
     notes: "PLANIFIÉ le 2026-12-07. Choix de Thibaut du 2026-12-07 (« Dette CI + MCP 0.3 ») : A-62-2 (T-TECH-63-03), US-328 et US-275, 4 points sur 15 (27 %) ; mesure T-275-01 le 2026-12-07 : ≈ 4 points, US-275 redécoupée (plugin, 2 points) et US-329 créée (démo, 2 points), gardée au sprint par Thibaut : 5 points (33 %) ; A-62-3 écrite comme règle 43 ; US-327 attend les secrets Dependency-Track ; EPIC-22 reste au backlog. Contraintes : plugin MCP en parallèle dès le début ; démo une PR à la fois : planification, T-TECH-63-03, US-328, US-329 (après la version du plugin), T-TECH-63-04. ; 2026-12-08 : US-330 (Sylius 2.3.4, 1 point) ajoutée au sprint par Thibaut, après US-329 : 6 points (40 %)."
+  sprint-64:
+    name: sprint-64-plugins-phpstan-2-4-et-deprecations-demo
+    status: in-progress  # planifié et lancé le 2026-12-10
+    sprint_id: "sprint-64"
+    start_date: "2027-03-18"  # créneau prévisionnel, comme les sprints 54 à 63 ; exécution réelle depuis le 2026-12-10
+    end_date: "2027-04-01"
+    capacity_points: 15
+    goal: "Le main des 16 plugins rouges repasse au vert sous PHPStan 2.4, les PR Dependabot ouvertes des plugins sont fusionnées ou fermées avec une raison, et la démo ne lève plus aucune dépréciation qui nomme une de ses classes."
+    stories:
+      - {id: US-331, title: "Plugins : main de nouveau vert après PHPStan 2.4 (16 dépôts)", points: 5, status: ready-for-dev}  # T-331-01..04 ; plugins, en parallèle de la démo, avec US-315 dans les mêmes dépôts
+      - {id: US-315, title: "Plugins : traiter les PR Dependabot ouvertes (phpunit, GitHub Actions)", points: 3, status: ready-for-dev}  # T-315-01..03 ; une PR par dépôt avec US-331 quand les deux s'appliquent
+      - {id: US-332, title: "Démo : les 69 dépréciations de la démo corrigées", points: 3, status: ready-for-dev}  # T-332-01..03 ; première PR de la démo après la planification ; mesurée d'abord (> 3 points : redécoupage avec Thibaut)
+    sprint_tasks:
+      - {id: T-TECH-64-01, title: "Sprint 63 clos, current_sprint 64, sprint 64 planifié", type: OPS, hours: 1, status: done}
+      - {id: T-TECH-64-02, title: "A-63-1 : règle 44 (Rector en local avant chaque push, code de sortie lu)", type: DOC, hours: 0.5, status: done}  # écrite à la planification le 2026-12-10
+      - {id: T-TECH-64-03, title: "A-63-2 : l'issue de veille signale une CVE corrigée par Debian mais absente de l'image de main ; source mesurée d'abord, rouge vu en CI avant le correctif", type: TEST, hours: 3, status: to-do}
+      - {id: T-TECH-64-04, title: "A-63-3 : section « main rouge » de la veille avec l'étape en échec et la date du premier run rouge ; rouge vu en CI avant le correctif", type: TEST, hours: 2, status: to-do}
+      - {id: T-TECH-64-05, title: "Dernière tâche : compat-refresh puis proof-refresh relus ; CI de main suivie ; relevé tmonier:health:check après le dernier déploiement", type: OPS, hours: 1, status: to-do}
+      - {id: T-331-01, title: "Relevé par dépôt : erreurs PHPStan 2.4.0, version de Rector, combinaisons de matrice touchées", type: OPS, hours: 1.5, status: to-do}
+      - {id: T-331-02, title: "Une PR par dépôt : corrections PHPStan sans baseline, Rector monté si besoin, PHPStan Symfony bas et haut, Rector et ECS en local", type: BE, hours: 6, status: to-do}
+      - {id: T-331-03, title: "quote-request et registration-approval : cause des courriels en trop, correctif sans assouplir l'assertion", type: TEST, hours: 2, status: to-do}
+      - {id: T-331-04, title: "CI de main suivie après chaque fusion ; run planifié suivant vert dans les 16 dépôts", type: OPS, hours: 0.5, status: to-do}
+      - {id: T-315-01, title: "Relevé à jour des PR Dependabot ouvertes des plugins (9 au 2026-12-07)", type: OPS, hours: 0.5, status: to-do}
+      - {id: T-315-02, title: "Contraintes phpunit élargies dans la PR d'US-331 du même dépôt, matrice complète verte", type: BE, hours: 3, status: to-do}
+      - {id: T-315-03, title: "PR platform-health ^0.7 relues ; PR Dependabot remplacées fermées avec renvoi ou ignore", type: OPS, hours: 1.5, status: to-do}
+      - {id: T-332-01, title: "Relevé des familles de dépréciations de la démo (journaux d'événements PHPUnit produits en local), consigné dans la fiche", type: DOC, hours: 1, status: to-do}
+      - {id: T-332-02, title: "Corrections par famille, gardes avec rouge vu en CI d'abord, proof.json, PHPStan, ECS et Rector en local", type: BE, hours: 3.5, status: to-do}
+      - {id: T-332-03, title: "Part de la démo à 0 sur main ; CI de main suivie ; relevé tmonier:health:check après déploiement", type: OPS, hours: 1.5, status: to-do}
+    notes: "PLANIFIÉ le 2026-12-10. Choix de Thibaut du 2026-12-10 : US-331 et US-332 (revue du sprint 63) plus US-315 (mêmes dépôts qu'US-331), 11 points sur 15 (73 %). A-63-1 écrite comme règle 44 ; A-63-2 en T-TECH-64-03 ; A-63-3 en T-TECH-64-04. Contraintes : plugins en parallèle dès le début, au plus 2 workers qui testent en même temps ; démo une PR à la fois : planification, US-332, T-TECH-64-03, T-TECH-64-04, T-TECH-64-05. US-327 attend les secrets Dependency-Track ; US-313 reste au backlog."
 backlog:
   # --- Nouveau plugin « santé de la plateforme » (demande de Thibaut du 2026-11-22) : EPIC-20 à EPIC-23, US-286 à US-312, 27 stories, 113 points, sprints 56 à 61 proposés. Arbitrages du 2026-11-22 : périmètre complet, sondes de plugins par suggest + vérification de classe, historique en base dès la v1, alertes courriel + webhook-outbox. Fiches rédigées pour le sprint 56 seulement (US-286 à US-288) ; les autres au cadrage de leur sprint.
   - {id: US-286, title: "Spike santé de la plateforme : ce que Symfony, Sylius et l'écosystème fournissent déjà", points: 3, status: done}  # EPIC-20, Must ; sprint 56 ; fiche écrite
@@ -1225,7 +1254,7 @@ backlog:
   - {id: US-312, title: "Santé de la plateforme : page Preuve technique, fixtures produisant une alerte volontaire, capture et post d'annonce", points: 3, status: backlog}  # EPIC-23, Should ; sprint 61 ; EPIC-13 pour le post
   - {id: US-313, title: "Montée de la démo vers PHP 8.6 sur FrankenPHP 1.14", points: 5, status: backlog}  # EPIC-01, Should ; hors sprint 56, à planifier sprint 57+ ; réouverture de l'ADR-0021 décidée par Thibaut le 2026-11-22 (spike US-286, question 6)
   - {id: US-314, title: "CI des plugins : la suite non unitaire s'exécute même si l'unitaire échoue", points: 2, status: done}  # sprint 59 (planifié le 2026-11-26) ; EPIC-01, Should ; à planifier ; suite d'A-56-1 et de T-TECH-57-03 (health #5), 30 plugins, option A de Thibaut du 2026-11-22
-  - {id: US-315, title: "Plugins : traiter les PR Dependabot ouvertes (phpunit, GitHub Actions)", points: 3, status: backlog}  # EPIC-01, Should ; à planifier ; demande de Thibaut du 2026-11-23 ; 8 PR dans 7 plugins, contraintes phpunit à élargir (php ^8.2) ; la démo passe par T-TECH-57-06
+  - {id: US-315, title: "Plugins : traiter les PR Dependabot ouvertes (phpunit, GitHub Actions)", points: 3, status: ready-for-dev}  # EPIC-01, Should ; sprint 64 (planifié le 2026-12-10) ; demande de Thibaut du 2026-11-23 ; 8 PR dans 7 plugins, contraintes phpunit à élargir (php ^8.2) ; la démo passe par T-TECH-57-06
   - {id: US-316, title: "Spike Peppol : adaptateur de transmission vers le réseau Peppol pour einvoice-transmission", points: 3, status: backlog}  # EPIC-14, Should ; à planifier ; demande de Thibaut du 2026-11-23
   - {id: US-317, title: "Spike ERP, flux retour : statuts de commande, expéditions et suivi importés depuis l'ERP", points: 3, status: backlog}  # EPIC-14, Should ; à planifier ; demande de Thibaut du 2026-11-23 ; prolonge erp-flatfile v0.2.0
   - {id: US-318, title: "Dérive du schéma de la démo : 16 instructions entre le mapping Doctrine et la base", points: 3, status: done}  # sprint 59 (planifié le 2026-11-26) ; EPIC-21, Must ; sprint 59 en tête (« ASAP », Thibaut, 2026-11-26) ; constat de data.schema_drift après #228 ; 11 instructions du plugin prédictif (clés étrangères, index), 4 de Sylius, 1 messenger_messages en test
@@ -1241,8 +1270,8 @@ backlog:
   - {id: US-328, title: "CI : le journal var/log/test.log d'un morceau PHPUnit en échec est publié", points: 1, status: done}  # outillage CI, Should ; sprint 63 (planifié le 2026-12-07) ; décision de Thibaut du 2026-12-04 après deux 500 inexpliquées sur la CI de main après #261
   - {id: US-329, title: "Démo sur le serveur MCP de Sylius 0.3 (point d'entrée /mcp/shop)", points: 2, status: done}  # EPIC-10, Should ; sprint 63 ; redécoupée d'US-275 le 2026-12-07 (décision de Thibaut)
   - {id: US-330, title: "Démo sur Sylius 2.3.4 (télémétrie extraite dans sylius/telemetry ^1.1)", points: 1, status: done}  # outillage/montée de version, Should ; sprint 63 (ajoutée le 2026-12-08 par Thibaut) ; faite le 2026-12-10, PR #272
-  - {id: US-331, title: "Plugins : main de nouveau vert après PHPStan 2.4 (16 dépôts)", points: 5, status: backlog}  # dette technique, Should ; sprint 64 (décision de Thibaut du 2026-12-10) ; veille semaine 50 (#269) : run planifié du 2026-12-05 rouge dans 16 plugins, PHPStan 2.3.7 → 2.4.0 (argument.type sur array_map, method.nonObject) ; courriels en trop dans les tests non unitaires de quote-request et registration-approval ; US-315 reste limitée aux PR Dependabot
-  - {id: US-332, title: "Démo : les 69 dépréciations de la démo corrigées", points: 3, status: backlog}  # dette technique, Should ; sprint 64 (décision de Thibaut du 2026-12-10) ; visibles sur main depuis A-62-2 (#268) : 264 dépendances / 69 démo
+  - {id: US-331, title: "Plugins : main de nouveau vert après PHPStan 2.4 (16 dépôts)", points: 5, status: ready-for-dev}  # dette technique, Should ; sprint 64 (décision de Thibaut du 2026-12-10) ; veille semaine 50 (#269) : run planifié du 2026-12-05 rouge dans 16 plugins, PHPStan 2.3.7 → 2.4.0 (argument.type sur array_map, method.nonObject) ; courriels en trop dans les tests non unitaires de quote-request et registration-approval ; US-315 reste limitée aux PR Dependabot
+  - {id: US-332, title: "Démo : les 69 dépréciations de la démo corrigées", points: 3, status: ready-for-dev}  # dette technique, Should ; sprint 64 (décision de Thibaut du 2026-12-10) ; visibles sur main depuis A-62-2 (#268) : 264 dépendances / 69 démo
   - {id: US-275, title: "Serveur MCP de Sylius 0.3 : plugin b2b-mcp", points: 2, status: done}  # v2.0.0 publiée le 2026-12-08 ; EPIC-10, Should ; sprint 63 (planifié le 2026-12-07) ; redécoupée le 2026-12-07 : plugin seul, 2 points, démo dans US-329 ; remise au backlog par Thibaut le 2026-11-23 : v0.3.1 exige symfony/mcp-bundle ^0.15, qui accepte mcp/sdk 0.9 (avis GHSA-f4rf-6ghj-mhr6 corrigé) ; ordre : plugin b2b-mcp (contrainte, API mcp/sdk 0.3 → 0.9, à mesurer d'abord, redécoupage si > 3 points), publication, puis démo
   # --- Feuille de route innovation (2026-10-28) : EPIC-16 à EPIC-19, US-210 à US-237 ; sprints proposés, aucune section de sprint créée
   - {id: US-210, title: "Spike copilote d'achat : format de rejeu, adaptateur LLM et recoupement Sylius Plus", points: 3, status: done}  # EPIC-16, Must ; sprint 34 (proposé) ; décision de Thibaut du 2026-10-28
