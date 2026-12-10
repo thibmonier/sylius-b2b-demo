@@ -19,6 +19,7 @@ final readonly class VersionsReport
         private string $owner = 'thibmonier',
         private ?PhpUpgradeWatchSource $phpUpgrade = null,
         private IgnoredUpdates $ignored = new IgnoredUpdates(),
+        private ?ImageSecurityFixesSource $imageFixes = null,
     ) {
     }
 
@@ -33,9 +34,13 @@ final readonly class VersionsReport
             $this->composerSection(),
             $this->npmSection(),
             $this->dockerSection(),
-            $this->dependabotSection(),
-            $this->majorUpgradeDraftsSection(),
         ];
+        // A-63-2: a Debian fix missing from the image is read next to the images, before a merge makes the image scan red.
+        if (null !== $this->imageFixes) {
+            $sections[] = (new ImageSecurityFixesSection())->render($this->imageFixes);
+        }
+        $sections[] = $this->dependabotSection();
+        $sections[] = $this->majorUpgradeDraftsSection();
         if (null !== $this->plugins) {
             $sections[] = (new PluginsWatchSection($this->owner))->render($this->plugins->statuses());
         }
