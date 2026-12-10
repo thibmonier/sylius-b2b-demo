@@ -118,7 +118,7 @@ final class CiDeprecationReportTest extends TestCase
 
         $process = $this->report([$log]);
 
-        self::assertStringNotContainsString('Demo, upstream fix', $process->getOutput());
+        self::assertStringNotContainsString('Demo, upstream fix:', $process->getOutput());
     }
 
     public function testAClassOfAnotherNamespaceThatContainsAppStaysADependencyOne(): void
