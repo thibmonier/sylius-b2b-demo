@@ -16,6 +16,7 @@ use App\Demo\Stack\DockerHubPhpUpgradeWatchSource;
 use App\Demo\Stack\GhPluginRepositoriesSource;
 use App\Demo\Stack\IgnoredUpdates;
 use App\Demo\Stack\ShellOutdatedSource;
+use App\Demo\Stack\TrivyImageScanFile;
 use App\Demo\Stack\VersionsReport;
 use Symfony\Component\HttpClient\HttpClient;
 
@@ -26,6 +27,9 @@ $plugins = new GhPluginRepositoriesSource($repositories['owner'], $repositories[
 $phpUpgrade = new DockerHubPhpUpgradeWatchSource(HttpClient::create(), dirname(__DIR__) . '/composer.lock');
 // 2026-11-22: packages left out on purpose (Composer, npm, Docker) come from one file instead of coming back every week.
 $ignored = IgnoredUpdates::fromFile(dirname(__DIR__) . '/config/demo/version-watch-ignore.json', new DateTimeImmutable());
-$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored);
+// A-63-2: the weekly job scans the image built from main and passes the JSON report; a local run has none and skips the section.
+$imageScan = getenv('IMAGE_SCAN_JSON');
+$imageFixes = false === $imageScan ? null : new TrivyImageScanFile($imageScan);
+$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored, imageFixes: $imageFixes);
 
 echo $report->generate();
