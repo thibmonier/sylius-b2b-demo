@@ -17,6 +17,9 @@ declare(strict_types=1);
  * that is rerun, or a deprecation triggered by many tests, is counted once per log, as the PHPUnit summary does (file,
  * line and message); the logs are added up, so a deprecation seen by 4 shards counts 4 times, as in the figure of US-324.
  *
+ * US-332: a listed family (UPSTREAM_FAMILIES) that a dependency raises and that only its message ties to the demo goes to a
+ * fourth column, "Demo, upstream fix", and is named under the table: visible, but apart from what the demo can fix.
+ *
  * Informative only: it never fails on a number of deprecations. Exit codes: 0 done, 2 usage error or unreadable log.
  */
 
@@ -29,21 +32,44 @@ function fail(string $message): never
     exit(2);
 }
 
-function isFromTheDemo(string $details, string $message): bool
+/*
+ * US-332: families that a dependency raises on its own and that only name an App\ class because the demo replaces a model.
+ * The demo cannot fix them: they go to the "Demo, upstream fix" column and are named under the table, never hidden.
+ * Keyed by a pattern of the message, valued by the line written under the table.
+ */
+const UPSTREAM_FAMILIES = [
+    '/^Since sylius\/resource-bundle 1\.6: Specifying the interface for resources is deprecated/' => '`classes.interface` set by default by the Sylius bundles on a resource whose model the demo replaces (US-332)',
+];
+
+/**
+ * @return 'dependencies'|'demo'|'upstream'
+ */
+function origin(string $details, string $message): string
 {
-    if (1 === preg_match('/(?<![\w\\\\])App\\\\[A-Z]/', $message)) {
-        return true;
+    $triggers = 1 === preg_match('/issue triggered by (.+) calling into (.+?)(?:, [a-z ]+)*$/', $details, $match) ? $match[1] . ' ' . $match[2] : null;
+    if (null === $triggers || 1 === preg_match('/first-party code|test code/', $triggers)) {
+        return 'demo';
+    }
+    if (1 !== preg_match('/(?<![\w\\\\])App\\\\[A-Z]/', $message)) {
+        return 'dependencies';
     }
 
-    if (1 !== preg_match('/issue triggered by (.+) calling into (.+?)(?:, [a-z ]+)*$/', $details, $match)) {
-        return true;
+    return null === upstream_family($message) ? 'demo' : 'upstream';
+}
+
+function upstream_family(string $message): ?string
+{
+    foreach (UPSTREAM_FAMILIES as $pattern => $family) {
+        if (1 === preg_match($pattern, $message)) {
+            return $family;
+        }
     }
 
-    return 1 === preg_match('/first-party code|test code/', $match[1] . ' ' . $match[2]);
+    return null;
 }
 
 /**
- * @return array{dependencies: int, demo: int}
+ * @return array{figures: array{dependencies: int, demo: int, upstream: int}, families: list<string>}
  */
 function count_deprecations(string $log): array
 {
@@ -52,16 +78,23 @@ function count_deprecations(string $log): array
         fail("Unreadable event log: $log");
     }
     $seen = [];
+    $families = [];
     $lines = explode("\n", $content);
     foreach ($lines as $index => $line) {
         if (1 === preg_match(HEADER, $line, $header)) {
             $message = $lines[$index + 1] ?? '';
-            $seen[$header[2] . ' ' . $message] = isFromTheDemo($header[1], $message);
+            $seen[$header[2] . ' ' . $message] = $origin = origin($header[1], $message);
+            if ('upstream' === $origin) {
+                $families[] = (string) upstream_family($message);
+            }
         }
     }
-    $demo = count(array_filter($seen));
+    $figures = ['dependencies' => 0, 'demo' => 0, 'upstream' => 0];
+    foreach ($seen as $origin) {
+        ++$figures[$origin];
+    }
 
-    return ['dependencies' => count($seen) - $demo, 'demo' => $demo];
+    return ['figures' => $figures, 'families' => array_values(array_unique($families))];
 }
 
 $logs = array_slice($_SERVER['argv'] ?? [], 1);
@@ -69,12 +102,19 @@ if ([] === $logs || [] !== array_filter($logs, static fn (string $log): bool => 
     fail(USAGE);
 }
 
-$total = ['dependencies' => 0, 'demo' => 0];
-echo "| Log | Dependencies | Demo | Total |\n|---|---|---|---|\n";
+$total = ['dependencies' => 0, 'demo' => 0, 'upstream' => 0];
+$families = [];
+echo "| Log | Dependencies | Demo | Demo, upstream fix | Total |\n|---|---|---|---|---|\n";
 foreach ($logs as $log) {
-    $figures = count_deprecations($log);
-    printf("| `%s` | %d | %d | %d |\n", basename($log), $figures['dependencies'], $figures['demo'], array_sum($figures));
-    $total['dependencies'] += $figures['dependencies'];
-    $total['demo'] += $figures['demo'];
+    $counted = count_deprecations($log);
+    $figures = $counted['figures'];
+    printf("| `%s` | %d | %d | %d | %d |\n", basename($log), $figures['dependencies'], $figures['demo'], $figures['upstream'], array_sum($figures));
+    foreach ($figures as $origin => $count) {
+        $total[$origin] += $count;
+    }
+    $families = [...$families, ...$counted['families']];
 }
-printf("| **Total** | %d | %d | %d |\n", $total['dependencies'], $total['demo'], array_sum($total));
+printf("| **Total** | %d | %d | %d | %d |\n", $total['dependencies'], $total['demo'], $total['upstream'], array_sum($total));
+foreach (array_unique($families) as $family) {
+    echo "\nDemo, upstream fix: $family\n";
+}
