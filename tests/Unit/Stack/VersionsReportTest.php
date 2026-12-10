@@ -342,6 +342,13 @@ final class VersionsReportTest extends TestCase
         self::assertGreaterThan(strpos($output, '## 📝 Brouillons'), strpos($output, '## 🧩 Plugins'));
     }
 
+    public function testTheImageFixesSectionFollowsTheDockerOne(): void
+    {
+        $output = (new VersionsReport(new FakeOutdatedSource(), imageFixes: new FakeImageSecurityFixesSource()))->generate();
+
+        self::assertGreaterThan(strpos($output, '## 🐳'), (int) strpos($output, '## 🛡️ Correctifs Debian'));
+    }
+
     public function testWithoutPluginsSourceTheReportHasNoPluginsSection(): void
     {
         self::assertStringNotContainsString('## 🧩 Plugins', (new VersionsReport(new FakeOutdatedSource()))->generate());
