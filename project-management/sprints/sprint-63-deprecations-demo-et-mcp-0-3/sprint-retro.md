@@ -39,14 +39,18 @@ Format : ce qui a marché, ce qui a coûté, actions SMART (comme aux sprints 56
 - **16 plugins rouges pendant 5 jours :** le rapport de veille les listait le 2026-12-07 sans dire pourquoi. Le tri (étape en échec, version de PHPStan) a pris quelques minutes une fois lancé, mais personne ne l'avait demandé.
 - **Tests unitaires locaux inexploitables dans l'image Alpine** (46 erreurs, 11 échecs dus à l'image). Le piège est connu, mais il oblige à attendre la CI pour tout jugement.
 
-## Actions (SMART), proposées le 2026-12-10, à approuver par Thibaut
+## Actions (SMART), approuvées par Thibaut le 2026-12-10
 
 | ID | Action | Responsable | Échéance | Mesure | Statut |
 |----|--------|-------------|----------|--------|--------|
-| A-63-1 | Vérification locale d'avant-push : `vendor/bin/rector process --dry-run` s'ajoute à PHPStan et ECS dans la règle 31, avec son code de sortie lu | orchestrateur | consigne du sprint 64 | aucun run de PR du sprint 64 en échec sur Rector seul | proposée |
-| A-63-2 | Le job hebdomadaire de veille met à jour `APT_SECURITY_REFRESH` quand Trivy trouve un correctif Debian non appliqué dans l'image de `main`, ou le signale dans l'issue de veille ; avec un test rouge avant le correctif (règle 39) | orchestrateur | sprint 64 | une CVE corrigée par Debian apparaît dans l'issue de veille avant toute fusion | proposée |
-| A-63-3 | La section « main rouge » du rapport de veille indique pour chaque plugin l'étape en échec et la date du premier run rouge | orchestrateur | sprint 64 | l'issue de veille de la semaine 51 ou 52 donne ces deux informations pour chaque plugin rouge | proposée |
+| A-63-1 | Vérification locale d'avant-push : `vendor/bin/rector process --dry-run` s'ajoute à PHPStan et ECS dans la règle 31, avec son code de sortie lu | orchestrateur | consigne du sprint 64 | aucun run de PR du sprint 64 en échec sur Rector seul | approuvée, consigne du sprint 64 |
+| A-63-2 | Le job hebdomadaire de veille met à jour `APT_SECURITY_REFRESH` quand Trivy trouve un correctif Debian non appliqué dans l'image de `main`, ou le signale dans l'issue de veille ; avec un test rouge avant le correctif (règle 39) | orchestrateur | sprint 64 | une CVE corrigée par Debian apparaît dans l'issue de veille avant toute fusion | approuvée, tâche du sprint 64 |
+| A-63-3 | La section « main rouge » du rapport de veille indique pour chaque plugin l'étape en échec et la date du premier run rouge | orchestrateur | sprint 64 | l'issue de veille de la semaine 51 ou 52 donne ces deux informations pour chaque plugin rouge | approuvée, sprint 64 |
 
 ## ROTI
 
-À donner par Thibaut.
+**5/5**, donné par Thibaut le 2026-12-10.
+
+## Décision de Thibaut du 2026-12-10
+
+Les 69 dépréciations de la démo, visibles sur `main` depuis A-62-2, sont traitées au sprint 64 : [US-332](../../backlog/user-stories/US-332.md).

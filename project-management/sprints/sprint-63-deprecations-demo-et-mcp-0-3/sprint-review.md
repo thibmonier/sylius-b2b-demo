@@ -83,9 +83,10 @@ Règles vérifiées dans l'historique des PR :
 | Action | Story | Description |
 |--------|-------|-------------|
 | Ajoutée | [US-331](../../backlog/user-stories/US-331.md) | Plugins : `main` de nouveau vert après PHPStan 2.4 (16 dépôts), 5 points, sprint 64 |
+| Ajoutée | [US-332](../../backlog/user-stories/US-332.md) | Démo : les 69 dépréciations de la démo corrigées, 3 points, sprint 64 (décision de Thibaut du 2026-12-10) |
 
 ## Reste à faire
 
 1. Fermer l'issue de veille [#269](https://github.com/thibmonier/sylius-b2b-demo/issues/269) : chaque point est traité ou rattaché à une story.
-2. **69 dépréciations de la démo** désormais visibles sur `main` (A-62-2), sans story : à inscrire ou non au backlog (décision de Thibaut).
-3. Planifier le sprint 64, avec US-331. Autres candidates : US-327 (dès que les secrets Dependency-Track sont créés), US-315, US-313, US-300 à US-302.
+2. ~~69 dépréciations de la démo à arbitrer.~~ US-332, sprint 64 (décision de Thibaut du 2026-12-10).
+3. Planifier le sprint 64, avec US-331, US-332 et les actions A-63-1 à A-63-3. Autres candidates : US-327 (dès que les secrets Dependency-Track sont créés), US-315, US-313, US-300 à US-302.
