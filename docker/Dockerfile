@@ -2,7 +2,7 @@
 # Demo image (ADR-0002): FrankenPHP (Caddy) serves the shop, supercronic runs the scheduled tasks.
 
 # Base images are pinned by digest (US-081); Dependabot proposes the updates (tag and digest move together).
-ARG PHP_IMAGE=dunglas/frankenphp:1-php8.5-bookworm@sha256:1c93e185caab12704e65ebd654ac2e35c9469424d9451ab75689a73f9ec935d2
+ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:2217ec236f2b5c2f03a1b3bef667e22667825adcf695a731b46f919769c2f1ba
 
 FROM ${PHP_IMAGE} AS base
 ARG TARGETARCH
@@ -18,7 +18,7 @@ ARG SUPERCRONIC_SHA256_ARM64=02aa0cb229ba09050cba6638059dadb9eedc2276632ea43d6a5
 # count in the build cache key, so a new fix that only edits them keeps the cached layer with the old package.
 ARG APT_SECURITY_REFRESH=2026-12-09
 WORKDIR /app
-RUN install-php-extensions intl gd zip exif pdo_mysql opcache apcu bcmath \
+RUN install-php-extensions intl gd zip exif pdo_mysql opcache mbstring bcmath \
  && apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libjpeg62-turbo libxrender1 libxext6 xfonts-75dpi xfonts-base \
  # The pinned base image ships linux-libc-dev 6.1.187 (CVE-2026-98621, CRITICAL, fixed in 6.1.190; CVE-2026-99362, CRITICAL,

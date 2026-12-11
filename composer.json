@@ -104,7 +104,7 @@
         },
         "bump-after-update": true,
         "platform": {
-            "php": "8.5.13"
+            "php": "8.6.0"
         },
         "policy": {
             "advisories": {

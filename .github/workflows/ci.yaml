@@ -62,7 +62,7 @@ jobs:
 
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
               with:
-                  php-version: "8.5"
+                  php-version: "8.6"
                   extensions: intl, gd, zip, exif, pdo_mysql, bcmath
                   tools: composer:2.10.3
                   coverage: none
@@ -100,7 +100,7 @@ jobs:
 
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
               with:
-                  php-version: "8.5"
+                  php-version: "8.6"
                   extensions: intl, gd, zip, exif, pdo_mysql, bcmath
                   tools: composer:2.10.3
                   coverage: none
@@ -160,7 +160,7 @@ jobs:
 
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
               with:
-                  php-version: "8.5"
+                  php-version: "8.6"
                   extensions: intl, gd, zip, exif, pdo_mysql, bcmath
                   tools: composer:2.10.3
                   coverage: pcov
@@ -287,7 +287,7 @@ jobs:
 
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
               with:
-                  php-version: "8.5"
+                  php-version: "8.6"
                   extensions: intl, gd, zip, exif, pdo_mysql, bcmath
                   tools: composer:2.10.3
                   coverage: none
@@ -484,7 +484,7 @@ jobs:
 
             - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
               with:
-                  php-version: "8.5"
+                  php-version: "8.6"
                   tools: composer:2.10.3
 
             - name: Actions and images are pinned by SHA / digest
