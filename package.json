@@ -21,6 +21,9 @@
     "file-loader": "^6.0.0",
     "tom-select": "^2.7.0"
   },
+  "resolutions": {
+    "css-what": "^8.1.0"
+  },
   "engines": {
     "node": "^22.13.0 || >=24.0"
   },
