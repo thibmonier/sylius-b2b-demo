@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Demo\Stack;
 
 /**
- * Plugins section of the weekly version watch (2026-11-03): red default branches first, then the open Dependabot
- * pull requests by what to do with them. Minor and patch updates with green checks are merged under the standing GO;
+ * Plugins section of the weekly version watch (2026-11-03): red default branches first, with the failed step and the
+ * first red run (A-63-3), then the open Dependabot pull requests by what to do with them. Minor and patch updates with green checks are merged under the standing GO;
  * majors and groups need a decision or a story.
  */
 final readonly class PluginsWatchSection
@@ -31,7 +31,7 @@ final readonly class PluginsWatchSection
 
         $parts = [
             "## 🧩 Plugins\n\n" . \sprintf('%d dépôts suivis · %d PR Dependabot ouvertes · %d `main` rouge', \count($statuses), $count, \count($red)) . "\n",
-            $this->list('`main` rouge', array_map(fn (PluginRepositoryStatus $s): string => \sprintf('- [ ] %s : https://github.com/%s/%s/actions?query=branch%%3Amain', $s->repository, $this->owner, $s->repository), $red), 'Aucun'),
+            $this->list('`main` rouge', array_map($this->red(...), $red), 'Aucun'),
         ];
         if ([] !== $unknown) {
             $parts[] = $this->list('État de `main` inconnu', array_map(static fn (PluginRepositoryStatus $s): string => '- ' . $s->repository, $unknown), '');
@@ -41,6 +41,18 @@ final readonly class PluginsWatchSection
         $parts[] = $this->list('Minor/patch en échec ou en cours', $blocked, 'Aucune');
 
         return implode("\n", $parts);
+    }
+
+    /** A-63-3: the failed step and the first red run, so the reader does not have to open the Actions tab. */
+    private function red(PluginRepositoryStatus $status): string
+    {
+        $failure = $status->failure ?? new MainFailure();
+        $steps = [] === $failure->steps ? 'étape en échec inconnue' : 'étape en échec : ' . implode(' ; ', $failure->steps);
+        $since = null === $failure->firstRedRun
+            ? 'date du premier run rouge inconnue'
+            : 'rouge depuis le ' . $failure->firstRedRun . ($failure->olderRunsUnread ? ' ou avant' : '');
+
+        return \sprintf('- [ ] %s : https://github.com/%s/%s/actions?query=branch%%3Amain · %s · %s', $status->repository, $this->owner, $status->repository, $steps, $since);
     }
 
     /**

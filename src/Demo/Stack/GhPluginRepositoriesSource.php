@@ -29,22 +29,97 @@ final readonly class GhPluginRepositoriesSource implements PluginRepositoriesSou
 
     public function statuses(): array
     {
-        return array_map(fn (string $repository): PluginRepositoryStatus => new PluginRepositoryStatus(
-            $repository,
-            $this->mainGreen($repository),
-            $this->pullRequests($repository),
-        ), $this->repositories);
+        return array_map(function (string $repository): PluginRepositoryStatus {
+            $runs = $this->ciCheckRuns($repository);
+            $green = null === $runs || [] === $runs ? null : [] === array_filter($runs, self::isRed(...));
+
+            return new PluginRepositoryStatus(
+                $repository,
+                $green,
+                $this->pullRequests($repository),
+                false === $green ? $this->failure($repository, array_values(array_filter($runs, self::isRed(...)))) : null,
+            );
+        }, $this->repositories);
     }
 
-    private function mainGreen(string $repository): ?bool
+    /** @return list<array<mixed>>|null the CI check runs of the head of main, null when unreadable */
+    private function ciCheckRuns(string $repository): ?array
     {
         $runs = $this->json(['gh', 'api', "repos/{$this->owner}/$repository/commits/main/check-runs?per_page=100"]);
-        $conclusions = array_map(
-            static fn (mixed $run): string => strtoupper(\is_array($run) && \is_string($run['conclusion'] ?? null) ? $run['conclusion'] : ''),
-            array_filter(\is_array($runs['check_runs'] ?? null) ? $runs['check_runs'] : [], self::isCi(...)),
-        );
+        if (null === $runs) {
+            return null;
+        }
+        $ci = array_filter(\is_array($runs['check_runs'] ?? null) ? $runs['check_runs'] : [], self::isCi(...));
 
-        return [] === $conclusions ? null : [] === array_intersect($conclusions, self::RED);
+        return array_values(array_map(static fn (mixed $run): array => \is_array($run) ? $run : [], $ci));
+    }
+
+    /** @param array<mixed> $run */
+    private static function isRed(array $run): bool
+    {
+        return \in_array(strtoupper(\is_string($run['conclusion'] ?? null) ? $run['conclusion'] : ''), self::RED, true);
+    }
+
+    /** @param list<array<mixed>> $redRuns */
+    private function failure(string $repository, array $redRuns): MainFailure
+    {
+        $steps = [];
+        $workflow = null;
+        foreach ($redRuns as $run) {
+            $job = \is_int($run['id'] ?? null) ? $this->json(['gh', 'api', "repos/{$this->owner}/$repository/actions/jobs/{$run['id']}"]) : null;
+            $name = \is_string($run['name'] ?? null) ? $run['name'] : '?';
+            $failed = null === $job ? [] : self::failedSteps($job);
+            array_push($steps, ...([] === $failed ? [$name] : array_map(static fn (string $step): string => "$step ($name)", $failed)));
+            $workflow ??= \is_string($job['workflow_name'] ?? null) ? $job['workflow_name'] : null;
+        }
+        [$since, $bound] = null === $workflow ? [null, false] : $this->firstRedRun($repository, $workflow);
+
+        return new MainFailure(array_values(array_unique($steps)), $since, $bound);
+    }
+
+    /**
+     * @param array<mixed> $job
+     *
+     * @return list<string>
+     */
+    private static function failedSteps(array $job): array
+    {
+        $names = [];
+        foreach (\is_array($job['steps'] ?? null) ? $job['steps'] : [] as $step) {
+            if (\is_array($step) && \is_string($step['name'] ?? null) && self::isRed($step)) {
+                $names[] = $step['name'];
+            }
+        }
+
+        return $names;
+    }
+
+    /**
+     * Walks the runs of the failed workflow on main, newest first, back to the last green one. Runs in progress,
+     * cancelled or skipped say nothing about the streak.
+     *
+     * @return array{?string, bool} Y-m-d of the oldest red run of the streak, and whether every run read was red
+     */
+    private function firstRedRun(string $repository, string $workflow): array
+    {
+        $data = $this->json(['gh', 'api', "repos/{$this->owner}/$repository/actions/runs?branch=main&per_page=50"]);
+        if (null === $data) {
+            return [null, false];
+        }
+        $since = null;
+        foreach (\is_array($data['workflow_runs'] ?? null) ? $data['workflow_runs'] : [] as $run) {
+            if (!\is_array($run) || $workflow !== ($run['name'] ?? null) || 'completed' !== ($run['status'] ?? null)) {
+                continue;
+            }
+            if ('success' === ($run['conclusion'] ?? null)) {
+                return [$since, false];
+            }
+            if (self::isRed($run) && \is_string($run['created_at'] ?? null)) {
+                $since = substr($run['created_at'], 0, 10);
+            }
+        }
+
+        return [$since, null !== $since];
     }
 
     /**
