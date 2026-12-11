@@ -12,7 +12,7 @@ Origine : l'issue de veille #280 (2026-12-11) dit « Les deux verrous sont levé
 | T-313-04 | [TEST] | Essais consignés ici : session PunchOut cXML jusqu'au retour cross-site avec le panier ; document Factur-X généré sous 8.6 et validé ; pages localisées (prix et dates en français) | 1,5 h | T-313-03 | ✅ Done |
 | T-313-05 | [DOC] | ADR-0022 qui remplace l'ADR-0021 (statut « Remplacée ») et index des ADR ; `PhpUpgradeWatchSection` (US-239) pointée sur la cible suivante, une ligne de test par cas, rouge vu en CI | 1,5 h | T-313-02 | 👀 Review |
 | T-313-06 | [OPS] | Après la fusion et le déploiement par Thibaut : CI de `main` suivie (règle 32) ; deux modes de l'ADR-0013 remesurés en trois passes, écart consigné ; relevé `tmonier:health:check` (règle 37) ; retour arrière prêt (image 8.5 épinglée, sans migration de données) | 1,5 h | T-313-04, T-313-05 | 🔄 En cours |
-| T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | 🔲 À faire |
+| T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | 👀 Review |
 
 **Total** : 11,5 h.
 
@@ -43,6 +43,21 @@ Aucun blocage : la bascule peut commencer.
   - *Pages localisées* : `NumberFormatter('fr_FR')` écrit `35,76 €` dans l'image ; les tests de smoke des pages en français passent en CI.
 - **T-313-05** : #284 (ADR-0022, ADR-0021 remplacée, veille PHP sur 8.7) ; rouge 48761357043 (5 lignes de `PhpUpgradeWatchSectionTest`).
 - **T-313-06**, en production après le déploiement de f888249 : `PHP 8.6.0 (ZTS)`, `FrankenPHP v1.14.1` ; `tmonier:health:check` donne 22 OK et 1 avertissement attendu (`environment.opcache`, SAPI CLI). Restent les mesures de l'ADR-0013 en trois passes.
+
+## Constat T-313-07 : matrice PHP des plugins (2026-12-11)
+
+Relevé sur `origin/main` des 33 dépôts de plugins (`require.php` de `composer.json`, versions `php` des workflows) :
+
+| Constat | Dépôts |
+|---------|--------|
+| Contrainte `php` qui accepte 8.6 | 33 sur 33 (`^8.2`, ou `^8.3` pour channel-access et registration-approval) |
+| CI en 8.2, 8.3 et 8.4 | 21 |
+| CI en 8.3 et 8.4 | 12 |
+| CI en 8.5 ou 8.6 | **0** |
+
+Les plugins se déclarent donc compatibles avec PHP 8.5 et 8.6, mais leur CI ne l'a jamais vérifié. En PHP 8.6, seule la démo les exerce, et seulement sur ses propres parcours. Pour une suite vitrine, c'est un écart entre ce qui est déclaré et ce qui est prouvé.
+
+**Story créée** (accord de Thibaut du 2026-12-11, hors périmètre d'US-313) : [US-333](../../../backlog/user-stories/US-333.md), « Plugins : PHP 8.6 dans la matrice de CI », au backlog, sprint 65 proposé. Une combinaison haute (Sylius 2.3, Symfony 8, PHP 8.6) par dépôt, en plus de l'existant, avec le rouge vu en CI avant le correctif. Environ 5 points pour 33 dépôts, à mener comme US-331 : en parallèle, au plus 2 workers qui testent en même temps.
 
 ## Ordre dans le sprint
 
