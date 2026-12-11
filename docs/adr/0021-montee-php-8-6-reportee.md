@@ -1,6 +1,6 @@
 # ADR-0021 — Montée vers PHP 8.6 : reportée, veille automatisée
 
-- **Statut** : Accepté (2026-11-20), **rouverte le 2026-11-22** par Thibaut — sera remplacée par une nouvelle ADR à la livraison d'[US-313](../../project-management/backlog/user-stories/US-313.md)
+- **Statut** : **Remplacée** le 2026-12-11 par l'[ADR-0022](0022-demo-en-php-8-6.md) (démo en PHP 8.6, [US-313](../../project-management/backlog/user-stories/US-313.md)). Historique : acceptée le 2026-11-20, rouverte le 2026-11-22 par Thibaut
 - **Contexte projet** : sylius-b2b-demo
 
 ## Planification (2026-12-11)

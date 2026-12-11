@@ -4,7 +4,7 @@ Procédure du 2026-10-17. Une commande crée, migre et charge la base de test ; 
 
 ## Prérequis
 
-- PHP 8.5 en local avec les extensions de l'image (dont `intl`), dépendances installées (`composer install`).
+- PHP 8.5 ou 8.6 en local avec les extensions de l'image (dont `intl` et `mbstring`), dépendances installées (`composer install`). La démo tourne en PHP 8.6 depuis US-313 ([ADR-0022](adr/0022-demo-en-php-8-6.md)), mais il n'existe pas d'image `sylius-php:8.6-alpine` : les commandes Docker ci-dessous restent en 8.5, que la contrainte racine `php: ^8.5` autorise. C'est la CI qui fait foi pour la version 8.6.
 - MySQL 8.4 de `compose.yaml`, port `127.0.0.1:3340` : `docker compose up -d --wait mysql` (ou `bin/prepare-test-db --start-mysql`).
 
 ## Tout dans Docker, sans PHP ni Node sur le poste (A-58-3)
