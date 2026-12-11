@@ -10,9 +10,9 @@ Origine : l'issue de veille #280 (2026-12-11) dit « Les deux verrous sont levé
 | T-313-02 | [OPS] | Bascule seule, poussée d'abord pour voir le rouge en CI (règles 26 et 39) : `docker/Dockerfile` épinglé sur l'image 8.6 par digest (`bin/check-pinned-refs`), `mbstring` ajoutée, `apcu` retirée ; `config.platform.php` en 8.6.0 ; `php-version: "8.6"` dans `ci.yaml` et `stack-versions-weekly.yml` ; lock écrit avec Composer 2.10.3 | 2 h | T-313-01 | ✅ Done |
 | T-313-03 | [BE] | Corrections de compatibilité vues en CI (sessions `SameSite=Lax`, DOM et sérialisation XML de cXML et Factur-X, `TypeError` d'Intl) ; une ligne de test par cas (règle 33) ; PHPStan bas et haut Symfony, ECS et Rector en local (règles 31, 43 et 44) ; `proof.json` rafraîchi sur l'hôte si un fichier de test est ajouté (règle 34) | 3 h | T-313-02 | ✅ Done |
 | T-313-04 | [TEST] | Essais consignés ici : session PunchOut cXML jusqu'au retour cross-site avec le panier ; document Factur-X généré sous 8.6 et validé ; pages localisées (prix et dates en français) | 1,5 h | T-313-03 | ✅ Done |
-| T-313-05 | [DOC] | ADR-0022 qui remplace l'ADR-0021 (statut « Remplacée ») et index des ADR ; `PhpUpgradeWatchSection` (US-239) pointée sur la cible suivante, une ligne de test par cas, rouge vu en CI | 1,5 h | T-313-02 | 👀 Review |
+| T-313-05 | [DOC] | ADR-0022 qui remplace l'ADR-0021 (statut « Remplacée ») et index des ADR ; `PhpUpgradeWatchSection` (US-239) pointée sur la cible suivante, une ligne de test par cas, rouge vu en CI | 1,5 h | T-313-02 | ✅ Done |
 | T-313-06 | [OPS] | Après la fusion et le déploiement par Thibaut : CI de `main` suivie (règle 32) ; deux modes de l'ADR-0013 remesurés en trois passes, écart consigné ; relevé `tmonier:health:check` (règle 37) ; retour arrière prêt (image 8.5 épinglée, sans migration de données) | 1,5 h | T-313-04, T-313-05 | ✅ Done |
-| T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | 👀 Review |
+| T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | ✅ Done |
 
 **Total** : 11,5 h.
 
