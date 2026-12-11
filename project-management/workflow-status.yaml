@@ -66,6 +66,6 @@ phases:
     status: in_progress
     sprint_1: {status: in_progress, branch: feature/sprint-1-walking-skeleton, runner: /bear-workflow:auto-sprint 001}
 
-next_action: "Sprint 58 planifié le 2026-11-25 (EPIC-21 complet : US-294, US-295, US-296, 15 points ; US-303 au sprint 59). Attend de Thibaut : fusion de la PR de planification ; ensuite US-294 en premier, une story à la fois dans le plugin de santé, release v0.4.0 sur GO après les trois"
-updated_at: 2026-11-25T17:13:24+01:00
-next_command: "/bear-workflow:implement"
+next_action: "Sprint 64 : 21/22 tâches faites, 11/16 points (US-313, US-315, US-332). Reste T-331-04 : run planifié des plugins du 2026-12-12 vert dans les 16 dépôts, puis US-331 faite et revue du sprint."
+updated_at: 2026-12-11T15:20:00+01:00
+next_command: "/bear-workflow:review"
