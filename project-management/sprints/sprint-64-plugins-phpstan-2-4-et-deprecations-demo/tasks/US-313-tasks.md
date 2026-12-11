@@ -30,6 +30,7 @@ Aucun blocage : la bascule peut commencer.
 | Paquets | `composer why-not php 8.6.0` : aucun paquet ; `league/oauth2-server` 9.5.0 accepte `~8.6.0` ; racine `php: ^8.5` inchangée |
 | Étage `base` en amd64 | construit en local (émulation, 12 min) ; un 503 passager de téléchargement pendant `install-php-extensions`, repris par l'outil ; `wkhtmltopdf 0.12.6.1 (with patched qt)`, supercronic v0.2.49 |
 | Intl | `NumberFormatter` fr_FR : `35,76 €` |
+| Rouge de la bascule | run 48756281067 sur c493bde : les 4 lignes de `PhpVersionTest` (image, jobs de CI, veille, plateforme) |
 | Sessions | défauts 8.6 mesurés : `session.cookie_samesite=Lax`, `use_strict_mode=On`, `cookie_httponly=On` (à éprouver en T-313-04 sur le retour PunchOut) |
 
 ## Ordre dans le sprint

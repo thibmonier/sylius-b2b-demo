@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "594d51a83a2c93723895297d454030ce",
+    "content-hash": "d81aecfb6b67722f6342eac321ab0faa",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -23240,7 +23240,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.5.13"
+        "php": "8.6.0"
     },
     "plugin-api-version": "2.9.0"
 }
