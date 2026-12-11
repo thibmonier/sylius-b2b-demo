@@ -93,6 +93,104 @@ final class GhPluginRepositoriesSourceTest extends TestCase
         self::assertContains('gh api repos/thibmonier/sylius-a-plugin/commits/main/check-runs?per_page=100', $commands);
     }
 
+    public function testTheFailedStepIsReadFromTheJobOfEachRedCheckRun(): void
+    {
+        $failure = $this->redSource([
+            'actions/jobs/11' => ['name' => 'Sylius ~2.3.0, PHP 8.4', 'workflow_name' => 'Build', 'steps' => [['name' => 'Checkout', 'conclusion' => 'success'], ['name' => 'Run static analysis', 'conclusion' => 'failure']]],
+            'actions/jobs/12' => ['name' => 'Sylius ~2.2.0, PHP 8.2', 'workflow_name' => 'Build', 'steps' => [['name' => 'Run Non-unit PHPUnit tests', 'conclusion' => 'failure']]],
+        ], [
+            ['id' => 10, 'name' => 'Coding standard', 'conclusion' => 'success'],
+            ['id' => 11, 'name' => 'Sylius ~2.3.0, PHP 8.4', 'conclusion' => 'failure'],
+            ['id' => 12, 'name' => 'Sylius ~2.2.0, PHP 8.2', 'conclusion' => 'failure'],
+        ])->statuses()[0]->failure;
+
+        self::assertSame(['Run static analysis (Sylius ~2.3.0, PHP 8.4)', 'Run Non-unit PHPUnit tests (Sylius ~2.2.0, PHP 8.2)'], $failure?->steps);
+    }
+
+    public function testARedCheckRunThatIsNotAnActionsJobIsGivenByItsName(): void
+    {
+        $failure = $this->redSource([], [['id' => 21, 'name' => 'codecov/patch', 'conclusion' => 'failure']])->statuses()[0]->failure;
+
+        self::assertSame(['codecov/patch'], $failure?->steps);
+    }
+
+    public function testTheFirstRedRunIsTheOldestOfTheRedStreakOfTheFailedWorkflow(): void
+    {
+        $failure = $this->redSource($this->buildJob() + ['actions/runs?branch=main&per_page=50' => ['workflow_runs' => [
+            ['name' => 'Build', 'status' => 'in_progress', 'conclusion' => null, 'created_at' => '2026-12-11T08:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-12-10T08:00:00Z'],
+            ['name' => 'composer in /. - Update #1', 'status' => 'completed', 'conclusion' => 'success', 'created_at' => '2026-12-09T09:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'cancelled', 'created_at' => '2026-12-09T08:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-12-08T08:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'success', 'created_at' => '2026-12-07T08:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-12-01T08:00:00Z'],
+        ]]])->statuses()[0]->failure;
+
+        self::assertSame('2026-12-08', $failure?->firstRedRun);
+        self::assertFalse($failure->olderRunsUnread);
+    }
+
+    public function testARedStreakThatFillsTheHistoryReadIsABound(): void
+    {
+        $failure = $this->redSource($this->buildJob() + ['actions/runs?branch=main&per_page=50' => ['workflow_runs' => [
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-12-10T08:00:00Z'],
+            ['name' => 'Build', 'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-11-02T08:00:00Z'],
+        ]]])->statuses()[0]->failure;
+
+        self::assertSame('2026-11-02', $failure?->firstRedRun);
+        self::assertTrue($failure->olderRunsUnread);
+    }
+
+    public function testAnUnreadableRunHistoryLeavesTheFirstRedRunUnknown(): void
+    {
+        $failure = $this->redSource($this->buildJob())->statuses()[0]->failure;
+
+        self::assertSame(['Run static analysis (Sylius ~2.3.0, PHP 8.4)'], $failure?->steps);
+        self::assertNull($failure->firstRedRun);
+    }
+
+    public function testAGreenDefaultBranchReadsNeitherJobsNorRuns(): void
+    {
+        $commands = [];
+        $status = (new GhPluginRepositoriesSource('thibmonier', ['sylius-a-plugin'], static function (array $command) use (&$commands): string {
+            $commands[] = implode(' ', $command);
+
+            return str_contains(implode(' ', $command), 'check-runs') ? '{"check_runs":[{"id":11,"name":"Build","conclusion":"success"}]}' : '[]';
+        }))->statuses()[0];
+
+        self::assertNull($status->failure);
+        self::assertCount(2, $commands);
+    }
+
+    /** @return array<string, array<mixed>> */
+    private function buildJob(): array
+    {
+        return ['actions/jobs/11' => ['name' => 'Sylius ~2.3.0, PHP 8.4', 'workflow_name' => 'Build', 'steps' => [['name' => 'Run static analysis', 'conclusion' => 'failure']]]];
+    }
+
+    /**
+     * A red default branch: the check runs, then each `gh api` path answered from $api (a missing path fails).
+     *
+     * @param array<string, array<mixed>> $api       answers by path after repos/thibmonier/sylius-a-plugin/
+     * @param list<array<mixed>>|null     $checkRuns
+     */
+    private function redSource(array $api, ?array $checkRuns = null): GhPluginRepositoriesSource
+    {
+        $api['commits/main/check-runs?per_page=100'] = ['check_runs' => $checkRuns ?? [
+            ['id' => 10, 'name' => 'Coding standard', 'conclusion' => 'success'],
+            ['id' => 11, 'name' => 'Sylius ~2.3.0, PHP 8.4', 'conclusion' => 'failure'],
+        ]];
+
+        return new GhPluginRepositoriesSource('thibmonier', ['sylius-a-plugin'], static function (array $command) use ($api): ?string {
+            if ('api' !== $command[1]) {
+                return '[]';
+            }
+            $answer = $api[substr($command[2], \strlen('repos/thibmonier/sylius-a-plugin/'))] ?? null;
+
+            return null === $answer ? null : json_encode($answer, \JSON_THROW_ON_ERROR);
+        });
+    }
+
     /**
      * @param array<mixed>|null $checkRuns
      * @param list<array<mixed>> $prs
