@@ -34,7 +34,26 @@ La contrainte racine reste `php: ^8.5`. Il n'existe pas d'image `ghcr.io/sylius/
 - **Sessions** : PHP 8.6 change trois défauts (`use_strict_mode`, `cookie_httponly`, `cookie_samesite="Lax"`). Symfony les fixe lui-même : `framework.session` donne `cookie_samesite: lax` et `cookie_httponly: true`, relevés en production. Le cookie de session était donc déjà `SameSite=Lax` en 8.5, et le parcours PunchOut garde le même comportement. Les tests de smoke du simulateur PunchOut passent en 8.6 : ouverture de session, retour du panier, demande de commande.
 - **XML** : les 117 tests unitaires du plugin Factur-X passent sous PHP 8.6.0, y compris la validation contre le XSD Factur-X EN 16931 et les règles métier. Le test de smoke de la démo télécharge une facture Factur-X (PDF avec `factur-x.xml`).
 - **Intl** : `NumberFormatter('fr_FR')` écrit `35,76 €` dans l'image. Les tests de smoke des pages en français passent.
+- **Mesures de l'ADR-0013** : rejouées en 8.5 et en 8.6, trois passes par mode (section suivante). Aucune dégradation.
 - **Production** (2026-12-11) : `PHP 8.6.0 (ZTS)`, `FrankenPHP v1.14.1`. `tmonier:health:check` donne 22 contrôles OK et 1 avertissement attendu (OPcache inactif en CLI) ; `environment.php_version` annonce un support jusqu'au 2030-12-31.
+
+## Mesures de l'ADR-0013 en 8.6 (T-313-06)
+
+Mesurées le 2026-12-11 avec la méthode de l'ADR-0013 (`docker/bench/bench.sh`, 60 requêtes d'échauffement puis 600 à 4 en parallèle par page, cron actif). Les deux images sont construites le même jour sur le même poste, en arm64 : e754dd8 pour PHP 8.5.13 et f888249 pour PHP 8.6.0. Chaque combinaison de version et de mode est mesurée en **trois passes** ; une plage indique le minimum et le maximum des trois. Les limiteurs par IP sont relevés pour la mesure (voir l'ADR-0013, « Méthode de mesure »). Aucune réponse hors 2xx, sauf la route d'API, qui répond 401 comme attendu.
+
+| Page | 8.5 classique p50 / p95 | 8.6 classique p50 / p95 | 8.5 worker p50 / p95 | 8.6 worker p50 / p95 |
+|------|-------------------------|-------------------------|----------------------|----------------------|
+| Accueil B2B (anonyme) | 25-26 / 27-28 | 25 / 27 | 9 / 11-12 | 8-9 / 11-12 |
+| Catégorie | 42-43 / 45-47 | 41-42 / 44-45 | 18-19 / 21-22 | 17-18 / 20-21 |
+| Fiche produit | 44-45 / 48-51 | 43-44 / 48 | 20 / 25-26 | 19-20 / 25 |
+| Panier (B2C, 2 lignes) | 39 / 43-45 | 38-39 / 42-43 | 18-19 / 24 | 18 / 22-25 |
+| Compte (Claire, B2B) | 139-141 / 153-163 | 137-140 / 150-163 | 82-84 / 96-105 | 80-83 / 92-104 |
+| Route d'API (prix dégressifs, 401) | 5 / 7-8 | 5 / 7-8 | 2 / 3 | 2 / 3 |
+
+- **Latence** : 8.6 est égale ou plus rapide que 8.5, de 0 à 2 ms au p50 (1 à 3 %). L'écart reste dans la dispersion entre passes : la montée ne change pas la latence.
+- **Débit sur l'accueil** : 155 à 160 req/s en 8.6 classique, contre 153 à 156 en 8.5 ; 438 à 452 req/s en worker, contre 424 à 441.
+- **Mémoire** (pic du cgroup, cache de pages inclus) : en classique, 400 à 496 Mio en 8.6 contre 409 à 475 en 8.5. En worker, 426 à 560 Mio contre 412 à 472. La dispersion entre passes dépasse l'écart entre versions.
+- **Classique contre worker** : le mode worker reste environ deux fois plus rapide, comme en 8.5. Le choix du mode classique (ADR-0013) ne tient pas à la vitesse mais à la régression du panier rapide en worker, que cette mesure ne réexamine pas.
 
 ## Conséquences
 

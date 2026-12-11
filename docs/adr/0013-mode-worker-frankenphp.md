@@ -23,6 +23,7 @@ La raison du maintien en classique : **le mode worker casse l'ajout au panier pa
 - Machine : poste de développement (8 cœurs, Docker local), partagée avec d'autres tâches pendant la mesure : les valeurs absolues sont indicatives, la comparaison classique / worker (même jour, même base, mêmes pages) est la donnée utile.
 - Outil : ApacheBench, `docker/bench/bench.sh` (60 requêtes d'échauffement exclues, puis 600 requêtes à 4 en parallèle par page), sessions préparées par le script (panier B2C de 2 lignes, compte Claire connecté). Mémoire : `memory.current` du cgroup (cache de pages inclus) et somme des `VmRSS` des processus, échantillonnées chaque seconde, supercronic actif (tâche `tmonier:webhook:dispatch` chaque minute pendant la mesure).
 - Rejouable : `BASE=http://localhost:8090 CONTAINER=<nom> docker/bench/bench.sh`.
+- **Limiteurs par IP** (ajoutés après cette mesure, US-050) : `DEMO_RATE_LIMIT_SHOP` (300 requêtes par minute) fait répondre 429 à `ab` au-delà de 300 requêtes. Toutes les pages mesurent alors des refus. Pour mesurer, il faut relever `DEMO_RATE_LIMIT_SHOP`, `DEMO_RATE_LIMIT_PUBLIC` et `DEMO_RATE_LIMIT_LOGIN` dans l'environnement du seul conteneur de mesure, puis vérifier que la colonne « non-2xx » vaut 0, sauf pour la route d'API. Constaté le 2026-12-11 (T-313-06, [ADR-0022](0022-demo-en-php-8-6.md)) : la première série, faite sans ce réglage, a été écartée.
 
 ## Résultats
 

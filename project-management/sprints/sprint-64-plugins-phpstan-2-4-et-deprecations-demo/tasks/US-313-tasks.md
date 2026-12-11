@@ -11,7 +11,7 @@ Origine : l'issue de veille #280 (2026-12-11) dit « Les deux verrous sont levé
 | T-313-03 | [BE] | Corrections de compatibilité vues en CI (sessions `SameSite=Lax`, DOM et sérialisation XML de cXML et Factur-X, `TypeError` d'Intl) ; une ligne de test par cas (règle 33) ; PHPStan bas et haut Symfony, ECS et Rector en local (règles 31, 43 et 44) ; `proof.json` rafraîchi sur l'hôte si un fichier de test est ajouté (règle 34) | 3 h | T-313-02 | ✅ Done |
 | T-313-04 | [TEST] | Essais consignés ici : session PunchOut cXML jusqu'au retour cross-site avec le panier ; document Factur-X généré sous 8.6 et validé ; pages localisées (prix et dates en français) | 1,5 h | T-313-03 | ✅ Done |
 | T-313-05 | [DOC] | ADR-0022 qui remplace l'ADR-0021 (statut « Remplacée ») et index des ADR ; `PhpUpgradeWatchSection` (US-239) pointée sur la cible suivante, une ligne de test par cas, rouge vu en CI | 1,5 h | T-313-02 | 👀 Review |
-| T-313-06 | [OPS] | Après la fusion et le déploiement par Thibaut : CI de `main` suivie (règle 32) ; deux modes de l'ADR-0013 remesurés en trois passes, écart consigné ; relevé `tmonier:health:check` (règle 37) ; retour arrière prêt (image 8.5 épinglée, sans migration de données) | 1,5 h | T-313-04, T-313-05 | 🔄 En cours |
+| T-313-06 | [OPS] | Après la fusion et le déploiement par Thibaut : CI de `main` suivie (règle 32) ; deux modes de l'ADR-0013 remesurés en trois passes, écart consigné ; relevé `tmonier:health:check` (règle 37) ; retour arrière prêt (image 8.5 épinglée, sans migration de données) | 1,5 h | T-313-04, T-313-05 | ✅ Done |
 | T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | 👀 Review |
 
 **Total** : 11,5 h.
@@ -42,7 +42,7 @@ Aucun blocage : la bascule peut commencer.
   - *Factur-X* : les 117 tests unitaires de `sylius-facturx-plugin` passent sous PHP 8.6.0 dans l'image de la démo, y compris la validation contre le XSD EN 16931 et les règles métier ; le test de smoke télécharge une facture Factur-X (`OrderHistorySmokeTest`).
   - *Pages localisées* : `NumberFormatter('fr_FR')` écrit `35,76 €` dans l'image ; les tests de smoke des pages en français passent en CI.
 - **T-313-05** : #284 (ADR-0022, ADR-0021 remplacée, veille PHP sur 8.7) ; rouge 48761357043 (5 lignes de `PhpUpgradeWatchSectionTest`).
-- **T-313-06**, en production après le déploiement de f888249 : `PHP 8.6.0 (ZTS)`, `FrankenPHP v1.14.1` ; `tmonier:health:check` donne 22 OK et 1 avertissement attendu (`environment.opcache`, SAPI CLI). Restent les mesures de l'ADR-0013 en trois passes.
+- **T-313-06**, en production après le déploiement de f888249 : `PHP 8.6.0 (ZTS)`, `FrankenPHP v1.14.1` ; `tmonier:health:check` donne 22 OK et 1 avertissement attendu (`environment.opcache`, SAPI CLI). Mesures de l'ADR-0013 rejouées le jour même : 8.5 et 8.6, classique et worker, trois passes chacun, sur des images construites en local. 8.6 est égale ou plus rapide de 0 à 2 ms au p50, sans écart de mémoire au-delà de la dispersion entre passes ; le tableau est dans l'ADR-0022. Une première série a été écartée : `DEMO_RATE_LIMIT_SHOP` répondait 429, piège ajouté à la méthode de l'ADR-0013. Retour arrière prêt : revenir sur #283.
 
 ## Constat T-313-07 : matrice PHP des plugins (2026-12-11)
 
