@@ -6,7 +6,7 @@ Origine : l'issue de veille #280 (2026-12-11) dit « Les deux verrous sont levé
 
 | ID | Type | Contenu | Heures | Dépend de | Statut |
 |----|------|---------|--------|-----------|--------|
-| T-313-01 | [OPS] | Relevé avant code, consigné ici : digest de l'image 8.6 du jour ; ZTS mesuré dans l'image ; extensions requises (`mbstring` à ajouter, `apcu` à retirer, `exif`, `intl`, `wkhtmltox`) ; `composer why-not php 8.6.0` sur le lock ; image construite en local en amd64. Une extension ou un paquet qui bloque : arrêt et question à Thibaut (scénario d'erreur de la story) | 1 h | — | 🔲 À faire |
+| T-313-01 | [OPS] | Relevé avant code, consigné ici : digest de l'image 8.6 du jour ; ZTS mesuré dans l'image ; extensions requises (`mbstring` à ajouter, `apcu` à retirer, `exif`, `intl`, `wkhtmltox`) ; `composer why-not php 8.6.0` sur le lock ; image construite en local en amd64. Une extension ou un paquet qui bloque : arrêt et question à Thibaut (scénario d'erreur de la story) | 1 h | — | ✅ Done |
 | T-313-02 | [OPS] | Bascule seule, poussée d'abord pour voir le rouge en CI (règles 26 et 39) : `docker/Dockerfile` épinglé sur l'image 8.6 par digest (`bin/check-pinned-refs`), `mbstring` ajoutée, `apcu` retirée ; `config.platform.php` en 8.6.0 ; `php-version: "8.6"` dans `ci.yaml` et `stack-versions-weekly.yml` ; lock écrit avec Composer 2.10.3 | 2 h | T-313-01 | 🔲 À faire |
 | T-313-03 | [BE] | Corrections de compatibilité vues en CI (sessions `SameSite=Lax`, DOM et sérialisation XML de cXML et Factur-X, `TypeError` d'Intl) ; une ligne de test par cas (règle 33) ; PHPStan bas et haut Symfony, ECS et Rector en local (règles 31, 43 et 44) ; `proof.json` rafraîchi sur l'hôte si un fichier de test est ajouté (règle 34) | 3 h | T-313-02 | 🔲 À faire |
 | T-313-04 | [TEST] | Essais consignés ici : session PunchOut cXML jusqu'au retour cross-site avec le panier ; document Factur-X généré sous 8.6 et validé ; pages localisées (prix et dates en français) | 1,5 h | T-313-03 | 🔲 À faire |
@@ -15,6 +15,22 @@ Origine : l'issue de veille #280 (2026-12-11) dit « Les deux verrous sont levé
 | T-313-07 | [DOC] | Matrice PHP 8.6 des plugins : constat écrit (contraintes `php`, matrices de CI) et story proposée à Thibaut si nécessaire, hors périmètre de la démo | 1 h | T-313-01 | 🔲 À faire |
 
 **Total** : 11,5 h.
+
+## Relevé T-313-01 (2026-12-11)
+
+Aucun blocage : la bascule peut commencer.
+
+| Point | Mesure |
+|-------|--------|
+| Image | `dunglas/frankenphp:1-php8.6-bookworm` = `1.14-php8.6-bookworm`, index `sha256:2217ec236f2b5c2f03a1b3bef667e22667825adcf695a731b46f919769c2f1ba` (amd64 `sha256:cffab1a3…`, arm64 `sha256:fb1c33ae…`) ; FrankenPHP v1.14.1, PHP 8.6.0, Caddy v2.11.9 |
+| ZTS | `PHP 8.6.0 (cli) (ZTS)`, `Thread Safety => enabled` : modèle de threads des ADR-0002 et ADR-0013 conservé |
+| Extensions de l'image | pas de `mbstring` (à installer) ; OPcache intégré |
+| Extensions installées | `intl gd zip exif pdo_mysql opcache mbstring bcmath` : toutes chargées ; `apcu` retirée (ni la démo ni le lock ne l'exigent, seulement commentée dans `cache.yaml`) |
+| Extensions exigées par le lock | `ctype date dom exif fileinfo filter gd hash iconv intl json libxml mbstring openssl phar simplexml sodium tokenizer xml xmlwriter zip zlib` : toutes présentes |
+| Paquets | `composer why-not php 8.6.0` : aucun paquet ; `league/oauth2-server` 9.5.0 accepte `~8.6.0` ; racine `php: ^8.5` inchangée |
+| Étage `base` en amd64 | construit en local (émulation, 12 min) ; un 503 passager de téléchargement pendant `install-php-extensions`, repris par l'outil ; `wkhtmltopdf 0.12.6.1 (with patched qt)`, supercronic v0.2.49 |
+| Intl | `NumberFormatter` fr_FR : `35,76 €` |
+| Sessions | défauts 8.6 mesurés : `session.cookie_samesite=Lax`, `use_strict_mode=On`, `cookie_httponly=On` (à éprouver en T-313-04 sur le retour PunchOut) |
 
 ## Ordre dans le sprint
 
