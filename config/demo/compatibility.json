@@ -1,11 +1,11 @@
 {
-    "generated_at": "2026-12-10T06:38:05Z",
+    "generated_at": "2026-12-11T13:12:25Z",
     "demo": {
         "sylius": "2.3.4",
-        "symfony": "8.2.0",
+        "symfony": "8.2.1",
         "php": "^8.5",
         "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-        "checked_at": "2026-12-10"
+        "checked_at": "2026-12-11"
     },
     "plugins": {
         "sylius-admin-order-creation-plugin": {
@@ -13,7 +13,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -26,7 +26,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -36,13 +35,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "75ac9f433374d1fc2ec7bf28d6fbecf1327f35463cf1cc42bba378e9b2430fac",
+            "fingerprint": "e72fe7d7d12cc893498d8fde88c695ec23fe34066b82b60cb3653384f85cd777",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-agentic-feeds-plugin": {
@@ -52,7 +51,7 @@
                     "sylius-webhook-outbox-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -65,7 +64,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -75,13 +73,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "d7d5dc7938bc228d4766e026d0850fc1b2d7093b9b546befce17bcf65f4e4d33",
+            "fingerprint": "794f286de3f73162cfa9bc3b49b993e9e18419cc73810036b612f5159e9e3c17",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-ai-catalog-copilot-plugin": {
@@ -91,7 +89,7 @@
                     "sylius-audit-log-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -113,13 +111,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "f45d1a52e5a7387b964b4f9610723ee4349af4c9c36564b14a68e81e534e936a",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-audit-log-plugin": {
@@ -127,7 +125,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-audit-log-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -140,7 +138,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -150,13 +147,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-audit-log-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "c3d4b3789f7440fc91b497d800d438a822d3c69aabe2b72a7e415b29c9fee2d7",
+            "fingerprint": "2de4eec4ec689649b7eb96b51480137e9f7fc9282c87f98f88c83af667dbf222",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-b2b-mcp-plugin": {
@@ -171,7 +168,7 @@
                     "sylius-trade-credit-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -193,13 +190,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "7969dfd491ea653ae822e465157c44ca4b11cc3fe150b329df2229e40915a7e3",
             "demo": {
                 "version": "v2.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-b2b-predictive-analytics-plugin": {
@@ -210,7 +207,7 @@
                 ],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -233,13 +230,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "9ed25c362728884990f79b2cfcae45c8c0957d65c73002c521928feb2a54d503",
             "demo": {
                 "version": "v0.2.1",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-b2b-sales-copilot-plugin": {
@@ -247,7 +244,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -267,13 +264,13 @@
                     "mysql:8.4"
                 ],
                 "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "04d3843e7580182f7df333765ce933a60372b470cf422bb3f0244b6c9cd339e2",
             "demo": {
                 "version": "v1.3.2",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-bulk-actions-plugin": {
@@ -281,7 +278,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -294,7 +291,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -304,13 +300,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "5a12dc1ff328b4f9efb30b055eb42fe6091cc1f51e4d3286b560088dfeac0d6b",
+            "fingerprint": "855726d48e4c0dbe37d95f34753fb2e3c20eb12ad957a55c35161f819aa8d137",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-channel-access-plugin": {
@@ -318,7 +314,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-channel-access-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -329,7 +325,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -339,13 +334,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-channel-access-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "554d3d1c99dd66b7e232a8a4375bd6ee3927a5f3377f490313b9d391d49f4ac3",
+            "fingerprint": "d96fc7f13c1516b34d6537768222ad67dad1fe57f0c6291e1f6f368d22377348",
             "demo": {
                 "version": "v0.2.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-command-palette-plugin": {
@@ -353,7 +348,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-command-palette-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -375,13 +370,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-command-palette-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "a690f33f8dfa3248ab426e26f324ed8536a7f1bde55a3f6e5c52bdaca04a43c3",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-company-accounts-plugin": {
@@ -392,7 +387,7 @@
                     "sylius-order-hold-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -405,7 +400,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -415,13 +409,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "2f2124dc07bfcf44dabccb010e73a7e901591188cdbd927d31d7264142a68d5a",
+            "fingerprint": "f573299b8b92556792398b6b708b57a034dfffd3d58716a8eb7d6253ae125e4d",
             "demo": {
                 "version": "v1.3.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-company-insights-plugin": {
@@ -434,7 +428,7 @@
                     "sylius-trade-credit-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-insights-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -448,7 +442,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -458,13 +451,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-insights-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "e1c461e6014f49bfe148d2086316eed66ebfcc517af39f58b2f5fb6177a5acd5",
+            "fingerprint": "9e2888e2d881cfcafbded5bbd83c615b96da825aa7166863ea945aafa8c9115d",
             "demo": {
                 "version": "v0.2.1",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-company-verification-plugin": {
@@ -476,7 +469,7 @@
                     "sylius-registration-approval-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-verification-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -490,7 +483,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -500,13 +492,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-company-verification-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "84b6b8555efec3273a2247a6fc0180a0b03c4915eec7b24d359c975f3c3f2392",
+            "fingerprint": "88459988d6d176af68bbe28ac91d29c19300d24eaa291320a3440adf31b5655d",
             "demo": {
                 "version": "v0.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-container-fill-plugin": {
@@ -516,7 +508,7 @@
                     "sylius-quick-order-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-container-fill-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -529,7 +521,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -539,13 +530,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-container-fill-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "0b8a575bc5a646042b450b32c09f24dbaf690d5763d4b970cfd75ce7fae8c10d",
+            "fingerprint": "e3a023b45da549c9ef18cebbaef084ac0347a367d1219821be61feaf378ec364",
             "demo": {
                 "version": "v1.1.1",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-customer-asset-management-plugin": {
@@ -555,7 +546,7 @@
                     "sylius-company-accounts-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -569,7 +560,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -579,13 +569,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "2be9e2e68378848672b635e1287ba4f726752dd5f0260037a2c391801dbb6ca8",
+            "fingerprint": "f3a706e804547b024d78cad539707113d817ccce587c86553df73e2e2bd6bb01",
             "demo": {
                 "version": "v0.2.2",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-digital-product-passport-plugin": {
@@ -595,7 +585,7 @@
                     "sylius-customer-asset-management-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -618,13 +608,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "4cda6c94d4d067b42b27c9d630b9ea527a5e2a540d4b33ec0451d1a6941a0209",
+            "fingerprint": "e0620403cb0e7c8e790549dbac39d6e38f7e2fbb9bce50975229a2029701c956",
             "demo": {
                 "version": "v0.4.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-einvoice-pennylane-plugin": {
@@ -634,7 +624,7 @@
                 ],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -648,7 +638,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -658,9 +647,9 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "9abf87cc876b1de734548c440258ab08511a7f52c51ce385c6a521209ed12406"
+            "fingerprint": "9493fa05a1c89fdf8b8252b56ec94f0b2daef1563d240645585a94cb27714717"
         },
         "sylius-einvoice-transmission-plugin": {
             "dependencies": {
@@ -669,7 +658,7 @@
                 ],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -683,7 +672,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -693,13 +681,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "fca78b79fe7f6ab2c9afac16f19a328121db1ce1bf64e38979aec260c12f8eae",
+            "fingerprint": "c1493927d4866202f6b3a2091639152b3e4f027f070c3346d5f4c3dad5c1ec02",
             "demo": {
                 "version": "v0.2.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-erp-flatfile-plugin": {
@@ -709,7 +697,7 @@
                 ],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -723,7 +711,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -733,13 +720,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "ca21246872172cc8bc946bc8e4fe7b81dbcdaea6bc414131d4f6205529485f5f",
+            "fingerprint": "ebeee9b92eefb824646741e0361c37eae40158b43232d94d6f5c2179564ceecd",
             "demo": {
                 "version": "v0.2.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-facturx-plugin": {
@@ -747,7 +734,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-facturx-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -760,7 +747,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -770,13 +756,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-facturx-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "04e28e6224f5eaa4ab3a4c7a6bcb7e96e06da234f680bbf551bb99de24a63f88",
+            "fingerprint": "185dbe0a48df6ee6b717ef22b8e2a5e5790bbda8b95e878525693722bb976875",
             "demo": {
                 "version": "v1.2.1",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-gpsr-plugin": {
@@ -784,7 +770,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-gpsr-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -797,7 +783,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -807,13 +792,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-gpsr-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "a9d1a8e9fe0ed226fe8662992ff6eb2854e7c48aecd6ba30b68ec81a1db3fce6",
+            "fingerprint": "eff8d70828fc966573e7906f41821a3a2c89df64f2493d1ffbb437f004b05414",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-order-hold-plugin": {
@@ -821,7 +806,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-order-hold-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -834,7 +819,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -844,13 +828,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-order-hold-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "d219183cd47855694388c344c17d62365a446681701d5dbe09a95bf6ed127657",
+            "fingerprint": "698dd9e8742b51764ca2fb86866619341d57b11db6b96bfc7cf6805ee7674aa6",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-platform-health-plugin": {
@@ -858,7 +842,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-platform-health-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -872,7 +856,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -882,13 +865,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-platform-health-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "19bda24c062bac2a776d1279b50b9cc5cd580fd8eb7fb6f3a06957fb1484dbb0",
+            "fingerprint": "4910c278704af7f6311c3cc971685bafe22245bcb32576c92a04a278823abdb1",
             "demo": {
                 "version": "v0.7.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-punchout-cxml-plugin": {
@@ -898,7 +881,7 @@
                     "sylius-company-accounts-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -920,13 +903,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "35480c085072b991e152219a04dcb7a779f312b593d3804351f669be59d3c37a",
             "demo": {
                 "version": "v1.3.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-purchase-approval-plugin": {
@@ -940,7 +923,7 @@
                     "sylius-webhook-outbox-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -954,7 +937,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -964,13 +946,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "6e18d0196a56fe6d4cf21de49c9d064db915299884f3eae8f7546de1897cef23",
+            "fingerprint": "98a83d2dbc75f081618ecde4d47913ba890e17c53057b4b4fd365b436cfb03ab",
             "demo": {
                 "version": "v1.5.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-quick-order-plugin": {
@@ -978,7 +960,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-quick-order-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1000,13 +982,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-quick-order-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "1143afb96ce34e07c99697f379f4883eda31eeedabf178d7cb58af11daf34136",
+            "fingerprint": "e990b239bee751194ee1a399c917299a3059b99f672959b1b4fe478f7c51aaef",
             "demo": {
                 "version": "v1.3.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-quote-request-plugin": {
@@ -1014,7 +996,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-quote-request-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1036,13 +1018,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-quote-request-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "fingerprint": "e3f249369b5f548c83c1d0fb2522d976a250752cfbfc7c1ac9818297e801870e",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-registration-approval-plugin": {
@@ -1052,7 +1034,7 @@
                 ],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1063,7 +1045,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1073,13 +1054,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "a76143afc4028280fe2da5338b0fdcdc7dba1fbbf1a6d11da1c6862bab0ba4d2",
+            "fingerprint": "e35b0e325350cb4f25674be4d9e2215f5de786a6b721ec9df355ad802ed1f441",
             "demo": {
                 "version": "v0.1.2",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-tier-pricing-plugin": {
@@ -1087,7 +1068,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1100,7 +1081,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1110,13 +1090,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "e8f50846a88ba1b8562933c04a9125131d6767a29a6d8e49403d96acfb4e8049",
+            "fingerprint": "0bde3e57fc3d87c2da6f0590654c054e2861488a78807e6aa2377c3d1539ae2c",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-timeline-plugin": {
@@ -1124,7 +1104,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-timeline-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1137,7 +1117,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1147,13 +1126,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-timeline-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "abbd4079ef2e545c1958bb0d89e4b26aa880cc5992c1f029858d12afefacc6c4",
+            "fingerprint": "94118f41d567455fd5b03dac4d1aafef797056a81137cfb72f17d637ec3aebe0",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-trade-credit-plugin": {
@@ -1166,7 +1145,7 @@
                     "sylius-platform-health-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1179,7 +1158,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1189,13 +1167,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "2a241069f5abc2038b34c1f6aed5a1a511a109b9865feddc6d83d349c4234055",
+            "fingerprint": "e1703af2f6b1e4b64545cf35f006277e46741cb57f7367273522c188a25132a3",
             "demo": {
                 "version": "v1.2.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-webhook-outbox-plugin": {
@@ -1205,7 +1183,7 @@
                     "sylius-platform-health-plugin"
                 ],
                 "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1218,7 +1196,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1228,13 +1205,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "0dd7163cfad72b89c9b79bade7817a6a8843243555ff2869f9345c0abdd35ed6",
+            "fingerprint": "09e857f0f4efb3dc8de3c29fe1d80ab4768b06dc7d5b64c2addc2daecbe1191c",
             "demo": {
                 "version": "v1.1.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         },
         "sylius-withdrawal-plugin": {
@@ -1242,7 +1219,7 @@
                 "requires": [],
                 "suggests": [],
                 "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/blob/main/composer.json",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
             "ci": {
                 "php": [
@@ -1255,7 +1232,6 @@
                     "2.3"
                 ],
                 "symfony": [
-                    "6.4",
                     "7.4",
                     "8.0"
                 ],
@@ -1265,13 +1241,13 @@
                     "postgres:17"
                 ],
                 "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             },
-            "fingerprint": "d754a02b6dced507ba6c77af6ac0d343ce952d28d52285952053ae4d9a72756d",
+            "fingerprint": "b4eb1abcd529fe53e122232c5fa51dd22b3f95fa1ec7f25c5e7a576bcd2aaabc",
             "demo": {
                 "version": "v1.0.0",
                 "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/composer.lock",
-                "checked_at": "2026-12-10"
+                "checked_at": "2026-12-11"
             }
         }
     }
