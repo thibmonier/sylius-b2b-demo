@@ -3,6 +3,10 @@
 - **Statut** : Accepté (2026-11-20), **rouverte le 2026-11-22** par Thibaut — sera remplacée par une nouvelle ADR à la livraison d'[US-313](../../project-management/backlog/user-stories/US-313.md)
 - **Contexte projet** : sylius-b2b-demo
 
+## Planification (2026-12-11)
+
+L'issue de veille #280 (lancement manuel du 2026-12-11) confirme les deux conditions de la décision du 2026-11-20 : 112 tags `php8.6` chez `dunglas/frankenphp` et aucun paquet verrouillé qui exclut PHP 8.6. US-313 est planifiée au sprint 64 (choix de Thibaut du 2026-12-11) ; la nouvelle ADR (T-313-05) remplacera celle-ci.
+
 ## Contexte
 
 PHP 8.6.0 est sorti le 19 novembre 2026, le jour même de la publication de sécurité qui a fait passer la démo de 8.5.12 à 8.5.13 (CVE-2026-129474, exécution de code à distance propre à la branche 8.5). La question posée : peut-on monter en 8.6 **en conservant l'architecture actuelle** — FrankenPHP et supercronic dans un seul conteneur (ADR-0002), mode classique avec threads bornés (ADR-0013) — et sans casser la compatibilité des composants utilisés ?
