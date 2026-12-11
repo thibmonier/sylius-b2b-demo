@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Stack;
 
 use App\Demo\Stack\DependabotPullRequest;
+use App\Demo\Stack\MainFailure;
 use App\Demo\Stack\PluginRepositoryStatus;
 use App\Demo\Stack\PluginsWatchSection;
 use PHPUnit\Framework\TestCase;
@@ -20,6 +21,48 @@ final class PluginsWatchSectionTest extends TestCase
         $output = $this->render(new PluginRepositoryStatus('sylius-quick-order-plugin', false, []));
 
         self::assertStringContainsString("### `main` rouge\n- [ ] sylius-quick-order-plugin : https://github.com/thibmonier/sylius-quick-order-plugin/actions?query=branch%3Amain", $output);
+    }
+
+    public function testARedDefaultBranchGivesTheFailedStepAndTheFirstRedRun(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-quick-order-plugin', false, [], new MainFailure(['Run static analysis (Sylius ~2.3.0, PHP 8.4)'], '2026-12-08')));
+
+        self::assertStringContainsString('- [ ] sylius-quick-order-plugin : https://github.com/thibmonier/sylius-quick-order-plugin/actions?query=branch%3Amain · étape en échec : Run static analysis (Sylius ~2.3.0, PHP 8.4) · rouge depuis le 2026-12-08', $output);
+    }
+
+    public function testSeveralFailedStepsAreAllGiven(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-a-plugin', false, [], new MainFailure(['Run static analysis (job 1)', 'Run Non-unit PHPUnit tests (job 2)'], '2026-12-08')));
+
+        self::assertStringContainsString('· étape en échec : Run static analysis (job 1) ; Run Non-unit PHPUnit tests (job 2) ·', $output);
+    }
+
+    public function testAnUnknownFailedStepSaysSo(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-a-plugin', false, [], new MainFailure([], '2026-12-08')));
+
+        self::assertStringContainsString('· étape en échec inconnue · rouge depuis le 2026-12-08', $output);
+    }
+
+    public function testAnUnknownFirstRedRunSaysSo(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-a-plugin', false, [], new MainFailure(['Build'])));
+
+        self::assertStringContainsString('· étape en échec : Build · date du premier run rouge inconnue', $output);
+    }
+
+    public function testARedStreakLongerThanTheHistoryReadIsABound(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-a-plugin', false, [], new MainFailure(['Build'], '2026-11-02', true)));
+
+        self::assertStringContainsString('· rouge depuis le 2026-11-02 ou avant', $output);
+    }
+
+    public function testARedDefaultBranchWithoutDetailsSaysBothAreUnknown(): void
+    {
+        $output = $this->render(new PluginRepositoryStatus('sylius-a-plugin', false, []));
+
+        self::assertStringContainsString('actions?query=branch%3Amain · étape en échec inconnue · date du premier run rouge inconnue', $output);
     }
 
     public function testAGreenMinorPullRequestIsReadyToMerge(): void
