@@ -41,14 +41,18 @@ Format : ce qui a marché, ce qui a coûté, actions SMART (comme aux sprints 56
 - **Une story qui déborde du sprint pour une raison de calendrier :** US-331 ne peut être close que par le run planifié, comme US-326 au sprint 62 (A-62-1).
 - **Tests locaux de la démo en PHP 8.5, CI en 8.6 :** il n'existe pas d'image `sylius-php:8.6-alpine`. Un écart de comportement propre à 8.6 ne se verrait qu'en CI.
 
-## Actions (SMART), proposées à Thibaut
+## Actions (SMART), approuvées par Thibaut le 2026-12-11
 
 | ID | Action | Responsable | Échéance | Mesure | Statut |
 |----|--------|-------------|----------|--------|--------|
-| A-64-1 | Vérification d'avant-push de la démo : `php bin/proof-check` sur l'hôte, code de sortie lu, après chaque rebase et avant chaque push, en plus de PHPStan, ECS et Rector (extension des règles 31 et 34) | orchestrateur | consigne du sprint 65 | aucun run de `main` du sprint 65 rouge sur « Published proof is up to date » | proposée. Variante à arbitrer : rendre l'étape bloquante sur PR, puisque la démo travaille une PR à la fois |
-| A-64-2 | Lire le run planifié des plugins du 2026-12-12 : vert dans les 16 dépôts → T-331-04 et US-331 « done » ; sinon, l'issue de veille donne l'étape et la date (A-63-3), et la correction passe en tête du sprint 65 | orchestrateur | 2026-12-12 | US-331 « done », ou une tâche du sprint 65 qui cite l'étape en échec | proposée |
-| A-64-3 | Ajouter l'étape `rector process --dry-run` à la CI des plugins dans les PR d'US-333, qui touchent déjà le workflow des 33 dépôts (matrice PHP 8.6) ; rouge vu en CI là où Rector trouve quelque chose | orchestrateur | sprint où US-333 est planifiée | les 33 workflows de plugins lancent Rector ; la règle 44 vaut pour tous les plugins | proposée, à arbitrer avec le périmètre d'US-333 |
+| A-64-1 | Vérification d'avant-push de la démo : `php bin/proof-check` sur l'hôte, code de sortie lu, après chaque rebase et avant chaque push, en plus de PHPStan, ECS et Rector (extension des règles 31 et 34) | orchestrateur | consigne du sprint 65 | aucun run de `main` du sprint 65 rouge sur « Published proof is up to date » | approuvée, consigne du sprint 65. Choix de Thibaut : les deux, `proof-check` sur l'hôte avant chaque push **et** l'étape rendue bloquante sur PR (tâche du sprint 65, rouge vu en CI avant le correctif) |
+| A-64-2 | Lire le run planifié des plugins du 2026-12-12 : vert dans les 16 dépôts → T-331-04 et US-331 « done » ; sinon, l'issue de veille donne l'étape et la date (A-63-3), et la correction passe en tête du sprint 65 | orchestrateur | 2026-12-12 | US-331 « done », ou une tâche du sprint 65 qui cite l'étape en échec | approuvée |
+| A-64-3 | Ajouter l'étape `rector process --dry-run` à la CI des plugins dans les PR d'US-333, qui touchent déjà le workflow des 33 dépôts (matrice PHP 8.6) ; rouge vu en CI là où Rector trouve quelque chose | orchestrateur | sprint où US-333 est planifiée | les 33 workflows de plugins lancent Rector ; la règle 44 vaut pour tous les plugins | approuvée, dans le périmètre d'US-333 |
 
 ## ROTI
 
-À donner par Thibaut.
+**5/5**, donné par Thibaut le 2026-12-11.
+
+## Suite donnée à l'issue de veille #280
+
+La partie PHP 8.6 est traitée (US-313) et Symfony 8.2.1 est monté (#281). Restent six montées dans la démo : `phpstan/phpstan-doctrine` 2.1.9 et les cinq releases de plugins du 2026-12-11 (digital-product-passport v0.4.1, facturx v1.2.2, order-hold v1.0.1, purchase-approval v1.5.1, trade-credit v1.2.1). L'issue reste ouverte jusqu'à leur montée.

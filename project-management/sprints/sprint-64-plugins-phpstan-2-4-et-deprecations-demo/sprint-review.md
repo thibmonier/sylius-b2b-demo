@@ -87,5 +87,5 @@ Règles vérifiées dans l'historique des PR :
 ## Reste à faire
 
 1. **T-331-04** : lire le run planifié des plugins du 2026-12-12. Vert dans les 16 dépôts → US-331 « done ». Sinon, la veille donne l'étape en échec et la date du premier rouge (T-TECH-64-04).
-2. Fermer l'issue de veille [#280](https://github.com/thibmonier/sylius-b2b-demo/issues/280) : les deux verrous de l'ADR-0021 sont levés et US-313 est livrée.
-3. Planifier le sprint 65. Candidates : US-333 (PHP 8.6 dans les plugins), US-327 (dès que les secrets Dependency-Track sont créés), US-300 à US-302.
+2. Issue de veille [#280](https://github.com/thibmonier/sylius-b2b-demo/issues/280) : PHP 8.6 et Symfony 8.2.1 traités ; restent `phpstan/phpstan-doctrine` 2.1.9 et les cinq releases de plugins du 2026-12-11 à monter dans la démo.
+3. Planifier le sprint 65. Candidates : la montée des six paquets de #280, l'étape `proof-check` bloquante sur PR (A-64-1), US-333 (PHP 8.6 dans les plugins, avec Rector dans leur CI, A-64-3), US-327 (dès que les secrets Dependency-Track sont créés), US-300 à US-302.
