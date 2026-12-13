@@ -9,6 +9,7 @@
 - **Dependabot :** aucune PR Dependabot ouverte dans les plugins. Les deux PR du thème (#36, #37) sont hors périmètre depuis T-315-01.
 - **Dépréciations :** la démo est à 0 sur `main`. Les 69 restantes viennent des bundles Sylius et sont comptées à part, dans la colonne « Demo, upstream fix ».
 - **Chiffres :** 11 points « done » sur 16 engagés (capacité 15, engagement à 107 % après l'ajout d'US-313). US-331 (5 points) est à 3 tâches sur 4.
+- **Mise à jour du 2026-12-13 :** le run planifié du 2026-12-12 est vert dans les 33 plugins, dont les 16 rouges du 2026-12-05. T-331-04 et US-331 sont faites : 16 points sur 16.
 - **Production :**
   - la démo tourne en **PHP 8.6.0** (ZTS) sur FrankenPHP 1.14.1 et Symfony 8.2.1 ;
   - les déploiements de #277 à #285 ont tous réussi du premier coup ;
@@ -19,7 +20,7 @@
 
 | Story | Points | PR | Rouge prouvé en CI | Statut |
 |-------|--------|----|--------------------|--------|
-| [US-331](../../backlog/user-stories/US-331.md) `main` des 16 plugins vert sous PHPStan 2.4 | 5 | 16 PR `fix/phpstan-2-4`, toutes fusionnées | le rouge est celui de `main` depuis le run planifié du 2026-12-05 (étape « Run static analysis ») | **En cours** (3/4 : reste le run planifié du 2026-12-12) |
+| [US-331](../../backlog/user-stories/US-331.md) `main` des 16 plugins vert sous PHPStan 2.4 | 5 | 16 PR `fix/phpstan-2-4`, toutes fusionnées | le rouge est celui de `main` depuis le run planifié du 2026-12-05 (étape « Run static analysis ») | **Fait** (4/4 : run planifié du 2026-12-12 vert, mis à jour le 2026-12-13) |
 | [US-315](../../backlog/user-stories/US-315.md) PR Dependabot des plugins | 3 | dpp #22, facturx #17, order-hold #10, platform-health #29, company-accounts #13, quick-order #14, webhook-outbox #13, purchase-approval #19, trade-credit #16 | aucun test ajouté | **Done** |
 | [US-332](../../backlog/user-stories/US-332.md) les 69 dépréciations de la démo | 3 | démo [#277](https://github.com/thibmonier/sylius-b2b-demo/pull/277) | run 48520111932 (13 échecs d'assertion) | **Done** |
 | [US-313](../../backlog/user-stories/US-313.md) démo en PHP 8.6 sur FrankenPHP 1.14 (ajoutée le 2026-12-11) | 5 | démo [#283](https://github.com/thibmonier/sylius-b2b-demo/pull/283), [#284](https://github.com/thibmonier/sylius-b2b-demo/pull/284) | runs 48756281067 (4 lignes de `PhpVersionTest`) et 48761357043 (veille PHP) | **Done** |
@@ -86,6 +87,6 @@ Règles vérifiées dans l'historique des PR :
 
 ## Reste à faire
 
-1. **T-331-04** : lire le run planifié des plugins du 2026-12-12. Vert dans les 16 dépôts → US-331 « done ». Sinon, la veille donne l'étape en échec et la date du premier rouge (T-TECH-64-04).
+1. **T-331-04** : lire le run planifié des plugins du 2026-12-12. Vert dans les 16 dépôts → US-331 « done ». Sinon, la veille donne l'étape en échec et la date du premier rouge (T-TECH-64-04). **Fait le 2026-12-13 : vert dans les 33 dépôts.**
 2. Issue de veille [#280](https://github.com/thibmonier/sylius-b2b-demo/issues/280) : PHP 8.6 et Symfony 8.2.1 traités ; restent `phpstan/phpstan-doctrine` 2.1.9 et les cinq releases de plugins du 2026-12-11 à monter dans la démo.
 3. Planifier le sprint 65. Candidates : la montée des six paquets de #280, l'étape `proof-check` bloquante sur PR (A-64-1), US-333 (PHP 8.6 dans les plugins, avec Rector dans leur CI, A-64-3), US-327 (dès que les secrets Dependency-Track sont créés), US-300 à US-302.
