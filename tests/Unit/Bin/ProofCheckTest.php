@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * US-168: bin/proof-check, the check that proof.json is not behind the repository (no network, no write), and the CI
@@ -100,12 +101,34 @@ final class ProofCheckTest extends TestCase
         self::assertSame(2, $this->check('--write')->getExitCode());
     }
 
-    public function testTheWorkflowRunsTheCheckInformativeOnPullRequestsAndBlockingOnMain(): void
+    /** A-64-1: a stale proof.json must fail the pull request, not only main (#278 merged green, main went red). */
+    public function testTheCodeQualityJobBlocksOnAStaleProofOnPullRequestsToo(): void
     {
-        $workflow = (string) file_get_contents(\dirname(__DIR__, 3) . '/.github/workflows/ci.yaml');
+        $step = $this->qualityProofStep();
 
-        self::assertStringContainsString('php bin/proof-check --summary="$GITHUB_STEP_SUMMARY"', $workflow);
-        self::assertStringContainsString("continue-on-error: \${{ github.event_name == 'pull_request' }}", $workflow);
+        self::assertSame('php bin/proof-check --summary="$GITHUB_STEP_SUMMARY"', $step['run'] ?? null);
+        self::assertArrayNotHasKey('continue-on-error', $step);
+    }
+
+    /** @return array<string, mixed> */
+    private function qualityProofStep(): array
+    {
+        $workflow = Yaml::parseFile(\dirname(__DIR__, 3) . '/.github/workflows/ci.yaml');
+        self::assertIsArray($workflow);
+        $jobs = $workflow['jobs'] ?? null;
+        self::assertIsArray($jobs);
+        $quality = $jobs['quality'] ?? null;
+        self::assertIsArray($quality);
+        $steps = $quality['steps'] ?? null;
+        self::assertIsArray($steps);
+
+        foreach ($steps as $step) {
+            if (\is_array($step) && 'Published proof is up to date' === ($step['name'] ?? null)) {
+                return $step;
+            }
+        }
+
+        self::fail('The quality job has no "Published proof is up to date" step.');
     }
 
     /** @param list<string> $slugs */
