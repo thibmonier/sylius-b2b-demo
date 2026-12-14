@@ -1,0 +1,33 @@
+# Tableau du sprint 66 — Sondes de commandes et plugins B2B (lot 2), Rector dans les 33 plugins, SBOM vers Dependency-Track
+
+> Vue mise à jour le 2026-12-14 depuis `.bmad/sprint-status.yaml` (`sprint-66`). À régénérer par `/bear-workflow:status --board` ; ne pas éditer à la main.
+
+**Objectif** : le plugin de santé voit les commandes immobilisées, les paiements en échec et la dérive des paniers abandonnés, cinq plugins B2B de plus remontent leurs sondes, Rector tourne dans la CI des 33 plugins, et le SBOM de la démo part dans Dependency-Track à chaque push sur main.
+
+| 🔲 À faire (19) | 🔄 En cours (0) | 👀 Review (0) | ✅ Fait (3) |
+|-----------------|-----------------|---------------|-------------|
+| T-TECH-66-02 · T-TECH-66-03 |  |  | T-TECH-66-01 |
+| T-302-02 · T-302-03 · T-302-04 · T-302-05 |  |  | T-302-01 |
+| T-305-02 · T-305-03 · T-305-04 · T-305-05 · T-305-06 · T-305-07 |  |  | T-305-01 |
+| T-334-01 · T-334-02 · T-334-03 · T-334-04 |  |  |  |
+| T-327-01 · T-327-02 · T-327-03 |  |  |  |
+
+## Par story
+
+| Story | Pts | Dépôt | Tâches | État |
+|-------|-----|-------|--------|------|
+| [US-302](tasks/US-302-tasks.md) | 5 | platform-health | 1/5 | 🔲 À faire |
+| [US-305](tasks/US-305-tasks.md) | 5 | 5 plugins | 1/7 | 🔲 À faire |
+| [US-334](tasks/US-334-tasks.md) | 3 | 10 plugins | 0/4 | 🔲 À faire |
+| [US-327](tasks/US-327-tasks.md) | 3 | démo | 0/3 | 🔲 À faire |
+
+## Par type
+
+| Type | Faites | Heures |
+|------|--------|--------|
+| [BE] | 0/9 | 0 h/22 h |
+| [DOC] | 2/4 | 2 h/4 h |
+| [OPS] | 1/7 | 1 h/9 h |
+| [TEST] | 0/2 | 0 h/6 h |
+
+Points engagés : 16/15 (107 %) · Points faits : 0/16 · Tâches : 3/22 faites · Heures : 3 h/41 h
