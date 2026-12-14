@@ -4,9 +4,9 @@
 
 **Objectif** : la CI des 33 plugins prouve PHP 8.6 et lance Rector, le plugin de santé contrôle la configuration de la boutique et le catalogue et gagne `--fail-on`, et aucune PR de la démo ne peut plus laisser `proof.json` en retard.
 
-| 🔲 À faire (1) | 🔄 En cours (1) | 👀 Review (1) | ✅ Fait (21) |
+| 🔲 À faire (0) | 🔄 En cours (1) | 👀 Review (1) | ✅ Fait (22) |
 |-----------------|-----------------|---------------|-------------|
-| T-TECH-65-06 |  | T-TECH-65-05 | T-TECH-65-01 · T-TECH-65-02 · T-TECH-65-03 · T-TECH-65-04 |
+|  |  | T-TECH-65-06 | T-TECH-65-01 · T-TECH-65-02 · T-TECH-65-03 · T-TECH-65-04 · T-TECH-65-05 |
 |  | T-333-05 |  | T-333-01 · T-333-02 · T-333-03 · T-333-04 |
 |  |  |  | T-322-01 · T-322-02 · T-322-03 |
 |  |  |  | T-320-01 · T-320-02 |
@@ -27,9 +27,9 @@
 
 | Type | Faites | Heures |
 |------|--------|--------|
-| [OPS] | 6/9 | 15,5 h/19 h |
+| [OPS] | 7/9 | 17,5 h/19 h |
 | [BE] | 6/6 | 20 h/20 h |
 | [TEST] | 6/6 | 15 h/15 h |
 | [DOC] | 3/3 | 3 h/3 h |
 
-Points engagés : 19/15 (127 %) · Points faits : 14/19 · Tâches : 21/24 faites · Heures : 53,5 h/57 h
+Points engagés : 19/15 (127 %) · Points faits : 14/19 · Tâches : 22/24 faites · Heures : 55,5 h/57 h
