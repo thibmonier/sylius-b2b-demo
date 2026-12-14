@@ -64,6 +64,7 @@ final class BatteryPassportDemoFixture extends AbstractFixture
         private readonly RepositoryInterface $channelRepository,
         #[Autowire(service: 'sylius.repository.tax_category')]
         private readonly RepositoryInterface $taxCategoryRepository,
+        private readonly ProductImageAttacher $imageAttacher,
     ) {
     }
 
@@ -124,6 +125,8 @@ final class BatteryPassportDemoFixture extends AbstractFixture
 
         $variant = $this->variant($channel, $names);
         $product->addVariant($variant);
+        // Sprint 65: the photo listed for BATT-001 in fixtures/images/manifest.csv, like the products of the CSV catalogue.
+        $this->imageAttacher->attach($product);
         $this->entityManager->persist($product);
 
         return $product;

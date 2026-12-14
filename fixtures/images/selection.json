@@ -862,6 +862,29 @@
         0.5
       ],
       "review": "ok"
+    },
+    {
+      "type": "batterie-traction",
+      "name_fr": "Batterie de traction industrielle (BATT-001, créé par BatteryPassportDemoFixture hors des CSV)",
+      "skus": [
+        "BATT-001"
+      ],
+      "file": "full-36594160.jpg",
+      "title": "Industrial Worker Inspecting Batteries in Warehouse",
+      "creator": "Heru Dharma",
+      "creator_url": "https://www.pexels.com/@heru-dharma-2148751843/",
+      "origin_url": "https://www.pexels.com/photo/36594160/",
+      "source": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "focus": [
+        0.45,
+        0.62
+      ],
+      "position": [
+        45,
+        62
+      ],
+      "review": "ok"
     }
   ],
   "pending": [],

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Demo\Images;
 
+use App\Demo\DataFixtures\BatteryPassportDemoFixture;
 use App\Demo\Images\Import\PhotoSelection;
 use App\Demo\Infrastructure\Csv\CsvProductReader;
 use PHPUnit\Framework\TestCase;
@@ -83,6 +84,8 @@ final class PhotoSelectionTest extends TestCase
                 $skus[] = $row['sku'];
             }
         }
+        // The battery of the passport demo, created by its fixture outside the CSV files, has its photo too.
+        $skus[] = BatteryPassportDemoFixture::PRODUCT_CODE;
 
         return $skus;
     }

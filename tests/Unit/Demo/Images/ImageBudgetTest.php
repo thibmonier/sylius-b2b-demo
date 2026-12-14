@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Demo\Images;
 
+use App\Demo\DataFixtures\BatteryPassportDemoFixture;
 use App\Demo\Images\Fetch\ImageProcessor;
 use App\Demo\Images\ImageManifest;
 use App\Demo\Images\ImageManifestAuditor;
@@ -65,8 +66,10 @@ final class ImageBudgetTest extends TestCase
                 $skus[] = $row['sku'];
             }
         }
+        // The battery of the passport demo is created by its fixture, outside the CSV files.
+        $skus[] = BatteryPassportDemoFixture::PRODUCT_CODE;
 
-        self::assertSame([], \array_values(\array_diff($this->manifest()->skus(), $skus)), 'Manifest rows of SKUs absent from the CSV files.');
+        self::assertSame([], \array_values(\array_diff($this->manifest()->skus(), $skus)), 'Manifest rows of SKUs absent from the CSV files and the fixtures.');
     }
 
     public function testTheManifestAndTheFolderListTheSameFiles(): void
