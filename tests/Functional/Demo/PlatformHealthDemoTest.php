@@ -38,8 +38,9 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
     private bool $recorded = false;
 
     /**
-     * The probes of the plugin (v0.4) by category, all measured on the demo, the two of the demo itself (US-321) and
-     * those the B2B plugins register when the health plugin is installed (US-304, T-TECH-60-04).
+     * The probes of the plugin (v0.8) by category, all measured on the demo, the two of the demo itself (US-321),
+     * those the B2B plugins register when the health plugin is installed (US-304, T-TECH-60-04) and the shop and
+     * catalog probes of v0.8 (US-300, US-301).
      */
     private const PROBES = [
         'environment' => [
@@ -72,7 +73,22 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             'purchase_approval.closed_orders',
             'trade_credit.stale_reservations',
         ],
+        'shop' => [
+            // US-300: shop configuration.
+            'shop.payment_methods',
+            'shop.shipping_methods',
+            'shop.locales',
+            'shop.currencies',
+            'shop.tax_zone',
+            'shop.tax_rates',
+            // US-301: catalog.
+            'shop.products_without_price',
+            'shop.products_without_image',
+            'shop.products_out_of_stock',
+        ],
     ];
+
+    private const PROBE_COUNT = 32;
 
     protected function tearDown(): void
     {
@@ -132,7 +148,7 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             $identifiers = $section->filter('[data-test-health-check]')->each(static fn (Crawler $row): string => (string) $row->attr('data-test-health-check'));
             self::assertEqualsCanonicalizing($probes, $identifiers, $category);
         }
-        self::assertCount(23, $results->filter('[data-test-health-check]'));
+        self::assertCount(self::PROBE_COUNT, $results->filter('[data-test-health-check]'));
     }
 
     public function testThePluginMigrationCreatedTheHeartbeatTable(): void
@@ -163,19 +179,19 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
 
     public function testEveryProbeHasItsStripAfterARecord(): void
     {
-        self::assertCount(23, $this->resultsAfterARecord()->filter('[data-test-health-history]'));
+        self::assertCount(self::PROBE_COUNT, $this->resultsAfterARecord()->filter('[data-test-health-history]'));
     }
 
     public function testEveryStripShowsThirtyDays(): void
     {
-        self::assertCount(23 * 30, $this->resultsAfterARecord()->filter('[data-test-health-history-day]'));
+        self::assertCount(self::PROBE_COUNT * 30, $this->resultsAfterARecord()->filter('[data-test-health-history-day]'));
     }
 
     public function testOnlyTheDayOfTheRecordIsMeasuredInEveryStrip(): void
     {
         $measured = $this->resultsAfterARecord()->filter('[data-test-health-history-day]:not([data-test-health-history-status="none"])');
 
-        self::assertCount(23, $measured);
+        self::assertCount(self::PROBE_COUNT, $measured);
     }
 
     public function testEveryWatchedTableIsATableOfTheDemo(): void
