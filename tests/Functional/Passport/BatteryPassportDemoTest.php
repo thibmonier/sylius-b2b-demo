@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Passport;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Sylius\Component\Core\Model\ProductInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\BatteryCategory;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\DigitalProductPassport;
@@ -43,6 +44,15 @@ final class BatteryPassportDemoTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('/product-passport/' . $this->passport()->getId(), (string) $client->getResponse()->getContent());
+    }
+
+    /** Sprint 65: shop.products_without_image of the health plugin counted BATT-001, the only enabled product without an image. */
+    public function testTheBatteryHasAMainImage(): void
+    {
+        self::bootKernel();
+        $product = $this->passport()->getProductVariant()->getProduct();
+        self::assertInstanceOf(ProductInterface::class, $product);
+        self::assertCount(1, $product->getImagesByType('main'), 'BATT-001 must show a photo like the products of the catalogue.');
     }
 
     private function passport(): DigitalProductPassport
