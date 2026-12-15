@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * US-327: sends the CycloneDX SBOM of the demo image to Dependency-Track (project sylius-b2b-demo, version main).
+ *
+ *   php bin/dependency-track-upload SBOM
+ *
+ * Declared without effect: the behaviour comes with the green commit.
+ */
+
+exit(0);
