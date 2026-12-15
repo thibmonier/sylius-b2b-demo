@@ -4,8 +4,8 @@
 
 | ID | Type | Contenu | Heures | Dépend de | Statut |
 |----|------|---------|--------|-----------|--------|
-| T-327-01 | [TEST] | bin/dependency-track-upload et DependencyTrackUploadTest (une ligne par scénario, sans réseau) ; rouge vu en CI d'abord | 3 h | — | 🔲 À faire |
-| T-327-02 | [OPS] | Étape du job Image scan and SBOM, push sur main seulement ; actions figées, zizmor vert | 1 h | T-327-01 | 🔲 À faire |
-| T-327-03 | [DOC] | durcissement-demo.md et proof.json ; premier envoi confirmé par Thibaut quand les secrets existent | 1 h | T-327-02 | 🔲 À faire |
+| T-327-01 | [TEST] | bin/dependency-track-upload et DependencyTrackUploadTest (une ligne par scénario, sans réseau) ; rouge vu en CI d'abord | 3 h | — | ✅ Fait |
+| T-327-02 | [OPS] | Étape du job Image scan and SBOM, push sur main seulement ; actions figées, zizmor vert | 1 h | T-327-01 | ✅ Fait |
+| T-327-03 | [DOC] | durcissement-demo.md et proof.json ; premier envoi confirmé par Thibaut quand les secrets existent | 1 h | T-327-02 | 🔄 En cours |
 
 **Total** : 5 h.
