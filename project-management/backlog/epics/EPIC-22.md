@@ -47,9 +47,9 @@ C'est exactement la leçon tirée du point d'extension du thème (PR #31 du 2026
 | [US-303](../user-stories/US-303.md) | Mécanisme des sondes facultatives : un plugin fournit sa sonde sans dépendre du plugin de santé | Must | 5 | 59 |
 | [US-300](../user-stories/US-300.md) | Sondes de configuration de boutique : canal sans paiement, sans livraison, sans locale, sans devise, zone ou taxe manquante | Must | 5 | 59 |
 | [US-301](../user-stories/US-301.md) | Sondes de catalogue : produits activés sans prix, sans image, sans stock ni réassort — avec lien vers la grille filtrée | Must | 5 | 59 |
-| US-302 | Sondes de flux de commandes : commandes immobilisées dans un état, paiements en échec, impayés, taux de paniers abandonnés | Must | 5 | 60 |
+| [US-302](../user-stories/US-302.md) | Sondes de flux de commandes : commandes immobilisées dans un état, paiements en échec, impayés, taux de paniers abandonnés | Must | 5 | 66 |
 | [US-304](../user-stories/US-304.md) | Sondes des plugins B2B (lot 1) : `webhook-outbox`, `purchase-approval`, `trade-credit` | Must | 5 | 60 |
-| US-305 | Sondes des plugins B2B (lot 2) : `punchout-cxml`, `facturx` / `einvoice-transmission`, `company-verification`, `b2b-mcp` | Should | 5 | 61 |
+| [US-305](../user-stories/US-305.md) | Sondes des plugins B2B (lot 2) : `punchout-cxml`, `facturx` / `einvoice-transmission`, `company-verification`, `b2b-mcp` | Should | 5 | 66 |
 | US-306 | Sondes des plugins de conformité : `gpsr`, `digital-product-passport`, `withdrawal` | Should | 3 | 61 |
 
 ## Dépendances
