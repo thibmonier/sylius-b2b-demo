@@ -1,0 +1,91 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * US-327: sends the CycloneDX SBOM of the demo image to Dependency-Track, project sylius-b2b-demo, version main: one
+ * version, replaced at each push on main, since main is what Railway deploys (the demo has no tag nor release).
+ *
+ *   php bin/dependency-track-upload SBOM
+ *
+ * Reads DEPENDENCY_TRACK_URL and DEPENDENCY_TRACK_API_KEY from the environment (repository secrets). Without one of them
+ * the upload is skipped (fork, secrets not created yet). The key is never written: not on the output, not in the job
+ * summary. The commit (GITHUB_SHA) and the processing token answered by Dependency-Track go to GITHUB_STEP_SUMMARY.
+ *
+ * Runs on the PHP of the GitHub runner: core PHP only, no dependency.
+ *
+ * Exit codes: 0 sent or skipped, 1 refused by Dependency-Track (non-2xx or unreachable), 2 usage error or unreadable SBOM.
+ */
+
+const PROJECT = 'sylius-b2b-demo';
+const VERSION = 'main';
+
+function fail(int $code, string $message): never
+{
+    fwrite(\STDERR, $message . "\n");
+    exit($code);
+}
+
+function readSbom(string $path): string
+{
+    $content = is_file($path) ? file_get_contents($path) : false;
+    if (false === $content) {
+        fail(2, sprintf('SBOM not found or unreadable: %s', $path));
+    }
+    $bom = json_decode($content, true);
+    if (!is_array($bom) || 'CycloneDX' !== ($bom['bomFormat'] ?? null)) {
+        fail(2, sprintf('Not a CycloneDX JSON SBOM: %s', $path));
+    }
+
+    return $content;
+}
+
+/**
+ * @return array{int, string} HTTP status (0 when unreachable) and response body
+ */
+function put(string $url, string $key, string $body): array
+{
+    $context = stream_context_create(['http' => [
+        'method' => 'PUT',
+        'header' => "Content-Type: application/json\r\nX-Api-Key: " . $key,
+        'content' => $body,
+        'ignore_errors' => true,
+        'timeout' => 60,
+    ]]);
+    $response = @file_get_contents(rtrim($url, '/') . '/api/v1/bom', false, $context);
+    $status = 1 === preg_match('/^HTTP\/\S+ (\d{3})/', $http_response_header[0] ?? '', $match) ? (int) $match[1] : 0;
+
+    return [$status, false === $response ? '' : $response];
+}
+
+function summarize(string $token): void
+{
+    $summary = getenv('GITHUB_STEP_SUMMARY');
+    $line = sprintf("SBOM sent to Dependency-Track: project `%s`, version `%s`, commit `%s`, token `%s`.\n", PROJECT, VERSION, getenv('GITHUB_SHA') ?: 'unknown', $token);
+    echo $line;
+    if (is_string($summary) && '' !== $summary) {
+        file_put_contents($summary, $line, \FILE_APPEND);
+    }
+}
+
+if (2 !== $argc) {
+    fail(2, 'usage: php bin/dependency-track-upload SBOM');
+}
+$sbom = readSbom($argv[1]);
+
+$url = (string) getenv('DEPENDENCY_TRACK_URL');
+$key = (string) getenv('DEPENDENCY_TRACK_API_KEY');
+if ('' === $url || '' === $key) {
+    echo "Dependency-Track: upload skipped, DEPENDENCY_TRACK_URL or DEPENDENCY_TRACK_API_KEY is not set.\n";
+    exit(0);
+}
+
+$body = json_encode(['projectName' => PROJECT, 'projectVersion' => VERSION, 'autoCreate' => true, 'bom' => base64_encode($sbom)], \JSON_THROW_ON_ERROR);
+[$status, $response] = put($url, $key, $body);
+if ($status < 200 || $status >= 300) {
+    fail(1, 0 === $status ? 'Dependency-Track unreachable.' : sprintf('Dependency-Track refused the SBOM: HTTP %d.', $status));
+}
+
+$token = json_decode($response, true);
+summarize(is_array($token) && is_string($token['token'] ?? null) ? $token['token'] : 'none');
