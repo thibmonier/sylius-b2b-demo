@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "193cab5b989b69abf4c61d617780ad3c",
+    "content-hash": "1a613f64daab685ec4a97da7ce2ddb37",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -17236,16 +17236,16 @@
         },
         {
             "name": "tmonier/sylius-b2b-mcp-plugin",
-            "version": "v2.0.0",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-b2b-mcp-plugin.git",
-                "reference": "495551f06f56eb30f75474b239d83e16165a1688"
+                "reference": "201f2a4d8c4e3040631a28ae07ce39daca5d7283"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-mcp-plugin/zipball/495551f06f56eb30f75474b239d83e16165a1688",
-                "reference": "495551f06f56eb30f75474b239d83e16165a1688",
+                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-mcp-plugin/zipball/201f2a4d8c4e3040631a28ae07ce39daca5d7283",
+                "reference": "201f2a4d8c4e3040631a28ae07ce39daca5d7283",
                 "shasum": ""
             },
             "require": {
@@ -17280,6 +17280,7 @@
                 "symfony/webpack-encore-bundle": "^2.2",
                 "tmonier/sylius-audit-log-plugin": "^1.0",
                 "tmonier/sylius-company-accounts-plugin": "^1.0",
+                "tmonier/sylius-platform-health-plugin": "^0.5",
                 "tmonier/sylius-purchase-approval-plugin": "^1.0",
                 "tmonier/sylius-quick-order-plugin": "^1.1",
                 "tmonier/sylius-quote-request-plugin": "^1.0",
@@ -17288,6 +17289,7 @@
             "suggest": {
                 "tmonier/sylius-audit-log-plugin": "Tool calls, consents and revocations mirrored into its audit log and customer history",
                 "tmonier/sylius-company-accounts-plugin": "Company orders visible to the member (per the company voters) in list_my_orders, get_order and reorder",
+                "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (failed tool calls) on the administration page and dashboard",
                 "tmonier/sylius-purchase-approval-plugin": "list_pending_approvals, the approval of an order in get_order, and (opt-in) decide_approval",
                 "tmonier/sylius-quick-order-plugin": "quick_order_add tool (lines by SKU, same validation as the quick order page) and reorder through the quick order rules",
                 "tmonier/sylius-quote-request-plugin": "request_quote and list_my_quotes tools",
@@ -17331,9 +17333,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/v2.0.0"
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/v2.1.0"
             },
-            "time": "2026-12-08T11:39:23+00:00"
+            "time": "2026-12-17T07:49:04+00:00"
         },
         {
             "name": "tmonier/sylius-b2b-predictive-analytics-plugin",
@@ -17417,22 +17419,23 @@
         },
         {
             "name": "tmonier/sylius-b2b-sales-copilot-plugin",
-            "version": "v1.3.2",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin.git",
-                "reference": "1ff833ea693fac1ec909d75b503b160ac418e094"
+                "reference": "3ff382f4f499cb42b76aabf6ba3a4d1aeeec744e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-sales-copilot-plugin/zipball/1ff833ea693fac1ec909d75b503b160ac418e094",
-                "reference": "1ff833ea693fac1ec909d75b503b160ac418e094",
+                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-sales-copilot-plugin/zipball/3ff382f4f499cb42b76aabf6ba3a4d1aeeec744e",
+                "reference": "3ff382f4f499cb42b76aabf6ba3a4d1aeeec744e",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2",
                 "sylius/sylius": "^2.2.9 || ^2.3",
-                "symfony/clock": "^6.4 || ^7.4 || ^8.0"
+                "symfony/clock": "^6.4 || ^7.4 || ^8.0",
+                "symfony/rate-limiter": "^6.4 || ^7.4 || ^8.0"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.1",
@@ -17442,7 +17445,7 @@
                 "rector/rector": "^2.0",
                 "sylius-labs/coding-standard": "^4.4",
                 "sylius/test-application": "^2.0.0@alpha",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
                 "symfony/css-selector": "^6.4 || ^7.4 || ^8.0",
                 "symfony/debug-bundle": "^6.4 || ^7.4 || ^8.0",
@@ -17450,13 +17453,12 @@
                 "symfony/dotenv": "^6.4 || ^7.4 || ^8.0",
                 "symfony/http-client": "^6.4 || ^7.4 || ^8.0",
                 "symfony/intl": "^6.4 || ^7.4 || ^8.0",
-                "symfony/rate-limiter": "^7.4",
                 "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
                 "symfony/webpack-encore-bundle": "^2.2"
             },
             "suggest": {
-                "symfony/ai-platform": "Required for real LLM calls (ai.enabled: true)"
+                "symfony/ai-platform": "^0.15, required for real LLM calls (ai.enabled: true)"
             },
             "type": "sylius-plugin",
             "extra": {
@@ -17495,9 +17497,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/tree/v1.3.2"
+                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/tree/v1.4.0"
             },
-            "time": "2026-11-01T11:52:21+00:00"
+            "time": "2026-12-17T07:49:25+00:00"
         },
         {
             "name": "tmonier/sylius-bulk-actions-plugin",
@@ -17579,16 +17581,16 @@
         },
         {
             "name": "tmonier/sylius-channel-access-plugin",
-            "version": "v0.2.0",
+            "version": "v0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-channel-access-plugin.git",
-                "reference": "e258adf52becad0b268f9349f42dfb56d59819d4"
+                "reference": "559cbce1b71c296c4e172a6f764ee8ba663f2f53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-channel-access-plugin/zipball/e258adf52becad0b268f9349f42dfb56d59819d4",
-                "reference": "e258adf52becad0b268f9349f42dfb56d59819d4",
+                "url": "https://api.github.com/repos/thibmonier/sylius-channel-access-plugin/zipball/559cbce1b71c296c4e172a6f764ee8ba663f2f53",
+                "reference": "559cbce1b71c296c4e172a6f764ee8ba663f2f53",
                 "shasum": ""
             },
             "require": {
@@ -17650,22 +17652,22 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-channel-access-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/tree/v0.2.0"
+                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/tree/v0.2.1"
             },
-            "time": "2026-10-16T17:03:09+00:00"
+            "time": "2026-12-17T07:50:23+00:00"
         },
         {
             "name": "tmonier/sylius-command-palette-plugin",
-            "version": "v1.1.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-command-palette-plugin.git",
-                "reference": "83a725c4012dfd6e13e17fcef29232c16351c093"
+                "reference": "419aaa53143553a71eb69000553176abbecb063f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-command-palette-plugin/zipball/83a725c4012dfd6e13e17fcef29232c16351c093",
-                "reference": "83a725c4012dfd6e13e17fcef29232c16351c093",
+                "url": "https://api.github.com/repos/thibmonier/sylius-command-palette-plugin/zipball/419aaa53143553a71eb69000553176abbecb063f",
+                "reference": "419aaa53143553a71eb69000553176abbecb063f",
                 "shasum": ""
             },
             "require": {
@@ -17730,9 +17732,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-command-palette-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/tree/v1.1.0"
+                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/tree/v1.1.1"
             },
-            "time": "2026-10-21T13:00:13+00:00"
+            "time": "2026-12-17T07:50:50+00:00"
         },
         {
             "name": "tmonier/sylius-company-accounts-plugin",
@@ -17906,16 +17908,16 @@
         },
         {
             "name": "tmonier/sylius-company-verification-plugin",
-            "version": "v0.1.0",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-company-verification-plugin.git",
-                "reference": "be45df1f35f910e7acd0a2ea0f3c16729fc3626a"
+                "reference": "e01f0fd915b4b4bf4ec5d234033bdc3e79a826f8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-company-verification-plugin/zipball/be45df1f35f910e7acd0a2ea0f3c16729fc3626a",
-                "reference": "be45df1f35f910e7acd0a2ea0f3c16729fc3626a",
+                "url": "https://api.github.com/repos/thibmonier/sylius-company-verification-plugin/zipball/e01f0fd915b4b4bf4ec5d234033bdc3e79a826f8",
+                "reference": "e01f0fd915b4b4bf4ec5d234033bdc3e79a826f8",
                 "shasum": ""
             },
             "require": {
@@ -17941,9 +17943,11 @@
                 "symfony/intl": "^6.4 || ^7.4 || ^8.0",
                 "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
-                "symfony/webpack-encore-bundle": "^2.2"
+                "symfony/webpack-encore-bundle": "^2.2",
+                "tmonier/sylius-platform-health-plugin": "^0.5"
             },
             "suggest": {
+                "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (companies left unverified) on the administration page and dashboard",
                 "tmonier/sylius-registration-approval-plugin": "The verification badge is also shown in Customers > Registrations (requires Sylius 2.3)"
             },
             "type": "sylius-plugin",
@@ -17984,9 +17988,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-company-verification-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/tree/v0.1.0"
+                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/tree/v0.2.0"
             },
-            "time": "2026-11-13T06:20:43+00:00"
+            "time": "2026-12-17T07:51:53+00:00"
         },
         {
             "name": "tmonier/sylius-container-fill-plugin",
@@ -18234,16 +18238,16 @@
         },
         {
             "name": "tmonier/sylius-einvoice-transmission-plugin",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin.git",
-                "reference": "f65086a2a4471852e16c4677bfb8091d0833bc47"
+                "reference": "7864feeaa27dbfd8eac70a1fd31946f889e297ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-einvoice-transmission-plugin/zipball/f65086a2a4471852e16c4677bfb8091d0833bc47",
-                "reference": "f65086a2a4471852e16c4677bfb8091d0833bc47",
+                "url": "https://api.github.com/repos/thibmonier/sylius-einvoice-transmission-plugin/zipball/7864feeaa27dbfd8eac70a1fd31946f889e297ac",
+                "reference": "7864feeaa27dbfd8eac70a1fd31946f889e297ac",
                 "shasum": ""
             },
             "require": {
@@ -18269,7 +18273,11 @@
                 "symfony/intl": "^6.4 || ^7.4 || ^8.0",
                 "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
-                "symfony/webpack-encore-bundle": "^2.2"
+                "symfony/webpack-encore-bundle": "^2.2",
+                "tmonier/sylius-platform-health-plugin": "^0.5"
+            },
+            "suggest": {
+                "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (transmitter not configured while invoices are logged) on the administration page and dashboard"
             },
             "type": "sylius-plugin",
             "extra": {
@@ -18308,9 +18316,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/tree/v0.2.0"
+                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/tree/v0.3.0"
             },
-            "time": "2026-10-24T10:18:50+00:00"
+            "time": "2026-12-17T07:48:37+00:00"
         },
         {
             "name": "tmonier/sylius-erp-flatfile-plugin",
@@ -18395,16 +18403,16 @@
         },
         {
             "name": "tmonier/sylius-facturx-plugin",
-            "version": "v1.2.2",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-facturx-plugin.git",
-                "reference": "69aa9862cd0f2869c46551a20b712bd5e1a3ee90"
+                "reference": "8b041a96d01104ae07f71adea1aaad6ec0eb5ae3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-facturx-plugin/zipball/69aa9862cd0f2869c46551a20b712bd5e1a3ee90",
-                "reference": "69aa9862cd0f2869c46551a20b712bd5e1a3ee90",
+                "url": "https://api.github.com/repos/thibmonier/sylius-facturx-plugin/zipball/8b041a96d01104ae07f71adea1aaad6ec0eb5ae3",
+                "reference": "8b041a96d01104ae07f71adea1aaad6ec0eb5ae3",
                 "shasum": ""
             },
             "require": {
@@ -18431,7 +18439,11 @@
                 "symfony/intl": "^6.4 || ^7.4 || ^8.0",
                 "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
-                "symfony/webpack-encore-bundle": "^2.2"
+                "symfony/webpack-encore-bundle": "^2.2",
+                "tmonier/sylius-platform-health-plugin": "^0.5"
+            },
+            "suggest": {
+                "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (incomplete seller settings) on the administration page and dashboard"
             },
             "type": "sylius-plugin",
             "extra": {
@@ -18472,9 +18484,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-facturx-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-facturx-plugin/tree/v1.2.2"
+                "source": "https://github.com/thibmonier/sylius-facturx-plugin/tree/v1.3.0"
             },
-            "time": "2026-12-11T06:50:06+00:00"
+            "time": "2026-12-17T07:48:51+00:00"
         },
         {
             "name": "tmonier/sylius-gpsr-plugin",
@@ -18717,16 +18729,16 @@
         },
         {
             "name": "tmonier/sylius-platform-health-plugin",
-            "version": "v0.8.0",
+            "version": "v0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-platform-health-plugin.git",
-                "reference": "723a19f1e15745ff2b0ed3b277270ce002abf95a"
+                "reference": "e964bcd165181ccbeaa9d7f373cdc4f470c0678f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-platform-health-plugin/zipball/723a19f1e15745ff2b0ed3b277270ce002abf95a",
-                "reference": "723a19f1e15745ff2b0ed3b277270ce002abf95a",
+                "url": "https://api.github.com/repos/thibmonier/sylius-platform-health-plugin/zipball/e964bcd165181ccbeaa9d7f373cdc4f470c0678f",
+                "reference": "e964bcd165181ccbeaa9d7f373cdc4f470c0678f",
                 "shasum": ""
             },
             "require": {
@@ -18799,9 +18811,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-platform-health-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/tree/v0.8.0"
+                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/tree/v0.9.0"
             },
-            "time": "2026-12-14T06:59:35+00:00"
+            "time": "2026-12-17T07:30:41+00:00"
         },
         {
             "name": "tmonier/sylius-punchout-cxml-plugin",
@@ -18982,16 +18994,16 @@
         },
         {
             "name": "tmonier/sylius-quick-order-plugin",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-quick-order-plugin.git",
-                "reference": "787046a4e376bbdd628925b4069465ba8a3d1812"
+                "reference": "67102ec7f868ce522b0b5e2371cbc9fe49a1650f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-quick-order-plugin/zipball/787046a4e376bbdd628925b4069465ba8a3d1812",
-                "reference": "787046a4e376bbdd628925b4069465ba8a3d1812",
+                "url": "https://api.github.com/repos/thibmonier/sylius-quick-order-plugin/zipball/67102ec7f868ce522b0b5e2371cbc9fe49a1650f",
+                "reference": "67102ec7f868ce522b0b5e2371cbc9fe49a1650f",
                 "shasum": ""
             },
             "require": {
@@ -19005,7 +19017,7 @@
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-doctrine": "^2.0",
                 "phpstan/phpstan-webmozart-assert": "^2.0",
-                "phpunit/phpunit": "^10.5",
+                "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5",
                 "rector/rector": "^2.0",
                 "sylius-labs/coding-standard": "^4.4",
                 "sylius/test-application": "^2.0.0@alpha",
@@ -19057,22 +19069,22 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-quick-order-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/tree/v1.3.0"
+                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/tree/v1.4.0"
             },
-            "time": "2026-10-21T13:00:03+00:00"
+            "time": "2026-12-17T07:49:50+00:00"
         },
         {
             "name": "tmonier/sylius-quote-request-plugin",
-            "version": "v1.1.0",
+            "version": "v1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-quote-request-plugin.git",
-                "reference": "828b7497bee5c325df997bc9573fdaa6fc46f23c"
+                "reference": "592fc07a7d11eabdeaf66e73404d5bee45758778"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-quote-request-plugin/zipball/828b7497bee5c325df997bc9573fdaa6fc46f23c",
-                "reference": "828b7497bee5c325df997bc9573fdaa6fc46f23c",
+                "url": "https://api.github.com/repos/thibmonier/sylius-quote-request-plugin/zipball/592fc07a7d11eabdeaf66e73404d5bee45758778",
+                "reference": "592fc07a7d11eabdeaf66e73404d5bee45758778",
                 "shasum": ""
             },
             "require": {
@@ -19144,22 +19156,22 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-quote-request-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/tree/v1.1.0"
+                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/tree/v1.2.0"
             },
-            "time": "2026-10-21T12:59:57+00:00"
+            "time": "2026-12-17T07:49:37+00:00"
         },
         {
             "name": "tmonier/sylius-registration-approval-plugin",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-registration-approval-plugin.git",
-                "reference": "b01d090a844316e6c995fba9db46427834dec662"
+                "reference": "dee4fa33f0dc285bc4570d6ad2e9c1280eedfd41"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-registration-approval-plugin/zipball/b01d090a844316e6c995fba9db46427834dec662",
-                "reference": "b01d090a844316e6c995fba9db46427834dec662",
+                "url": "https://api.github.com/repos/thibmonier/sylius-registration-approval-plugin/zipball/dee4fa33f0dc285bc4570d6ad2e9c1280eedfd41",
+                "reference": "dee4fa33f0dc285bc4570d6ad2e9c1280eedfd41",
                 "shasum": ""
             },
             "require": {
@@ -19222,9 +19234,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-registration-approval-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/tree/v0.1.2"
+                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/tree/v0.1.3"
             },
-            "time": "2026-10-16T17:22:48+00:00"
+            "time": "2026-12-17T07:50:13+00:00"
         },
         {
             "name": "tmonier/sylius-tier-pricing-plugin",
@@ -19384,16 +19396,16 @@
         },
         {
             "name": "tmonier/sylius-trade-credit-plugin",
-            "version": "v1.2.1",
+            "version": "v1.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-trade-credit-plugin.git",
-                "reference": "def62812ed95979a1ebf6e8f5407e23ec72f781f"
+                "reference": "a3e076e8c2f99b1b452ca977e5630688cac6e53f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-trade-credit-plugin/zipball/def62812ed95979a1ebf6e8f5407e23ec72f781f",
-                "reference": "def62812ed95979a1ebf6e8f5407e23ec72f781f",
+                "url": "https://api.github.com/repos/thibmonier/sylius-trade-credit-plugin/zipball/a3e076e8c2f99b1b452ca977e5630688cac6e53f",
+                "reference": "a3e076e8c2f99b1b452ca977e5630688cac6e53f",
                 "shasum": ""
             },
             "require": {
@@ -19465,22 +19477,22 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-trade-credit-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/tree/v1.2.1"
+                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/tree/v1.2.2"
             },
-            "time": "2026-12-11T06:50:31+00:00"
+            "time": "2026-12-17T07:51:56+00:00"
         },
         {
             "name": "tmonier/sylius-webhook-outbox-plugin",
-            "version": "v1.1.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-webhook-outbox-plugin.git",
-                "reference": "a25505ebbea7f554d72af776f8bb1300a5c13949"
+                "reference": "165081aabfb63a07da3e98492e81c6e98d930206"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-webhook-outbox-plugin/zipball/a25505ebbea7f554d72af776f8bb1300a5c13949",
-                "reference": "a25505ebbea7f554d72af776f8bb1300a5c13949",
+                "url": "https://api.github.com/repos/thibmonier/sylius-webhook-outbox-plugin/zipball/165081aabfb63a07da3e98492e81c6e98d930206",
+                "reference": "165081aabfb63a07da3e98492e81c6e98d930206",
                 "shasum": ""
             },
             "require": {
@@ -19509,7 +19521,7 @@
                 "symfony/runtime": "^6.4 || ^7.4 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.4 || ^8.0",
                 "symfony/webpack-encore-bundle": "^2.2",
-                "tmonier/sylius-platform-health-plugin": "^0.5"
+                "tmonier/sylius-platform-health-plugin": "^0.7"
             },
             "suggest": {
                 "tmonier/sylius-platform-health-plugin": "Shows the health probes of this plugin (webhook backlog, dead deliveries) on the administration page and dashboard"
@@ -19552,9 +19564,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/tree/v1.1.0"
+                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/tree/v1.1.1"
             },
-            "time": "2026-11-28T09:06:38+00:00"
+            "time": "2026-12-17T07:50:38+00:00"
         },
         {
             "name": "tmonier/sylius-withdrawal-plugin",

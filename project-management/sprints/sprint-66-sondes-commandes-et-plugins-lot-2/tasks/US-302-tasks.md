@@ -8,6 +8,6 @@
 | T-302-02 | [BE] | OrderFlowReader (DBAL) : commandes payées non expédiées, impayées, paiements en échec sur 24 h, taux d'abandon sur deux fenêtres de 24 h ; plafond à 500 ; trois bases de la matrice | 4 h | T-302-01 | ✅ Fait |
 | T-302-03 | [BE] | Les 4 sondes shop., résultat agrégé et lien vers la grille filtrée ; options orders.unshipped_after_days et orders.unpaid_after_days (entier ≥ 1) ; traductions et services | 3 h | T-302-02 | ✅ Fait |
 | T-302-04 | [TEST] | Tests unitaires (une ligne par borne), contrat de la catégorie, intégration du SQL ; rouge vu en CI d'abord | 3 h | T-302-01 | ✅ Fait |
-| T-302-05 | [OPS] | A-65-2 : candidat lancé sur les fixtures de la démo, avertissements notés dans la PR de release ; README, CHANGELOG ; v0.9.0 sur GO, démo en ^0.9 | 2 h | T-302-03, T-302-04 | 🔄 En cours |
+| T-302-05 | [OPS] | A-65-2 : candidat lancé sur les fixtures de la démo, avertissements notés dans la PR de release ; README, CHANGELOG ; v0.9.0 sur GO, démo en ^0.9 | 2 h | T-302-03, T-302-04 | ✅ Fait |
 
 **Total** : 13 h.
