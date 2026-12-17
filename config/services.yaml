@@ -116,17 +116,3 @@ services:
             $examples: '%demo.override_guide.examples%'
             $lastResort: '%demo.override_guide.last_resort%'
             $projectDir: '%kernel.project_dir%'
-
-    # symfony/ux-autocomplete 3.9.1 signs the extra options with the endpoint path, Sylius 2.3.4 does not (500 on the
-    # product edit page). Same service as Sylius', with the demo class; remove once Sylius passes the path itself.
-    sylius_admin.twig.component.product.product_attribute_autocomplete:
-        class: App\Demo\Admin\ProductAttributeAutocompleteComponent
-        autowire: false
-        autoconfigure: false
-        arguments:
-            - '@ux.autocomplete.checksum_calculator'
-            - '@router'
-        calls:
-            - setLiveResponder: ['@ux.live_component.live_responder']
-        tags:
-            - { name: sylius.live_component.admin, key: 'sylius_admin:product:product_attribute_autocomplete' }

@@ -72,11 +72,12 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             'purchase_approval.overdue',
             'purchase_approval.closed_orders',
             'trade_credit.stale_reservations',
-            // US-305: facturx v1.3, einvoice-transmission v0.3, company-verification v0.2, b2b-mcp v2.1.
+            // US-305: facturx v1.3, einvoice-transmission v0.3, company-verification v0.2, b2b-mcp v2.1, punchout-cxml v1.4.
             'facturx.seller_settings',
             'einvoice.transmitter',
             'company_verification.unverified_backlog',
             'mcp.tool_errors',
+            'punchout.refused_requests',
         ],
         'shop' => [
             // US-300: shop configuration.
@@ -98,7 +99,7 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
         ],
     ];
 
-    private const PROBE_COUNT = 40;
+    private const PROBE_COUNT = 41;
 
     protected function tearDown(): void
     {
