@@ -7,6 +7,6 @@
 | T-334-01 | [OPS] | Relevé rector --dry-run à jour dans les 10 dépôts (Docker) | 0,5 h | — | ✅ Fait |
 | T-334-02 | [BE] | company-verification, b2b-sales-copilot, quick-order, quote-request, registration-approval : changements Rector et étape Check Rector | 2,5 h | T-334-01 | ✅ Fait |
 | T-334-03 | [BE] | channel-access, purchase-approval, trade-credit, webhook-outbox, command-palette : changements Rector et étape Check Rector | 2 h | T-334-01 | ✅ Fait |
-| T-334-04 | [OPS] | CI de main suivie ; releases de correctif sur GO, démo montée si une release sort | 1 h | T-334-02, T-334-03 | 🔄 En cours |
+| T-334-04 | [OPS] | CI de main suivie ; releases de correctif sur GO, démo montée si une release sort | 1 h | T-334-02, T-334-03 | ✅ Fait |
 
 **Total** : 6 h.
