@@ -17,7 +17,7 @@
 | Story | Pts | Dépôt | Tâches | État |
 |-------|-----|-------|--------|------|
 | [US-302](tasks/US-302-tasks.md) | 5 | platform-health | 5/5 | ✅ Fait (#36, #37 ; v0.9.0 le 2026-12-17) |
-| [US-305](tasks/US-305-tasks.md) | 5 | 5 plugins | 6/7 | 🔄 En cours (4 releases le 2026-12-17 ; punchout bloquée par Sylius #19430) |
+| [US-305](tasks/US-305-tasks.md) | 5 | 5 plugins | 7/7 | ✅ Fait (5 releases le 2026-12-17, punchout après Sylius 2.3.5 ; 41 sondes en production) |
 | [US-334](tasks/US-334-tasks.md) | 3 | 10 plugins | 4/4 | ✅ Fait (8 releases le 2026-12-17) |
 | [US-327](tasks/US-327-tasks.md) | 3 | démo | 2/3 | 🔄 En cours (#300 fusionnée ; premier envoi en attente des secrets) |
 

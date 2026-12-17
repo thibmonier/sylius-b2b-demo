@@ -1,2 +1,9 @@
 imports:
     - { resource: "@SyliusMcpServerPlugin/config/config.yaml" }
+
+# sylius/mcp-server-plugin 0.4 puts NoPrivateNetworkHttpClient in front of its Shop API clients: an unknown or private
+# host is refused there, before the demo outbound guard (US-040) that McpOutboundGuardTest checks. In tests only, the two
+# hosts of that test pass the first layer so the guard beneath stays tested; production keeps both layers.
+when@test:
+    parameters:
+        sylius_mcp_server.http_client.private_network_allowed_hosts: ['not-the-demo.invalid', '127.0.0.1']
