@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a613f64daab685ec4a97da7ce2ddb37",
+    "content-hash": "fe29f9bdb146be3a47fd9c4393e0932a",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -9985,16 +9985,16 @@
         },
         {
             "name": "sylius/sylius",
-            "version": "v2.3.4",
+            "version": "v2.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/Sylius.git",
-                "reference": "5b2b8fd1c095b241d572733e803746bd07cc423b"
+                "reference": "e04fb5525376636f697a758f23fd6ab8db404c8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/Sylius/zipball/5b2b8fd1c095b241d572733e803746bd07cc423b",
-                "reference": "5b2b8fd1c095b241d572733e803746bd07cc423b",
+                "url": "https://api.github.com/repos/Sylius/Sylius/zipball/e04fb5525376636f697a758f23fd6ab8db404c8a",
+                "reference": "e04fb5525376636f697a758f23fd6ab8db404c8a",
                 "shasum": ""
             },
             "require": {
@@ -10261,7 +10261,7 @@
             "homepage": "https://sylius.com",
             "support": {
                 "issues": "https://github.com/Sylius/Sylius/issues",
-                "source": "https://github.com/Sylius/Sylius/tree/v2.3.4"
+                "source": "https://github.com/Sylius/Sylius/tree/v2.3.5"
             },
             "funding": [
                 {
@@ -10269,7 +10269,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-08T11:47:46+00:00"
+            "time": "2026-12-17T11:01:41+00:00"
         },
         {
             "name": "sylius/telemetry",
@@ -18817,16 +18817,16 @@
         },
         {
             "name": "tmonier/sylius-punchout-cxml-plugin",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-punchout-cxml-plugin.git",
-                "reference": "5acacf9f91059db4bdfe2af4224bafbb1ade020c"
+                "reference": "1c7e1067baee9b637bb7219d4a8f02c81623aec3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-punchout-cxml-plugin/zipball/5acacf9f91059db4bdfe2af4224bafbb1ade020c",
-                "reference": "5acacf9f91059db4bdfe2af4224bafbb1ade020c",
+                "url": "https://api.github.com/repos/thibmonier/sylius-punchout-cxml-plugin/zipball/1c7e1067baee9b637bb7219d4a8f02c81623aec3",
+                "reference": "1c7e1067baee9b637bb7219d4a8f02c81623aec3",
                 "shasum": ""
             },
             "require": {
@@ -18857,10 +18857,12 @@
                 "symfony/web-profiler-bundle": "^7.4 || ^8.0",
                 "symfony/webpack-encore-bundle": "^2.2",
                 "tmonier/sylius-company-accounts-plugin": "^1.1",
+                "tmonier/sylius-platform-health-plugin": "^0.5",
                 "winzou/state-machine-bundle": "^0.6"
             },
             "suggest": {
-                "tmonier/sylius-company-accounts-plugin": "Attach PunchOut buyers to a company: the linked customer must be an active member of it"
+                "tmonier/sylius-company-accounts-plugin": "Attach PunchOut buyers to a company: the linked customer must be an active member of it",
+                "tmonier/sylius-platform-health-plugin": "Shows the health probe of this plugin (refused PunchOut requests) on the administration page and dashboard"
             },
             "type": "sylius-plugin",
             "extra": {
@@ -18899,9 +18901,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/tree/v1.3.0"
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/tree/v1.4.0"
             },
-            "time": "2026-10-21T12:59:50+00:00"
+            "time": "2026-12-17T11:21:56+00:00"
         },
         {
             "name": "tmonier/sylius-purchase-approval-plugin",
