@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fe29f9bdb146be3a47fd9c4393e0932a",
+    "content-hash": "64b1da4f0a98e01cab804d8d65c6aca1",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -9172,16 +9172,16 @@
         },
         {
             "name": "sylius/grid-bundle",
-            "version": "v1.16.1",
+            "version": "v1.16.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/SyliusGridBundle.git",
-                "reference": "22ca062fe16a2618a4e264f6c86162236d4ae50c"
+                "reference": "2a3ace977b0342e6f0eff11c71eba49c9eb48166"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/SyliusGridBundle/zipball/22ca062fe16a2618a4e264f6c86162236d4ae50c",
-                "reference": "22ca062fe16a2618a4e264f6c86162236d4ae50c",
+                "url": "https://api.github.com/repos/Sylius/SyliusGridBundle/zipball/2a3ace977b0342e6f0eff11c71eba49c9eb48166",
+                "reference": "2a3ace977b0342e6f0eff11c71eba49c9eb48166",
                 "shasum": ""
             },
             "require": {
@@ -9299,7 +9299,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Sylius/SyliusGridBundle/issues",
-                "source": "https://github.com/Sylius/SyliusGridBundle/tree/v1.16.1"
+                "source": "https://github.com/Sylius/SyliusGridBundle/tree/v1.16.3"
             },
             "funding": [
                 {
@@ -9307,7 +9307,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-07-13T09:44:06+00:00"
+            "time": "2026-12-17T09:19:36+00:00"
         },
         {
             "name": "sylius/invoicing-plugin",
@@ -9510,61 +9510,51 @@
         },
         {
             "name": "sylius/mcp-server-plugin",
-            "version": "v0.3.1",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/McpServerPlugin.git",
-                "reference": "a899dd9936cbdf183e58b87f731a2d44bafdd311"
+                "reference": "e97aac18476933896e7a5ac9ce3d96c6694f1733"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/McpServerPlugin/zipball/a899dd9936cbdf183e58b87f731a2d44bafdd311",
-                "reference": "a899dd9936cbdf183e58b87f731a2d44bafdd311",
+                "url": "https://api.github.com/repos/Sylius/McpServerPlugin/zipball/e97aac18476933896e7a5ac9ce3d96c6694f1733",
+                "reference": "e97aac18476933896e7a5ac9ce3d96c6694f1733",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2",
                 "sylius/sylius": "^2.1",
+                "symfony/http-client": "^7.4.24 || ^8.1.12",
+                "symfony/http-foundation": "^7.4.13 || ^8.0.13",
                 "symfony/mcp-bundle": "^0.15"
             },
+            "conflict": {
+                "gedmo/doctrine-extensions": "<3.22.2"
+            },
             "require-dev": {
-                "behat/behat": "^3.16",
-                "dmore/behat-chrome-extension": "^1.4",
-                "dmore/chrome-mink-driver": "^2.9",
-                "friends-of-behat/mink": "^1.11",
-                "friends-of-behat/mink-browserkit-driver": "^1.6",
-                "friends-of-behat/mink-debug-extension": "^2.1",
-                "friends-of-behat/mink-extension": "^2.7",
-                "friends-of-behat/page-object-extension": "^0.3",
-                "friends-of-behat/suite-settings-extension": "^1.1",
-                "friends-of-behat/symfony-extension": "^2.6",
-                "friends-of-behat/variadic-extension": "^1.6",
-                "matthiasnoback/symfony-config-test": "^5.1",
-                "matthiasnoback/symfony-dependency-injection-test": "^5.1",
+                "matthiasnoback/symfony-config-test": "^5.1 || ^6.2",
+                "matthiasnoback/symfony-dependency-injection-test": "^5.1 || ^6.3",
                 "nyholm/psr7": "^1.8",
-                "phpstan/phpstan": "^1.12",
-                "phpstan/phpstan-doctrine": "^1.3",
-                "phpstan/phpstan-webmozart-assert": "^1.2",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-doctrine": "^2.0",
+                "phpstan/phpstan-webmozart-assert": "^2.0",
                 "phpunit/phpunit": "^10.5",
-                "robertfausk/behat-panther-extension": "^1.1",
                 "sylius-labs/coding-standard": "^4.4",
-                "sylius/sylius-rector": "^2.0",
+                "sylius/sylius-rector": "^3.0",
                 "sylius/test-application": "^2.1.0@alpha",
-                "symfony/browser-kit": "^6.4 || ^7.1",
-                "symfony/debug-bundle": "^6.4 || ^7.1",
-                "symfony/dotenv": "^6.4 || ^7.1",
+                "symfony/browser-kit": "^7.4 || ^8.0",
+                "symfony/debug-bundle": "^7.4 || ^8.0",
+                "symfony/dotenv": "^7.4 || ^8.0",
                 "symfony/flex": "^2.4",
-                "symfony/http-client": "^6.4 || ^7.1",
-                "symfony/intl": "^6.4 || ^7.1",
-                "symfony/property-info": "^7.3",
-                "symfony/type-info": ">=7.2 <7.4",
-                "symfony/web-profiler-bundle": "^6.4 || ^7.1",
+                "symfony/intl": "^7.4 || ^8.0",
+                "symfony/web-profiler-bundle": "^7.4 || ^8.0",
                 "symfony/webpack-encore-bundle": "^2.2"
             },
             "type": "sylius-plugin",
             "extra": {
                 "symfony": {
-                    "require": "^7.2"
+                    "require": "^7.4"
                 },
                 "public-dir": "vendor/sylius/test-application/public"
             },
@@ -9585,7 +9575,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Sylius/McpServerPlugin/issues",
-                "source": "https://github.com/Sylius/McpServerPlugin/tree/v0.3.1"
+                "source": "https://github.com/Sylius/McpServerPlugin/tree/v0.4.0"
             },
             "funding": [
                 {
@@ -9593,7 +9583,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-13T06:42:19+00:00"
+            "time": "2026-12-17T08:59:52+00:00"
         },
         {
             "name": "sylius/pdf-generation-bundle",
@@ -17236,16 +17226,16 @@
         },
         {
             "name": "tmonier/sylius-b2b-mcp-plugin",
-            "version": "v2.1.0",
+            "version": "v2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thibmonier/sylius-b2b-mcp-plugin.git",
-                "reference": "201f2a4d8c4e3040631a28ae07ce39daca5d7283"
+                "reference": "f69130002c163a978f11a2f63c1548385d6bd5ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-mcp-plugin/zipball/201f2a4d8c4e3040631a28ae07ce39daca5d7283",
-                "reference": "201f2a4d8c4e3040631a28ae07ce39daca5d7283",
+                "url": "https://api.github.com/repos/thibmonier/sylius-b2b-mcp-plugin/zipball/f69130002c163a978f11a2f63c1548385d6bd5ad",
+                "reference": "f69130002c163a978f11a2f63c1548385d6bd5ad",
                 "shasum": ""
             },
             "require": {
@@ -17253,7 +17243,7 @@
                 "mcp/sdk": "^0.9",
                 "nyholm/psr7": "^1.8",
                 "php": "^8.2",
-                "sylius/mcp-server-plugin": "^0.3",
+                "sylius/mcp-server-plugin": "^0.3 || ^0.4",
                 "sylius/sylius": "^2.2.9 || ^2.3",
                 "symfony/clock": "^7.4 || ^8.0",
                 "symfony/lock": "^7.4 || ^8.0",
@@ -17333,9 +17323,9 @@
             ],
             "support": {
                 "issues": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/issues",
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/v2.1.0"
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/v2.1.1"
             },
-            "time": "2026-12-17T07:49:04+00:00"
+            "time": "2026-12-17T13:52:40+00:00"
         },
         {
             "name": "tmonier/sylius-b2b-predictive-analytics-plugin",
