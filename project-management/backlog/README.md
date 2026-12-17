@@ -79,3 +79,16 @@ US-312), 113 points, sprints 56 à 61 proposés. Fiches écrites : US-286 à US-
 [US-316](user-stories/US-316.md) — Spike Peppol : adaptateur de transmission vers le réseau Peppol pour einvoice-transmission · [EPIC-14](epics/EPIC-14.md) · Should · 3 points · à planifier. Demande de Thibaut du 2026-11-23.
 
 [US-317](user-stories/US-317.md) — Spike ERP, flux retour : statuts de commande, expéditions et suivi importés depuis l'ERP · [EPIC-14](epics/EPIC-14.md) · Should · 3 points · à planifier. Demande de Thibaut du 2026-11-23 ; prolonge erp-flatfile v0.2.0 (prix et stock déjà importés).
+
+## Nouveaux plugins : sécurité des transactions (2026-12-17)
+
+Demande de Thibaut du 2026-12-17. Deux paquets, `tmonier/sylius-order-risk-plugin` (score de risque par commande, expédition bloquée et file de revue ADV) et `tmonier/sylius-account-security-plugin` (connexions inhabituelles, changements sensibles, essais de mots de passe, double authentification), plus des signaux livrés par `company-verification`, `trade-credit`, `purchase-approval` et `facturx`. 12 stories (US-336 à US-347), 53 points ; fiches rédigées au cadrage de leur sprint.
+
+| Epic | Titre | Stories | Points |
+|---|---|---|---|
+| [EPIC-24](epics/EPIC-24.md) | Sécurité des transactions : comptes clients protégés et commandes à risque signalées à l'ADV | 12 | 53 |
+
+**MoSCoW** : Must 7 stories (31 points), Should 3 stories (16 points), Could 2 stories (6 points).
+
+**Décisions de cadrage du 2026-12-17** : aucun prestataire de paiement pour l'instant ; double authentification facultative pour le client, exigible par une entreprise pour ses acheteurs ; une commande en revue bloque l'expédition seulement ; plugins autonomes d'abord, la démo ensuite.
+
