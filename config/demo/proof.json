@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-17T09:52:17Z",
+    "generated_at": "2026-12-17T16:34:44Z",
     "plugins": {
         "sylius-admin-order-creation-plugin": {
             "version": {
@@ -61,7 +61,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/actions/runs/49129060625",
+                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/actions/runs/50039002437",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -81,7 +81,7 @@
             },
             "coverage": {
                 "value": 86.84,
-                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/runs/151129604431",
+                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/runs/154257619706",
                 "checked_at": "2026-12-17"
             }
         },
@@ -103,7 +103,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/actions/runs/49129087652",
+                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/actions/runs/50039006435",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -123,7 +123,7 @@
             },
             "coverage": {
                 "value": 82.63,
-                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/runs/151130876151",
+                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/runs/154257748390",
                 "checked_at": "2026-12-17"
             }
         },
@@ -145,7 +145,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/actions/runs/49128608681",
+                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/actions/runs/50039011063",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -165,13 +165,13 @@
             },
             "coverage": {
                 "value": 87.75,
-                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/runs/151127227233",
+                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/runs/154257661656",
                 "checked_at": "2026-12-17"
             }
         },
         "sylius-b2b-mcp-plugin": {
             "version": {
-                "value": "v2.1.0",
+                "value": "v2.1.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-mcp-plugin",
                 "checked_at": "2026-12-17"
             },
@@ -187,7 +187,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/50022939676",
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/50068688280",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -207,7 +207,7 @@
             },
             "coverage": {
                 "value": 89.69,
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/154202771288",
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/154360041385",
                 "checked_at": "2026-12-17"
             }
         },
@@ -397,7 +397,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/actions/runs/50022955093",
+                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/actions/runs/50039018727",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -417,7 +417,7 @@
             },
             "coverage": {
                 "value": 95.37,
-                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/runs/154202235960",
+                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/runs/154258579619",
                 "checked_at": "2026-12-17"
             }
         },
@@ -565,7 +565,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/actions/runs/49128126145",
+                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/actions/runs/50039024789",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -585,7 +585,7 @@
             },
             "coverage": {
                 "value": 82.44,
-                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/runs/151125555806",
+                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/runs/154259171557",
                 "checked_at": "2026-12-17"
             }
         },
@@ -607,7 +607,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/actions/runs/49129214409",
+                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/actions/runs/50039031038",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -627,7 +627,7 @@
             },
             "coverage": {
                 "value": 94.62,
-                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/runs/151130670122",
+                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/runs/154260154988",
                 "checked_at": "2026-12-17"
             }
         },
@@ -859,7 +859,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/actions/runs/49128637348",
+                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/actions/runs/50039036646",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -879,7 +879,7 @@
             },
             "coverage": {
                 "value": 68.62,
-                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/runs/151129158827",
+                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/runs/154258734122",
                 "checked_at": "2026-12-17"
             }
         },
@@ -969,7 +969,7 @@
         },
         "sylius-punchout-cxml-plugin": {
             "version": {
-                "value": "v1.3.0",
+                "value": "v1.4.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-punchout-cxml-plugin",
                 "checked_at": "2026-12-17"
             },
@@ -984,8 +984,8 @@
                 "checked_at": "2026-12-17"
             },
             "ci": {
-                "value": "failure",
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/49755177946",
+                "value": "success",
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/50039042510",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -1004,6 +1004,7 @@
                 "checked_at": "2026-12-17"
             },
             "coverage": {
+                "stale": true,
                 "value": 83.53,
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/runs/153414209595",
                 "checked_at": "2026-12-17"
@@ -1195,7 +1196,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/actions/runs/49128455088",
+                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/actions/runs/50039047914",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -1215,7 +1216,7 @@
             },
             "coverage": {
                 "value": 80.86,
-                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/runs/151127674813",
+                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/runs/154259046441",
                 "checked_at": "2026-12-17"
             }
         },
@@ -1391,7 +1392,7 @@
     "delivery": {
         "ci": {
             "value": "success",
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/50022137422",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/50082754438",
             "checked_at": "2026-12-17"
         },
         "phpstan": {
@@ -1420,13 +1421,13 @@
             "checked_at": "2026-12-17"
         },
         "tests": {
-            "value": 376,
+            "value": 377,
             "source": "https://github.com/thibmonier/sylius-b2b-demo/tree/main/tests",
             "checked_at": "2026-12-17"
         },
         "coverage": {
             "value": 93.23,
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/154202366642",
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/154413223233",
             "checked_at": "2026-12-17"
         }
     }
