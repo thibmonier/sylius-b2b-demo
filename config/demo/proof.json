@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-17T16:34:44Z",
+    "generated_at": "2026-12-17T16:45:00Z",
     "plugins": {
         "sylius-admin-order-creation-plugin": {
             "version": {
@@ -985,7 +985,7 @@
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/50039042510",
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/50102728106",
                 "checked_at": "2026-12-17"
             },
             "phpstan": {
@@ -1004,9 +1004,8 @@
                 "checked_at": "2026-12-17"
             },
             "coverage": {
-                "stale": true,
                 "value": 83.53,
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/runs/153414209595",
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/runs/154482790514",
                 "checked_at": "2026-12-17"
             }
         },

@@ -1,0 +1,93 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Replaces the local copy of the SBOM (default var/sbom, ignored by git) with the artifact image-scan-and-sbom of the
+ * last green CI run on main: sbom.cdx.json (CycloneDX) and image-scan.txt (Trivy report), the image Railway deploys.
+ *
+ *   php bin/sbom-fetch [DIR]
+ *
+ * Needs the GitHub CLI, logged in (GH_BIN overrides the binary, for the tests). The copy is replaced only when both
+ * files were downloaded: a missing run, a failed download or an incomplete artifact leave it untouched.
+ * shortcut: a local copy for reading; once Dependency-Track receives each SBOM (US-327), read it there instead.
+ *
+ * Exit codes: 0 replaced, 1 nothing replaced (no green run, gh or download failure, incomplete artifact).
+ */
+
+const REPOSITORY = 'thibmonier/sylius-b2b-demo';
+const ARTIFACT = 'image-scan-and-sbom';
+const FILES = ['sbom.cdx.json', 'image-scan.txt'];
+
+function fail(string $message): never
+{
+    fwrite(\STDERR, $message . "\n");
+    exit(1);
+}
+
+/** @param list<string> $arguments */
+function gh(array $arguments, ?string &$output = null): int
+{
+    $command = array_merge([getenv('GH_BIN') ?: 'gh'], $arguments);
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) {
+        fail('Cannot run gh.');
+    }
+    $output = (string) stream_get_contents($pipes[1]);
+    $error = (string) stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    $code = proc_close($process);
+    if ($code !== 0) {
+        fwrite(\STDERR, $error);
+    }
+
+    return $code;
+}
+
+/** @return array{databaseId: int, headSha: string, createdAt: string} */
+function lastGreenRun(): array
+{
+    $code = gh(['run', 'list', '--repo', REPOSITORY, '--workflow', 'CI', '--branch', 'main', '--status', 'success', '--limit', '1', '--json', 'databaseId,headSha,createdAt'], $output);
+    $runs = json_decode((string) $output, true);
+    if ($code !== 0 || !is_array($runs)) {
+        fail('Cannot list the CI runs of main (is gh logged in?).');
+    }
+    $run = $runs[0] ?? null;
+    if (!is_array($run) || !is_int($run['databaseId'] ?? null) || !is_string($run['headSha'] ?? null)) {
+        fail('No green CI run on main.');
+    }
+
+    return ['databaseId' => $run['databaseId'], 'headSha' => $run['headSha'], 'createdAt' => (string) ($run['createdAt'] ?? '')];
+}
+
+function download(int $runId): string
+{
+    $staging = sys_get_temp_dir() . '/sbom-fetch-' . bin2hex(random_bytes(4));
+    if (gh(['run', 'download', (string) $runId, '--repo', REPOSITORY, '-n', ARTIFACT, '-D', $staging]) !== 0) {
+        fail('Download of the artifact ' . ARTIFACT . ' of run ' . $runId . ' failed.');
+    }
+    foreach (FILES as $file) {
+        if (!is_file($staging . '/' . $file)) {
+            fail('The artifact of run ' . $runId . ' has no ' . $file . ': local copy kept.');
+        }
+    }
+
+    return $staging;
+}
+
+$target = $argv[1] ?? dirname(__DIR__) . '/var/sbom';
+$run = lastGreenRun();
+$staging = download($run['databaseId']);
+if (!is_dir($target) && !mkdir($target, 0o775, true)) {
+    fail('Cannot create ' . $target . '.');
+}
+foreach (FILES as $file) {
+    if (!rename($staging . '/' . $file, $target . '/' . $file)) {
+        fail('Cannot write ' . $target . '/' . $file . '.');
+    }
+}
+@rmdir($staging);
+
+printf("%s: run %d, commit %s, %s.\n", $target, $run['databaseId'], substr($run['headSha'], 0, 7), $run['createdAt']);
