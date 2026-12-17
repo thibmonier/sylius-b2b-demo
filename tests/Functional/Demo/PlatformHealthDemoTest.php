@@ -38,9 +38,9 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
     private bool $recorded = false;
 
     /**
-     * The probes of the plugin (v0.8) by category, all measured on the demo, the two of the demo itself (US-321),
-     * those the B2B plugins register when the health plugin is installed (US-304, T-TECH-60-04) and the shop and
-     * catalog probes of v0.8 (US-300, US-301).
+     * The probes of the plugin (v0.9) by category, all measured on the demo, the two of the demo itself (US-321),
+     * those the B2B plugins register when the health plugin is installed (US-304, T-TECH-60-04; US-305), the shop
+     * and catalog probes of v0.8 (US-300, US-301) and the order flow probes of v0.9 (US-302).
      */
     private const PROBES = [
         'environment' => [
@@ -72,6 +72,11 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             'purchase_approval.overdue',
             'purchase_approval.closed_orders',
             'trade_credit.stale_reservations',
+            // US-305: facturx v1.3, einvoice-transmission v0.3, company-verification v0.2, b2b-mcp v2.1.
+            'facturx.seller_settings',
+            'einvoice.transmitter',
+            'company_verification.unverified_backlog',
+            'mcp.tool_errors',
         ],
         'shop' => [
             // US-300: shop configuration.
@@ -85,10 +90,15 @@ final class PlatformHealthDemoTest extends DemoAdminWebTestCase
             'shop.products_without_price',
             'shop.products_without_image',
             'shop.products_out_of_stock',
+            // US-302: order flow.
+            'shop.orders_unshipped',
+            'shop.orders_unpaid',
+            'shop.payments_failed',
+            'shop.carts_abandoned',
         ],
     ];
 
-    private const PROBE_COUNT = 32;
+    private const PROBE_COUNT = 40;
 
     protected function tearDown(): void
     {
