@@ -92,3 +92,9 @@ Demande de Thibaut du 2026-12-17. Deux paquets, `tmonier/sylius-order-risk-plugi
 
 **Décisions de cadrage du 2026-12-17** : aucun prestataire de paiement pour l'instant ; double authentification facultative pour le client, exigible par une entreprise pour ses acheteurs ; une commande en revue bloque l'expédition seulement ; plugins autonomes d'abord, la démo ensuite.
 
+## Page des plugins et Marketplace Sylius (2026-12-17)
+
+[US-348](user-stories/US-348.md) — Page des plugins : les versions affichées suivent Packagist, et un retard se voit · [EPIC-12](epics/EPIC-12.md) · Should · 3 points · à planifier. Demande de Thibaut du 2026-12-17.
+
+[US-349](user-stories/US-349.md) — Marketplace Sylius : tous les plugins éligibles publiés, sur le même modèle · [EPIC-14](epics/EPIC-14.md) · Should · 5 points · à planifier. Demande de Thibaut du 2026-12-17 ; publication après son GO.
+
