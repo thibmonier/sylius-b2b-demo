@@ -2,18 +2,18 @@
 # Demo image (ADR-0002): FrankenPHP (Caddy) serves the shop, supercronic runs the scheduled tasks.
 
 # Base images are pinned by digest (US-081); Dependabot proposes the updates (tag and digest move together).
-ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:2217ec236f2b5c2f03a1b3bef667e22667825adcf695a731b46f919769c2f1ba
+ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:0d25e435c535135cce6883283f5801e68dff1909eec74957d6614a01aa0af14f
 
 FROM ${PHP_IMAGE} AS base
 ARG TARGETARCH
 ARG WKHTMLTOX_VERSION=0.12.6.1-3
-ARG SUPERCRONIC_VERSION=v0.2.49
+ARG SUPERCRONIC_VERSION=v0.2.52
 # SHA256 of the pinned downloads; supercronic matches the SHA1 of its release notes,
 # wkhtmltox publishes no checksum (recorded at first download). Update them with the versions.
 ARG WKHTMLTOX_SHA256_AMD64=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
 ARG WKHTMLTOX_SHA256_ARM64=b6606157b27c13e044d0abbe670301f88de4e1782afca4f9c06a5817f3e03a9c
-ARG SUPERCRONIC_SHA256_AMD64=a53ae236602c7338aba3fbaff40bda6300eae3b9fedb8261eb06cfe3724430c1
-ARG SUPERCRONIC_SHA256_ARM64=02aa0cb229ba09050cba6638059dadb9eedc2276632ea43d6a57a2f8c1629dd5
+ARG SUPERCRONIC_SHA256_AMD64=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f
+ARG SUPERCRONIC_SHA256_ARM64=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d
 # Date of the last Debian security fix taken: changing it rebuilds the apt layer below. Comments inside a RUN do not
 # count in the build cache key, so a new fix that only edits them keeps the cached layer with the old package.
 ARG APT_SECURITY_REFRESH=2026-12-17
@@ -21,10 +21,10 @@ WORKDIR /app
 RUN install-php-extensions intl gd zip exif pdo_mysql opcache mbstring bcmath \
  && apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libjpeg62-turbo libxrender1 libxext6 xfonts-75dpi xfonts-base \
- # The pinned base image ships linux-libc-dev 6.1.187 (CVE-2026-98621, CRITICAL, fixed in 6.1.190; CVE-2026-99362, CRITICAL,
- # fixed in 6.1.192-3, 2026-11-27; CVE-2026-139281, CRITICAL, fixed in 6.1.194-1, 2026-12-09;
- # CVE-2026-145924 and CVE-2026-146213, CRITICAL, fixed in 6.1.195-1, 2026-12-17) and libbrotli1 1.0.9-2+b6 (CVE-2026-111497, CRITICAL, fixed in 1.0.9-2+deb12u1): upgraded
- # on their own (bump APT_SECURITY_REFRESH above for a new fix).
+ # linux-libc-dev and libbrotli1 brought CRITICAL CVEs through older base images (CVE-2026-98621, CVE-2026-99362,
+ # CVE-2026-139281, CVE-2026-145924, CVE-2026-146213, CVE-2026-111497). The base image of 2026-12-17 (FrankenPHP 1.14.2)
+ # already ships the fixed 6.1.195-1 and 1.0.9-2+deb12u1; the upgrade stays for the next Debian fix that lands before
+ # a new base image (bump APT_SECURITY_REFRESH above for it).
  && apt-get install -y --no-install-recommends --only-upgrade linux-libc-dev libbrotli1 \
  && case "${TARGETARCH}" in \
       amd64) WKHTMLTOX_SHA256="${WKHTMLTOX_SHA256_AMD64}"; SUPERCRONIC_SHA256="${SUPERCRONIC_SHA256_AMD64}" ;; \
