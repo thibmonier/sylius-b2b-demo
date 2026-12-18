@@ -7,13 +7,13 @@ ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:0d25e435c535135cce6883
 FROM ${PHP_IMAGE} AS base
 ARG TARGETARCH
 ARG WKHTMLTOX_VERSION=0.12.6.1-3
-ARG SUPERCRONIC_VERSION=v0.2.49
+ARG SUPERCRONIC_VERSION=v0.2.52
 # SHA256 of the pinned downloads; supercronic matches the SHA1 of its release notes,
 # wkhtmltox publishes no checksum (recorded at first download). Update them with the versions.
 ARG WKHTMLTOX_SHA256_AMD64=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
 ARG WKHTMLTOX_SHA256_ARM64=b6606157b27c13e044d0abbe670301f88de4e1782afca4f9c06a5817f3e03a9c
-ARG SUPERCRONIC_SHA256_AMD64=a53ae236602c7338aba3fbaff40bda6300eae3b9fedb8261eb06cfe3724430c1
-ARG SUPERCRONIC_SHA256_ARM64=02aa0cb229ba09050cba6638059dadb9eedc2276632ea43d6a57a2f8c1629dd5
+ARG SUPERCRONIC_SHA256_AMD64=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f
+ARG SUPERCRONIC_SHA256_ARM64=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d
 # Date of the last Debian security fix taken: changing it rebuilds the apt layer below. Comments inside a RUN do not
 # count in the build cache key, so a new fix that only edits them keeps the cached layer with the old package.
 ARG APT_SECURITY_REFRESH=2026-12-17
