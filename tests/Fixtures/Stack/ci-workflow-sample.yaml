@@ -1,0 +1,12 @@
+jobs:
+    phpunit:
+        services:
+            mysql:
+                image: mysql:8.4.13@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69
+    image-scan:
+        steps:
+            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  # a mapping key named image, not an image reference
+                  image:
+                      name: sylius-b2b-demo

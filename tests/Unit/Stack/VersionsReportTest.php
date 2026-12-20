@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Stack;
 
+use App\Demo\Stack\DeclaredDockerImages;
 use App\Demo\Stack\IgnoredUpdates;
 use App\Demo\Stack\PluginRepositoriesSource;
 use App\Demo\Stack\PluginRepositoryStatus;
@@ -422,6 +423,21 @@ final class VersionsReportTest extends TestCase
             $section,
             'La liste des images ignorées doit venir du fichier de configuration, plus du code',
         );
+    }
+
+    public function testTheDockerSectionShowsTheImagesOfTheDeclaringFiles(): void
+    {
+        $output = (new VersionsReport(new FakeOutdatedSource(), dockerImages: new DeclaredDockerImages($this->fixturesDir() . '/Dockerfile-sample', $this->fixturesDir() . '/ci-workflow-sample.yaml')))->generate();
+
+        self::assertStringContainsString('- dunglas/frankenphp : 1-php8.6-bookworm', $this->extractSection($output, '🐳 Images Docker'));
+    }
+
+    public function testAnUnreadableDockerfileIsSaidAndTheOtherSectionsStay(): void
+    {
+        $output = (new VersionsReport(new FakeOutdatedSource(), dockerImages: new DeclaredDockerImages('/nonexistent/Dockerfile', $this->fixturesDir() . '/ci-workflow-sample.yaml')))->generate();
+
+        self::assertStringContainsString('Images non relevées', $this->extractSection($output, '🐳 Images Docker'));
+        self::assertStringContainsString('## 🔄 PR Dependabot ouvertes', $output);
     }
 
     private function reportWithIgnores(): VersionsReport
