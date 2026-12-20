@@ -36,9 +36,11 @@ Même structure que Composer, pour les dépendances JavaScript du projet.
 
 ### 🐳 Images Docker
 
-Comparaison des images utilisées (Dockerfile, ci.yaml) avec les derniers tags disponibles :
-- **Images à jour** : rien à faire
-- **Images en retard** : mise à jour possible
+Images lues dans les fichiers qui les déclarent (US-335) : `docker/Dockerfile` (`ARG …_IMAGE=`, `FROM`, `COPY --from=`, sans les étapes internes) et les `image:` de `.github/workflows/ci.yaml`, avec leur tag réel. Aucun registre n'est interrogé : Dependabot suit déjà `docker/` chaque semaine.
+- **Images en retard** : une PR Dependabot ouverte les monte, son numéro est donné
+- **Images à jour selon Dependabot** : aucune PR Dependabot ouverte ne les monte
+- **Images non figées** : déclarées sans empreinte `@sha256`, à figer (références figées)
+- Fichier introuvable ou illisible : la section dit « Images non relevées », sans conclure qu'elles sont à jour
 - **Images volontairement ignorées** : avec justification, lues dans `config/demo/version-watch-ignore.json` (voir aussi `.github/dependabot.yml`)
 
 ### 🔄 PR Dependabot ouvertes
