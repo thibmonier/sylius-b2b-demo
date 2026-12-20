@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:0d25e435c535135cce6883283f5801e68dff1909eec74957d6614a01aa0af14f
+
+FROM ${PHP_IMAGE} AS base
+FROM base AS vendor
+COPY --from=composer:2.10.3@sha256:af98f42dfff7c68ba8d53c2164fd9fde1087b7d449514baa38c418b1f6bc4bac /usr/bin/composer /usr/bin/composer
+FROM vendor AS autoload
+FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS assets
+COPY --from=vendor /app/vendor vendor
+FROM base AS final
+COPY --from=autoload /app/vendor vendor
+COPY --from=assets /app/public/build public/build

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use App\Demo\Stack\DeclaredDockerImages;
 use App\Demo\Stack\DockerHubPhpUpgradeWatchSource;
 use App\Demo\Stack\GhPluginRepositoriesSource;
 use App\Demo\Stack\IgnoredUpdates;
@@ -30,6 +31,8 @@ $ignored = IgnoredUpdates::fromFile(dirname(__DIR__) . '/config/demo/version-wat
 // A-63-2: the weekly job scans the image built from main and passes the JSON report; a local run has none and skips the section.
 $imageScan = getenv('IMAGE_SCAN_JSON');
 $imageFixes = false === $imageScan ? null : new TrivyImageScanFile($imageScan);
-$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored, imageFixes: $imageFixes);
+// US-335: the images are read from the files that declare them, not from a list in the code.
+$dockerImages = new DeclaredDockerImages(dirname(__DIR__) . '/docker/Dockerfile', dirname(__DIR__) . '/.github/workflows/ci.yaml');
+$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored, imageFixes: $imageFixes, dockerImages: $dockerImages);
 
 echo $report->generate();

@@ -20,6 +20,7 @@ final readonly class VersionsReport
         private ?PhpUpgradeWatchSource $phpUpgrade = null,
         private IgnoredUpdates $ignored = new IgnoredUpdates(),
         private ?ImageSecurityFixesSource $imageFixes = null,
+        private ?DockerImagesSource $dockerImages = null,
     ) {
     }
 
@@ -156,34 +157,8 @@ MARKDOWN;
 
     private function dockerSection(): string
     {
-        $images = $this->getDockerImages();
-
-        $upToDate = [];
-        $outdated = [];
-
-        foreach ($images as $image) {
-            if ($image['is_up_to_date']) {
-                $upToDate[] = sprintf('- %s : %s (déjà à jour)', $image['name'], $image['current']);
-            } else {
-                $outdated[] = sprintf('- [ ] %s : %s → %s', $image['name'], $image['current'], $image['latest']);
-            }
-        }
-
-        $upToDateText = [] === $upToDate ? "Toutes les images sont à jour\n" : implode("\n", $upToDate) . "\n";
-        $outdatedText = [] === $outdated ? "Aucune image en retard\n" : implode("\n", $outdated) . "\n";
-        $ignored = $this->ignored->lines('docker');
-        $ignoredText = [] === $ignored ? "Aucune exclusion\n" : implode("\n", $ignored) . "\n";
-
-        return <<<MARKDOWN
-## 🐳 Images Docker
-
-### Images à jour
-{$upToDateText}
-### Images en retard
-{$outdatedText}
-### Images volontairement ignorées
-{$ignoredText}
-MARKDOWN;
+        // US-335: without a source (a test of another section), the section says the images were not read.
+        return (new DockerImagesSection())->render($this->dockerImages?->images(), $this->source->getDependabotPRs(), $this->ignored->lines('docker'));
     }
 
     private function dependabotSection(): string
@@ -265,38 +240,5 @@ Contrainte bloquante :
 - [ ] Aucune régression constatée
 - [ ] Documentation mise à jour si nécessaire
 MARKDOWN;
-    }
-
-    /** @return array<int, array{name: string, current: string, latest: string, is_up_to_date: bool}> */
-    private function getDockerImages(): array
-    {
-        // For now, return a static list of images from Dockerfile and ci.yaml
-        // In a full implementation, we would query Docker Hub / GHCR APIs
-        return [
-            [
-                'name' => 'dunglas/frankenphp',
-                'current' => '1-php8.5-bookworm',
-                'latest' => '1-php8.5-bookworm',
-                'is_up_to_date' => true,
-            ],
-            [
-                'name' => 'mysql',
-                'current' => '8.4.13',
-                'latest' => '8.4.13',
-                'is_up_to_date' => true,
-            ],
-            [
-                'name' => 'node',
-                'current' => '24-bookworm-slim',
-                'latest' => '24-bookworm-slim',
-                'is_up_to_date' => true,
-            ],
-            [
-                'name' => 'composer',
-                'current' => '2.10.3',
-                'latest' => '2.10.3',
-                'is_up_to_date' => true,
-            ],
-        ];
     }
 }
