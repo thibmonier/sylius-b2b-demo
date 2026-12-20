@@ -21,6 +21,7 @@ final readonly class VersionsReport
         private IgnoredUpdates $ignored = new IgnoredUpdates(),
         private ?ImageSecurityFixesSource $imageFixes = null,
         private ?DockerImagesSource $dockerImages = null,
+        private ?PluginVersionLagSource $pluginVersions = null,
     ) {
     }
 
@@ -44,6 +45,9 @@ final readonly class VersionsReport
         $sections[] = $this->majorUpgradeDraftsSection();
         if (null !== $this->plugins) {
             $sections[] = (new PluginsWatchSection($this->owner))->render($this->plugins->statuses());
+        }
+        if (null !== $this->pluginVersions) {
+            $sections[] = (new PluginsPackagistSection())->render($this->pluginVersions->lags());
         }
         if (null !== $this->phpUpgrade) {
             $sections[] = (new PhpUpgradeWatchSection())->render($this->phpUpgrade);

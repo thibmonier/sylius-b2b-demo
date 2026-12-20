@@ -120,7 +120,7 @@ final readonly class ProofCollector
         $page = 'https://packagist.org/packages/' . $this->vendor . '/' . $slug;
         $package = $this->packagist->package($this->vendor . '/' . $slug);
         $versions = \is_array($package['versions'] ?? null) ? $package['versions'] : [];
-        $latest = self::latestStable(array_keys($versions));
+        $latest = LatestStableVersion::of(array_keys($versions));
         if (null === $latest) {
             return ['version' => ['state' => 'unpublished', 'source' => $page, 'checked_at' => $this->today()]];
         }
@@ -140,23 +140,6 @@ final readonly class ProofCollector
         }
 
         return $facts;
-    }
-
-    /** @param list<int|string> $versions */
-    private static function latestStable(array $versions): ?string
-    {
-        $latest = null;
-        foreach ($versions as $version) {
-            $version = (string) $version;
-            if (1 !== preg_match('/^v?\d+(?:\.\d+){0,3}$/', $version)) {
-                continue;
-            }
-            if (null === $latest || version_compare(ltrim($version, 'v'), ltrim($latest, 'v'), '>')) {
-                $latest = $version;
-            }
-        }
-
-        return $latest;
     }
 
     /** @return array<string, array<string, mixed>> */

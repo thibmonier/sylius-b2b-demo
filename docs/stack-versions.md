@@ -34,6 +34,10 @@ Même structure que Composer, pour les dépendances JavaScript du projet.
 
 `config/demo/version-watch-ignore.json` liste, par écosystème (`composer`, `npm`, `docker`), les paquets laissés de côté sur décision : motif, story, et échéance facultative. Un paquet exclu n'est ni listé comme mise à jour ni source de brouillon de story ; il figure avec son motif dans la sous-section « Mises à jour volontairement ignorées ». Sans `until`, la décision est définitive ; avec `until`, l'exclusion cesse de s'appliquer le lendemain de la date et le paquet réapparaît dans la veille.
 
+### 📦 Plugins en retard sur Packagist
+
+US-348 : pour chaque plugin publié de `config/demo/plugins.yaml`, la version affichée par `config/demo/proof.json` face à la dernière version stable de Packagist (les bêtas et RC ne comptent pas). Un retard donne les commandes `php bin/proof-refresh --only=slug` et `php bin/compat-refresh --only=slug`, à passer dans une PR de la démo. Packagist injoignable : la section le dit, sans conclure « à jour ».
+
 ### 🐳 Images Docker
 
 Images lues dans les fichiers qui les déclarent (US-335) : `docker/Dockerfile` (`ARG …_IMAGE=`, `FROM`, `COPY --from=`, sans les étapes internes) et les `image:` de `.github/workflows/ci.yaml`, avec leur tag réel. Aucun registre n'est interrogé : Dependabot suit déjà `docker/` chaque semaine.

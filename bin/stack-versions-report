@@ -12,10 +12,14 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use App\Demo\Proof\ProofReader;
+use App\Demo\Proof\Refresh\HttpPackagistApi;
+use App\Demo\Proof\Refresh\PluginCatalogFile;
 use App\Demo\Stack\DeclaredDockerImages;
 use App\Demo\Stack\DockerHubPhpUpgradeWatchSource;
 use App\Demo\Stack\GhPluginRepositoriesSource;
 use App\Demo\Stack\IgnoredUpdates;
+use App\Demo\Stack\PackagistPluginVersionLag;
 use App\Demo\Stack\ShellOutdatedSource;
 use App\Demo\Stack\TrivyImageScanFile;
 use App\Demo\Stack\VersionsReport;
@@ -33,6 +37,9 @@ $imageScan = getenv('IMAGE_SCAN_JSON');
 $imageFixes = false === $imageScan ? null : new TrivyImageScanFile($imageScan);
 // US-335: the images are read from the files that declare them, not from a list in the code.
 $dockerImages = new DeclaredDockerImages(dirname(__DIR__) . '/docker/Dockerfile', dirname(__DIR__) . '/.github/workflows/ci.yaml');
-$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored, imageFixes: $imageFixes, dockerImages: $dockerImages);
+// US-348: a release published since the last refresh of proof.json is named here, not found weeks later on the page.
+$published = array_values(array_map(static fn (array $entry): string => $entry['slug'], array_filter(PluginCatalogFile::entries(dirname(__DIR__) . '/config/demo/plugins.yaml'), static fn (array $entry): bool => $entry['published'])));
+$pluginVersions = new PackagistPluginVersionLag($published, (new ProofReader(dirname(__DIR__) . '/config/demo/proof.json'))->report(), new HttpPackagistApi(HttpClient::create()));
+$report = new VersionsReport(new ShellOutdatedSource(), plugins: $plugins, owner: $repositories['owner'], phpUpgrade: $phpUpgrade, ignored: $ignored, imageFixes: $imageFixes, dockerImages: $dockerImages, pluginVersions: $pluginVersions);
 
 echo $report->generate();

@@ -1320,7 +1320,7 @@ sprints:
     stories:
       - {id: US-336, title: "Spike sécurité des transactions : l'existant (Symfony, Sylius, Sylius Plus, écosystème), géolocalisation, cookies d'appareil", points: 3, status: ready-for-dev}  # EPIC-24, Must ; fiche écrite à la planification ; aucun code ; précède l'epic
       - {id: US-335, title: "Veille des versions : la section Images Docker lit les images réellement utilisées", points: 3, status: review}  # bug, Should ; issue #298 ; avant US-348 et T-TECH-67-04 (VersionsReport.php)
-      - {id: US-348, title: "Page des plugins : les versions affichées suivent Packagist, et un retard se voit", points: 3, status: ready-for-dev}  # EPIC-12, Should ; rattrapage fait par T-TECH-66-03 (#312)
+      - {id: US-348, title: "Page des plugins : les versions affichées suivent Packagist, et un retard se voit", points: 3, status: review}  # EPIC-12, Should ; rattrapage fait par T-TECH-66-03 (#312)
       - {id: US-349, title: "Marketplace Sylius : tous les plugins éligibles publiés, sur le même modèle", points: 5, status: ready-for-dev}  # EPIC-14, Should ; publication sur GO de Thibaut, depuis son compte
     sprint_tasks:
       - {id: T-336-01, title: "Fiche US-336 écrite à la planification", type: DOC, hours: 1, status: done}  # écrite à la planification le 2026-12-20
@@ -1330,9 +1330,9 @@ sprints:
       - {id: T-335-01, title: "Lecteur des images (Dockerfile, ci.yaml), étapes internes ignorées, empreinte relevée ; une ligne de test par scénario ; rouge vu en CI d'abord", type: TEST, hours: 3, status: done}  # PR #316 : commit rouge vu en CI, puis DeclaredDockerImages
       - {id: T-335-02, title: "Section Images Docker reliée aux PR Dependabot ; image non figée et fichier absent signalés ; getDockerImages() retirée", type: BE, hours: 1, status: done}  # DockerImagesSection ; getDockerImages() et sa liste retirées
       - {id: T-335-03, title: "docs/stack-versions.md, proof.json, veille relancée et relue (FrankenPHP en 1-php8.6-bookworm)", type: DOC, hours: 1, status: done}  # docs/stack-versions.md, proof.json ; rendu sur les vrais fichiers relu : FrankenPHP 1-php8.6-bookworm, 4 images figées
-      - {id: T-348-01, title: "Rattrapage fait par T-TECH-66-03 : pages des plugins et de compatibilité vues en production face à Packagist", type: OPS, hours: 0.5, status: to-do}
-      - {id: T-348-02, title: "Section de veille Plugins en retard sur Packagist (stables seulement, Packagist injoignable dit) ; une ligne de test par scénario ; rouge vu en CI d'abord", type: BE, hours: 3, status: to-do}
-      - {id: T-348-03, title: "Règle de release : la PR de montée d'un plugin rafraîchit proof.json et compatibility.json (--only=slug)", type: DOC, hours: 1, status: to-do}
+      - {id: T-348-01, title: "Rattrapage fait par T-TECH-66-03 : pages des plugins et de compatibilité vues en production face à Packagist", type: OPS, hours: 0.5, status: done}  # 2026-12-20 : 33 plugins de proof.json identiques à Packagist (section lancée contre Packagist) ; page des plugins en production : les 33 versions ; page de compatibilité : les plugins installés par la démo (einvoice-pennylane n'y est pas installé, pas d'écart)
+      - {id: T-348-02, title: "Section de veille Plugins en retard sur Packagist (stables seulement, Packagist injoignable dit) ; une ligne de test par scénario ; rouge vu en CI d'abord", type: BE, hours: 3, status: done}  # PR #317 : rouge vu en CI, puis PackagistPluginVersionLag et PluginsPackagistSection ; LatestStableVersion partagée avec ProofCollector
+      - {id: T-348-03, title: "Règle de release : la PR de montée d'un plugin rafraîchit proof.json et compatibility.json (--only=slug)", type: DOC, hours: 1, status: done}  # règle écrite dans docs/theme-b2b.md (preuve) ; section décrite dans docs/stack-versions.md
       - {id: T-349-01, title: "Relevé en lecture seule des fiches de la Marketplace face aux 33 plugins", type: DOC, hours: 1, status: to-do}
       - {id: T-349-02, title: "Classement des 8 plugins non classés dans docs/vitrine-plugins.md, sources datées ; questions à Thibaut", type: DOC, hours: 2, status: to-do}
       - {id: T-349-03, title: "Brouillons des fiches manquantes, charte de ton, relus par Thibaut", type: DOC, hours: 2, status: to-do}
