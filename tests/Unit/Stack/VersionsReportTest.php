@@ -445,7 +445,8 @@ final class VersionsReportTest extends TestCase
     public function testThePackagistSectionIsPartOfTheReport(): void
     {
         $lags = new class() implements PluginVersionLagSource {
-            public function lags(): ?array
+            /** @return list<PluginVersionLag> */
+            public function lags(): array
             {
                 return [new PluginVersionLag('sylius-health-plugin', 'v0.8.0', 'v0.9.0')];
             }

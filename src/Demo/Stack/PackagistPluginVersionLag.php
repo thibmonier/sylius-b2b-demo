@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Demo\Stack;
 
+use App\Demo\Proof\ProofFact;
 use App\Demo\Proof\ProofReport;
+use App\Demo\Proof\Refresh\LatestStableVersion;
 use App\Demo\Proof\Refresh\PackagistApi;
+use App\Demo\Proof\Refresh\SourceUnavailable;
 
 /**
  * US-348: compares the version config/demo/proof.json shows for each plugin with the last stable one on Packagist. The
@@ -24,6 +27,36 @@ final readonly class PackagistPluginVersionLag implements PluginVersionLagSource
 
     public function lags(): ?array
     {
-        return array_map(static fn (string $slug): PluginVersionLag => new PluginVersionLag($slug, '', ''), $this->slugs);
+        $lags = [];
+
+        try {
+            foreach ($this->slugs as $slug) {
+                $lag = $this->lag($slug);
+                if (null !== $lag) {
+                    $lags[] = $lag;
+                }
+            }
+        } catch (SourceUnavailable) {
+            return null;
+        }
+
+        return $lags;
+    }
+
+    /** @throws SourceUnavailable */
+    private function lag(string $slug): ?PluginVersionLag
+    {
+        $shown = $this->proof->fact($slug, 'version');
+        if (ProofFact::VERIFIED !== $shown->status || !\is_string($shown->value)) {
+            return null;
+        }
+        $package = $this->packagist->package($this->vendor . '/' . $slug);
+        $versions = \is_array($package['versions'] ?? null) ? array_keys($package['versions']) : [];
+        $published = LatestStableVersion::of($versions);
+        if (null === $published || !version_compare(ltrim($published, 'v'), ltrim($shown->value, 'v'), '>')) {
+            return null;
+        }
+
+        return new PluginVersionLag($slug, $shown->value, $published);
     }
 }
