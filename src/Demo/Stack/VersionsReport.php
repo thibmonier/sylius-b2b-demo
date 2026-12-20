@@ -22,6 +22,8 @@ final readonly class VersionsReport
         private ?ImageSecurityFixesSource $imageFixes = null,
         private ?DockerImagesSource $dockerImages = null,
         private ?PluginVersionLagSource $pluginVersions = null,
+        private ?WorkaroundsFile $workarounds = null,
+        private ?UpstreamStatus $upstream = null,
     ) {
     }
 
@@ -42,6 +44,10 @@ final readonly class VersionsReport
             $sections[] = (new ImageSecurityFixesSection())->render($this->imageFixes);
         }
         $sections[] = $this->dependabotSection();
+        // A-66-2: an exclusion waiting for an upstream fix is read every week, next to the Dependabot pull requests.
+        if (null !== $this->workarounds && null !== $this->upstream) {
+            $sections[] = (new PendingWorkaroundsSection($this->upstream))->render($this->workarounds->read());
+        }
         $sections[] = $this->majorUpgradeDraftsSection();
         if (null !== $this->plugins) {
             $sections[] = (new PluginsWatchSection($this->owner))->render($this->plugins->statuses());
