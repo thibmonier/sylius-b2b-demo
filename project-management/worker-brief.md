@@ -1,6 +1,6 @@
 # Consigne fixe des workers de développement
 
-> **Version 2 — 2026-12-15** (A-65-1, rétro du sprint 65). Remplace la version du sprint 54.
+> **Version 3 — 2026-12-20** (A-66-3, rétro du sprint 66) : ajoute l'étape 5 avant le premier push d'un test non unitaire. Version 2 du 2026-12-15 (A-65-1).
 > L'orchestrateur **cite ce fichier et sa version** dans chaque lancement de worker, au lieu de réécrire la consigne. Un changement de consigne passe par une PR sur ce fichier, avec une nouvelle version.
 
 ## Dépôt et branche
@@ -18,6 +18,7 @@ Lancer ces commandes en local, dans Docker, et lire le **code de sortie** de cha
 2. `vendor/bin/ecs check`. Formater avec `--fix` avant de commiter, car un échec ECS en CI n'est pas un rouge valide.
 3. `vendor/bin/rector process --dry-run`, dans la démo et dans chaque plugin dont la CI lance Rector (règle 44).
 4. Dans la démo seulement : `php bin/proof-check`, sur l'hôte, avant chaque push et après chaque rebase (règle 45).
+5. **Avant le premier push d'un test non unitaire** (A-66-3) : le lancer aussi sur **PostgreSQL** quand la matrice en contient, et lancer PHPStan avec la version de **PHP la plus basse** de la matrice. Au sprint 66, deux premiers rouges ont été des erreurs vues seulement sur ces lignes (PostgreSQL, PHP 8.2).
 
 Une erreur PHPStan n'est « préexistante » que si elle apparaît aussi sur le dernier run de `main`. Sinon, elle est à corriger dans la story, comme toute erreur dans un fichier que la story modifie.
 

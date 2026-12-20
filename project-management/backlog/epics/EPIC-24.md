@@ -44,7 +44,7 @@ Un signal rend un **score** et une **raison lisible** (« adresse de livraison j
 
 ## Stories
 
-> Les fiches US seront rédigées au cadrage de leur sprint, après les réponses aux questions ouvertes (bas de page).
+> Les fiches US seront rédigées au cadrage de leur sprint, après les réponses aux questions ouvertes (bas de page). Fiche d'[US-336](../user-stories/US-336.md) écrite à la planification du sprint 67 (2026-12-20).
 
 | Story | Titre | MoSCoW | Points | Plugin |
 |---|---|---|---|---|
