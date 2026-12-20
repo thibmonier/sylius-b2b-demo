@@ -85,6 +85,7 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         runs-on: ubuntu-latest
         permissions:
+            contents: read
             issues: write
         timeout-minutes: 5
         env:
