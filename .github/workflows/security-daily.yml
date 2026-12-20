@@ -1,0 +1,116 @@
+# A-66-1 (sprint 66 retrospective): the dependency audit and the CRITICAL image scan of main, every day. The CI runs them
+# only on a push or a pull request, so an advisory published overnight used to land in the next pull request, whatever
+# its subject (#303 red for three causes). Same steps and exceptions as the `audit` and `image-scan` jobs of ci.yaml
+# (security/audit-exceptions.json, .trivyignore.yaml). A red run opens, or comments on, one issue; a green run closes it.
+name: Daily security check of main
+
+on:
+    schedule:
+        - cron: "30 5 * * *"
+    workflow_dispatch: ~
+    # A change of this file is tried on its pull request; the issue is only written for main.
+    pull_request:
+        paths:
+            - .github/workflows/security-daily.yml
+
+permissions: {}
+
+concurrency:
+    group: security-daily-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    audit:
+        name: Dependency audit
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+              with:
+                  php-version: "8.6"
+                  tools: composer:2.10.3
+
+            - name: PHP dependencies (composer audit)
+              run: composer audit --locked --abandoned=report
+
+            # The Sylius UI packages are `file:vendor/...` dependencies: yarn audit needs vendor/ to resolve them.
+            - name: Install PHP dependencies (vendor/ for the Sylius UI JavaScript packages)
+              run: composer install --no-interaction --no-progress --no-scripts
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: "24"
+
+            - name: JavaScript dependencies (production group, dated exceptions)
+              run: bin/audit-js-dependencies
+
+    image-scan:
+        name: Image scan (CRITICAL, fixable)
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        timeout-minutes: 20
+        env:
+            TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+            - name: Build
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  file: docker/Dockerfile
+                  tags: sylius-b2b-demo:scan
+                  load: true
+                  cache-from: type=gha
+
+            - name: Scan gate (CRITICAL, fixable)
+              run: |
+                  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/work" -w /work "$TRIVY_IMAGE" \
+                    image --ignorefile .trivyignore.yaml --severity CRITICAL --ignore-unfixed --exit-code 1 sylius-b2b-demo:scan
+
+    report:
+        name: Issue of the daily check
+        needs: [audit, image-scan]
+        if: always() && github.event_name != 'pull_request'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            issues: write
+        timeout-minutes: 5
+        env:
+            GH_TOKEN: ${{ github.token }}
+            GH_REPO: ${{ github.repository }}
+            AUDIT_RESULT: ${{ needs.audit.result }}
+            SCAN_RESULT: ${{ needs.image-scan.result }}
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            ISSUE_TITLE: Audit quotidien de main en échec
+        steps:
+            - name: Open, comment on or close the issue
+              run: |
+                  ISSUE_NUMBER=$(gh issue list --state open --search "in:title \"${ISSUE_TITLE}\"" --json number,title \
+                      --jq "map(select(.title == \"${ISSUE_TITLE}\")) | .[0].number // \"\"")
+                  TODAY=$(date -u +%Y-%m-%d)
+                  if [ "${AUDIT_RESULT}" = "failure" ] || [ "${SCAN_RESULT}" = "failure" ]; then
+                      printf 'Relevé du %s.\n\n- Audit de dépendances : `%s`\n- Scan de l’image (CRITICAL corrigeable) : `%s`\n\nRun : %s\n\nUn avis publié depuis le dernier run de `main` : PR de correction, ou exception datée (`security/audit-exceptions.json`, `.trivyignore.yaml`).\n' \
+                          "${TODAY}" "${AUDIT_RESULT}" "${SCAN_RESULT}" "${RUN_URL}" > body.md
+                      if [ -z "${ISSUE_NUMBER}" ]; then
+                          gh issue create --title "${ISSUE_TITLE}" --body-file body.md
+                      else
+                          gh issue comment "${ISSUE_NUMBER}" --body-file body.md
+                      fi
+                      exit 0
+                  fi
+                  if [ -n "${ISSUE_NUMBER}" ] && [ "${AUDIT_RESULT}" = "success" ] && [ "${SCAN_RESULT}" = "success" ]; then
+                      gh issue close "${ISSUE_NUMBER}" --comment "Vert le ${TODAY} : ${RUN_URL}"
+                  fi
