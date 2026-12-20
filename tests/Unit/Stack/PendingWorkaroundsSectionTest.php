@@ -58,6 +58,7 @@ final class PendingWorkaroundsSectionTest extends TestCase
         self::assertStringContainsString('Contournements non relevés', (new PendingWorkaroundsSection($this->upstream('OPEN', null)))->render(null));
     }
 
+    /** @param 'OPEN'|'CLOSED'|null $state */
     private function render(?string $state, ?string $latest): string
     {
         $workaround = new PendingWorkaround('API Platform 5.1 exclue', 'casse Sylius', 'Sylius/Sylius#19442', 'sylius/sylius', 'v2.3.5', 'T-TECH-66-04');
