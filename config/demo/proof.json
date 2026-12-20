@@ -1,1433 +1,1433 @@
 {
-    "generated_at": "2026-12-17T16:45:00Z",
+    "generated_at": "2026-12-20T15:05:13Z",
     "plugins": {
         "sylius-admin-order-creation-plugin": {
             "version": {
                 "value": "v1.1.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-admin-order-creation-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-admin-order-creation-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-admin-order-creation-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/actions/runs/49129037662",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/actions/runs/50450737518",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 23,
                 "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 84.52,
-                "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/runs/151130826725",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-admin-order-creation-plugin/runs/155668775335",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-agentic-feeds-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-agentic-feeds-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-agentic-feeds-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-agentic-feeds-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/actions/runs/50039002437",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/actions/runs/50451410834",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 27,
                 "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 86.84,
-                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/runs/154257619706",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-agentic-feeds-plugin/runs/155673167182",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-ai-catalog-copilot-plugin": {
             "version": {
                 "value": "v1.1.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-ai-catalog-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-ai-catalog-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-ai-catalog-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/actions/runs/50039006435",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/actions/runs/50451251060",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 23,
                 "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 82.63,
-                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/runs/154257748390",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin/runs/155671446815",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-audit-log-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-audit-log-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-audit-log-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-audit-log-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/actions/runs/50039011063",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/actions/runs/50451788832",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-audit-log-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-audit-log-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 20,
                 "source": "https://github.com/thibmonier/sylius-audit-log-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 87.75,
-                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/runs/154257661656",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-audit-log-plugin/runs/155673294115",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-b2b-mcp-plugin": {
             "version": {
                 "value": "v2.1.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-mcp-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-mcp-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-mcp-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/50068688280",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/actions/runs/50450740227",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 73,
                 "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 89.69,
-                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/154360041385",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-mcp-plugin/runs/155669079813",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-b2b-predictive-analytics-plugin": {
             "version": {
                 "value": "v0.2.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-predictive-analytics-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-predictive-analytics-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-predictive-analytics-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/actions/runs/49129139016",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/actions/runs/50450896485",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 21,
                 "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 89.2,
-                "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/runs/151129133081",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-predictive-analytics-plugin/runs/155669582302",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-b2b-sales-copilot-plugin": {
             "version": {
                 "value": "v1.4.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-sales-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-sales-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-b2b-sales-copilot-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/actions/runs/50022944551",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/actions/runs/50451193953",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 23,
                 "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 98.07,
-                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/runs/154202017036",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-b2b-sales-copilot-plugin/runs/155670802675",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-bulk-actions-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-bulk-actions-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-bulk-actions-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-bulk-actions-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/actions/runs/49147413773",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/actions/runs/50451159080",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 19,
                 "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 93.84,
-                "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/runs/151187112962",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-bulk-actions-plugin/runs/155670534123",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-channel-access-plugin": {
             "version": {
                 "value": "v0.2.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-channel-access-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-channel-access-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-channel-access-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/actions/runs/50022949690",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/actions/runs/50451386808",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-channel-access-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.3",
                 "source": "https://github.com/thibmonier/sylius-channel-access-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 16,
                 "source": "https://github.com/thibmonier/sylius-channel-access-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 88.59,
-                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/runs/154202533275",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-channel-access-plugin/runs/155670744606",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-command-palette-plugin": {
             "version": {
                 "value": "v1.1.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-command-palette-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-command-palette-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-command-palette-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/actions/runs/50039018727",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/actions/runs/50450828020",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-command-palette-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-command-palette-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 16,
                 "source": "https://github.com/thibmonier/sylius-command-palette-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 95.37,
-                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/runs/154258579619",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-command-palette-plugin/runs/155668905517",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-company-accounts-plugin": {
             "version": {
                 "value": "v1.3.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-accounts-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-accounts-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-company-accounts-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/actions/runs/49128394192",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/actions/runs/50451109563",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 23,
                 "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 88.37,
-                "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/runs/151127006767",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-accounts-plugin/runs/155670516958",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-company-insights-plugin": {
             "version": {
                 "value": "v0.2.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-insights-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-insights-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-company-insights-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-company-insights-plugin/actions/runs/49128666754",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-insights-plugin/actions/runs/50451508658",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-company-insights-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-company-insights-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 32,
                 "source": "https://github.com/thibmonier/sylius-company-insights-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 96.89,
-                "source": "https://github.com/thibmonier/sylius-company-insights-plugin/runs/151130997477",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-insights-plugin/runs/155673597944",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-company-verification-plugin": {
             "version": {
                 "value": "v0.2.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-verification-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-company-verification-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-company-verification-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/actions/runs/50022962718",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/actions/runs/50451734415",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-company-verification-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-company-verification-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 15,
                 "source": "https://github.com/thibmonier/sylius-company-verification-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 87.57,
-                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/runs/154202445998",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-company-verification-plugin/runs/155673822333",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-container-fill-plugin": {
             "version": {
                 "value": "v1.1.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-container-fill-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-container-fill-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-container-fill-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/actions/runs/50039024789",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/actions/runs/50451603143",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-container-fill-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-container-fill-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 21,
                 "source": "https://github.com/thibmonier/sylius-container-fill-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 82.44,
-                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/runs/154259171557",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-container-fill-plugin/runs/155672447709",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-customer-asset-management-plugin": {
             "version": {
                 "value": "v0.2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-customer-asset-management-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-customer-asset-management-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-customer-asset-management-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/actions/runs/50039031038",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/actions/runs/50451804889",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 24,
                 "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 94.62,
-                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/runs/154260154988",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-customer-asset-management-plugin/runs/155673752797",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-digital-product-passport-plugin": {
             "version": {
                 "value": "v0.4.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-digital-product-passport-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-digital-product-passport-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-digital-product-passport-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/actions/runs/49129238097",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/actions/runs/50451229372",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 17,
                 "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 61.67,
-                "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/runs/151131517064",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-digital-product-passport-plugin/runs/155670403997",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-einvoice-pennylane-plugin": {
             "version": {
                 "value": "v0.1.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-pennylane-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-pennylane-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-pennylane-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/actions/runs/49129267296",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/actions/runs/50450781991",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 4,
                 "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 70.15,
-                "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/runs/151129487168",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-einvoice-pennylane-plugin/runs/155668748874",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-einvoice-transmission-plugin": {
             "version": {
                 "value": "v0.3.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-transmission-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-transmission-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-einvoice-transmission-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/actions/runs/50022970185",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/actions/runs/50450849809",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 12,
                 "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 78.53,
-                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/runs/154203121521",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-einvoice-transmission-plugin/runs/155669580374",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-erp-flatfile-plugin": {
             "version": {
                 "value": "v0.2.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-erp-flatfile-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-erp-flatfile-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-erp-flatfile-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
-                "value": "success",
-                "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/actions/runs/49128721361",
-                "checked_at": "2026-12-17"
+                "value": "failure",
+                "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/actions/runs/50451642344",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 9,
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 81.59,
                 "source": "https://github.com/thibmonier/sylius-erp-flatfile-plugin/runs/151130195049",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-facturx-plugin": {
             "version": {
                 "value": "v1.3.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-facturx-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-facturx-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-facturx-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-facturx-plugin/actions/runs/50022976298",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-facturx-plugin/actions/runs/50451440904",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-facturx-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-facturx-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 23,
                 "source": "https://github.com/thibmonier/sylius-facturx-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 88.17,
-                "source": "https://github.com/thibmonier/sylius-facturx-plugin/runs/154203499617",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-facturx-plugin/runs/155671971904",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-gpsr-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-gpsr-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-gpsr-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-gpsr-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/actions/runs/50039036646",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/actions/runs/50451473628",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-gpsr-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-gpsr-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 17,
                 "source": "https://github.com/thibmonier/sylius-gpsr-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 68.62,
-                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/runs/154258734122",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-gpsr-plugin/runs/155671873941",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-order-hold-plugin": {
             "version": {
                 "value": "v1.0.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-order-hold-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-order-hold-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-order-hold-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-order-hold-plugin/actions/runs/49128581798",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-order-hold-plugin/actions/runs/50450843951",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-order-hold-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-order-hold-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 18,
                 "source": "https://github.com/thibmonier/sylius-order-hold-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 95.5,
-                "source": "https://github.com/thibmonier/sylius-order-hold-plugin/runs/151126866526",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-order-hold-plugin/runs/155669350903",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-platform-health-plugin": {
             "version": {
                 "value": "v0.9.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-platform-health-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-platform-health-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-platform-health-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/actions/runs/50022982481",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/actions/runs/50451966505",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-platform-health-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-platform-health-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 75,
                 "source": "https://github.com/thibmonier/sylius-platform-health-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 96.28,
-                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/runs/154204482161",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-platform-health-plugin/runs/155674054034",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-punchout-cxml-plugin": {
             "version": {
                 "value": "v1.4.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-punchout-cxml-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-punchout-cxml-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-punchout-cxml-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/50102728106",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/actions/runs/50451019488",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 44,
                 "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 83.53,
-                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/runs/154482790514",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-punchout-cxml-plugin/runs/155671108614",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-purchase-approval-plugin": {
             "version": {
                 "value": "v1.5.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-purchase-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-purchase-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-purchase-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/actions/runs/49755377142",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/actions/runs/50451586306",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 32,
                 "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 87.78,
-                "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/runs/153280236466",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-purchase-approval-plugin/runs/155672335529",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-quick-order-plugin": {
             "version": {
                 "value": "v1.4.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-quick-order-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-quick-order-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-quick-order-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/actions/runs/50022988276",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/actions/runs/50452067930",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-quick-order-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-quick-order-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 26,
                 "source": "https://github.com/thibmonier/sylius-quick-order-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 89.67,
-                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/runs/154205733421",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-quick-order-plugin/runs/155673244034",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-quote-request-plugin": {
             "version": {
                 "value": "v1.2.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-quote-request-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-quote-request-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-quote-request-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/actions/runs/50022995512",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/actions/runs/50451110621",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-quote-request-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-quote-request-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 29,
                 "source": "https://github.com/thibmonier/sylius-quote-request-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 85.22,
-                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/runs/154204450546",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-quote-request-plugin/runs/155670439608",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-registration-approval-plugin": {
             "version": {
                 "value": "v0.1.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-registration-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-registration-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-registration-approval-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/actions/runs/50023001519",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/actions/runs/50451696449",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.3",
                 "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 18,
                 "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 88.24,
-                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/runs/154204631052",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-registration-approval-plugin/runs/155672335046",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-tier-pricing-plugin": {
             "version": {
                 "value": "v1.1.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-tier-pricing-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-tier-pricing-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-tier-pricing-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/actions/runs/50039047914",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/actions/runs/50451474553",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 21,
                 "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 80.86,
-                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/runs/154259046441",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-tier-pricing-plugin/runs/155671828511",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-timeline-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-timeline-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-timeline-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-timeline-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-timeline-plugin/actions/runs/49128427737",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-timeline-plugin/actions/runs/50451203525",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-timeline-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-timeline-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 16,
                 "source": "https://github.com/thibmonier/sylius-timeline-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 83.93,
-                "source": "https://github.com/thibmonier/sylius-timeline-plugin/runs/151128496098",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-timeline-plugin/runs/155670885039",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-trade-credit-plugin": {
             "version": {
                 "value": "v1.2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-trade-credit-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2.9 || ^2.3",
                 "source": "https://packagist.org/packages/tmonier/sylius-trade-credit-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-trade-credit-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/actions/runs/50023007114",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/actions/runs/50451944701",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 24,
                 "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 78.58,
-                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/runs/154203861408",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-trade-credit-plugin/runs/155673997364",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-webhook-outbox-plugin": {
             "version": {
                 "value": "v1.1.1",
                 "source": "https://packagist.org/packages/tmonier/sylius-webhook-outbox-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-webhook-outbox-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-webhook-outbox-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/actions/runs/50023013375",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/actions/runs/50450953739",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 26,
                 "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 87.61,
-                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/runs/154205074740",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-webhook-outbox-plugin/runs/155669665692",
+                "checked_at": "2026-12-20"
             }
         },
         "sylius-withdrawal-plugin": {
             "version": {
                 "value": "v1.0.0",
                 "source": "https://packagist.org/packages/tmonier/sylius-withdrawal-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_declared": {
                 "value": "^2.2",
                 "source": "https://packagist.org/packages/tmonier/sylius-withdrawal-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_23": {
                 "value": true,
                 "source": "https://packagist.org/packages/tmonier/sylius-withdrawal-plugin",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "ci": {
                 "value": "success",
-                "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/actions/runs/49128556727",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/actions/runs/50451734700",
+                "checked_at": "2026-12-20"
             },
             "phpstan": {
                 "value": "max",
                 "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/blob/main/phpstan.neon",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "sylius_tested": {
                 "value": "2.2, 2.3",
                 "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/blob/main/.github/workflows/build.yaml",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "tests": {
                 "value": 10,
                 "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/tree/main/tests",
-                "checked_at": "2026-12-17"
+                "checked_at": "2026-12-20"
             },
             "coverage": {
                 "value": 65.73,
-                "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/runs/151129021310",
-                "checked_at": "2026-12-17"
+                "source": "https://github.com/thibmonier/sylius-withdrawal-plugin/runs/155672818941",
+                "checked_at": "2026-12-20"
             }
         }
     },
     "delivery": {
         "ci": {
             "value": "success",
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/50082754438",
-            "checked_at": "2026-12-17"
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/actions/runs/50640206990",
+            "checked_at": "2026-12-20"
         },
         "phpstan": {
             "value": "9",
             "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/phpstan.dist.neon",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "ecs": {
             "value": "ECS",
             "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/.github/workflows/ci.yaml",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "composer_audit": {
             "value": "composer audit",
             "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/.github/workflows/ci.yaml",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "image_scan": {
             "value": "Trivy",
             "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/.github/workflows/ci.yaml",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "sbom": {
             "value": "CycloneDX",
             "source": "https://github.com/thibmonier/sylius-b2b-demo/blob/main/.github/workflows/ci.yaml",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "tests": {
             "value": 377,
             "source": "https://github.com/thibmonier/sylius-b2b-demo/tree/main/tests",
-            "checked_at": "2026-12-17"
+            "checked_at": "2026-12-20"
         },
         "coverage": {
             "value": 93.23,
-            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/154413223233",
-            "checked_at": "2026-12-17"
+            "source": "https://github.com/thibmonier/sylius-b2b-demo/runs/156260538261",
+            "checked_at": "2026-12-20"
         }
     }
 }
