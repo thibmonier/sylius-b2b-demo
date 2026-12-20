@@ -8,6 +8,8 @@ use App\Demo\Stack\DeclaredDockerImages;
 use App\Demo\Stack\IgnoredUpdates;
 use App\Demo\Stack\PluginRepositoriesSource;
 use App\Demo\Stack\PluginRepositoryStatus;
+use App\Demo\Stack\PluginVersionLag;
+use App\Demo\Stack\PluginVersionLagSource;
 use App\Demo\Stack\VersionsReport;
 use PHPUnit\Framework\TestCase;
 
@@ -438,6 +440,18 @@ final class VersionsReportTest extends TestCase
 
         self::assertStringContainsString('Images non relevées', $this->extractSection($output, '🐳 Images Docker'));
         self::assertStringContainsString('## 🔄 PR Dependabot ouvertes', $output);
+    }
+
+    public function testThePackagistSectionIsPartOfTheReport(): void
+    {
+        $lags = new class() implements PluginVersionLagSource {
+            public function lags(): ?array
+            {
+                return [new PluginVersionLag('sylius-health-plugin', 'v0.8.0', 'v0.9.0')];
+            }
+        };
+
+        self::assertStringContainsString('- [ ] sylius-health-plugin : pages en v0.8.0', $this->extractSection((new VersionsReport(new FakeOutdatedSource(), pluginVersions: $lags))->generate(), '📦 Plugins en retard sur Packagist'));
     }
 
     private function reportWithIgnores(): VersionsReport
