@@ -473,7 +473,8 @@ final class VersionsReportTest extends TestCase
         $root = \dirname(__DIR__, 3);
         $output = (new VersionsReport(new FakeOutdatedSource(), workarounds: new WorkaroundsFile($root . '/config/demo/workarounds.json', $root . '/composer.json', $root . '/composer.lock'), upstream: $upstream))->generate();
 
-        self::assertStringContainsString('Sylius/Sylius#19442 ouverte', $this->extractSection($output, '🩹 Contournements en attente'));
+        // T-TECH-66-04: Sylius 2.3.6 fixed Sylius/Sylius#19442, the real files now hold no workaround and no undocumented conflict
+        self::assertStringContainsString('Aucun contournement en attente', $this->extractSection($output, '🩹 Contournements en attente'));
     }
 
     private function reportWithIgnores(): VersionsReport
