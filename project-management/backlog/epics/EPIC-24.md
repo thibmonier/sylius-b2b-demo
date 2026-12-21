@@ -1,6 +1,6 @@
 # EPIC-24 — Sécurité des transactions : comptes clients protégés et commandes à risque signalées à l'ADV
 
-> Exigences : demande de Thibaut du 2026-12-17 · 12 stories · 53 points · deux nouveaux paquets Composer `tmonier/sylius-order-risk-plugin` et `tmonier/sylius-account-security-plugin`, plus des signaux livrés par `company-verification`, `trade-credit` et `facturx` · plugins autonomes d'abord, démo ensuite
+> Exigences : demande de Thibaut du 2026-12-17 · 13 stories · 53 points · deux nouveaux paquets Composer `tmonier/sylius-order-risk-plugin` et `tmonier/sylius-account-security-plugin`, plus des signaux livrés par `company-verification`, `trade-credit` et `facturx` · plugins autonomes d'abord, démo ensuite
 
 ## Description
 
@@ -15,7 +15,7 @@ Deux plugins, parce que les deux besoins ne se déclenchent pas au même moment 
 
 **`order-risk`** (US-337 à US-340) : un score de risque par commande, construit à partir de **signaux** ; au-delà d'un seuil, l'expédition est bloquée et la commande entre dans une **file de revue ADV** ; l'ADV valide ou rejette, la décision est tracée.
 
-**`account-security`** (US-341 à US-345) : protéger le compte client lui-même (connexion depuis un appareil inconnu, changements sensibles, essais de mots de passe, double authentification) et transmettre ces événements à `order-risk` comme signaux.
+**`account-security`** (US-341 à US-345, US-350) : protéger le compte client lui-même (connexion depuis un appareil inconnu, changements sensibles, essais de mots de passe, double authentification) et transmettre ces événements à `order-risk` comme signaux.
 
 ### Le contrat de signal — même règle d'inversion que les sondes de santé
 
@@ -31,7 +31,7 @@ Un signal rend un **score** et une **raison lisible** (« adresse de livraison j
 
 **Plus petite version livrable** : US-336, US-337, US-338, US-339 (order-risk v0.1) puis US-341, US-342, US-343 (account-security v0.1). L'ADV voit les commandes à risque avant l'expédition, avec leurs raisons, et décide ; le client est prévenu d'une connexion inhabituelle et d'un changement sensible sur son compte, et les essais de mots de passe sont freinés.
 **Valeur** : passer de « on découvre la fraude à la réclamation du vrai client » à « l'ADV a bloqué le colis, avec la raison sous les yeux ».
-**US incluses** : US-336 à US-347 (Must : 31 points, Should : 16 points, Could : 6 points).
+**US incluses** : US-336 à US-347 et US-350 (Must : 33 points, Should : 16 points, Could : 4 points ; redécoupage du 2026-12-21).
 
 ## Règles transverses
 
@@ -44,7 +44,7 @@ Un signal rend un **score** et une **raison lisible** (« adresse de livraison j
 
 ## Stories
 
-> Les fiches US seront rédigées au cadrage de leur sprint, après les réponses aux questions ouvertes (bas de page). Fiche d'[US-336](../user-stories/US-336.md) écrite à la planification du sprint 67 (2026-12-20).
+> Les fiches US sont rédigées au cadrage de leur sprint. Fiche d'[US-336](../user-stories/US-336.md) écrite à la planification du sprint 67 (2026-12-20) ; fiches d'[US-337](../user-stories/US-337.md), d'[US-341](../user-stories/US-341.md) et d'[US-350](../user-stories/US-350.md) écrites le 2026-12-21 après le [spike](../../analysis/2026-12-21-spike-securite-transactions.md), qui a redécoupé US-341, US-343, US-344 et US-345.
 
 | Story | Titre | MoSCoW | Points | Plugin |
 |---|---|---|---|---|
@@ -53,11 +53,12 @@ Un signal rend un **score** et une **raison lisible** (« adresse de livraison j
 | US-338 | order-risk : file de revue ADV — expédition bloquée par un garde de workflow, grille « Commandes à vérifier » avec les raisons, décision valider / rejeter tracée ; commandes en revue signalées dans les exports | Must | 5 | order-risk |
 | US-339 | order-risk : signaux de commande (lot 1) — adresse de livraison nouvelle, première commande d'un compte, montant hors de l'historique de l'entreprise, rafale de commandes, livraison express vers une adresse nouvelle | Must | 5 | order-risk |
 | US-340 | order-risk : alertes ADV — courriel à la mise en revue, encart du tableau de bord admin, webhook facultatif (`webhook-outbox`), sonde de santé « commandes en revue depuis plus de N heures » | Should | 3 | order-risk |
-| US-341 | account-security : squelette, connexion depuis un appareil ou un pays inconnu, courriel au client avec « ce n'était pas moi » (sessions révoquées), appareils connus dans le compte client | Must | 5 | account-security |
+| US-341 | account-security : squelette, connexion depuis un appareil ou un pays inconnu (base MMDB fournie par l'intégrateur, cookie d'appareil signé), courriel au client, appareils connus dans le compte client | Must | 5 | account-security |
+| US-350 | account-security : « ce n'était pas moi » — sessions révoquées sans changement de mot de passe, signal transmis à order-risk | Must | 3 | account-security |
 | US-342 | account-security : changements sensibles (courriel, mot de passe, adresse ajoutée, acheteur ajouté à l'entreprise) notifiés au client ; délai de refroidissement transmis comme signal à order-risk | Must | 5 | account-security |
-| US-343 | account-security : essais de mots de passe freinés par compte et par adresse IP, sans permettre de bloquer le compte d'un autre | Must | 3 | account-security |
-| US-344 | account-security : double authentification (TOTP ou code par courriel), facultative pour le client, exigible par une entreprise pour ses acheteurs (`company-accounts` facultatif) | Should | 8 | account-security |
-| US-345 | account-security : mot de passe compromis refusé à la création et au changement (k-anonymat, seul un préfixe d'empreinte sort du serveur) | Could | 3 | account-security |
+| US-343 | account-security : essais de mots de passe freinés par compte et par adresse IP, sans permettre de bloquer le compte d'un autre — `login_throttling` de Symfony réglé et prouvé, pare-feux `api_*` couverts | Must | 2 | account-security |
+| US-344 | account-security : double authentification (TOTP ou code par courriel) par `scheb/2fa-bundle`, facultative pour le client, exigible par une entreprise pour ses acheteurs (`company-accounts` facultatif) | Should | 8 | account-security |
+| US-345 | account-security : mot de passe compromis refusé à la création et au changement — contrainte `NotCompromisedPassword` de Symfony (k-anonymat) posée sur les formulaires Sylius | Could | 1 | account-security |
 | US-346 | Signaux B2B fournis par les plugins : SIREN cessé ou TVA invalide (`company-verification`), encours presque épuisé (`trade-credit`), circuit d'approbation contourné (`purchase-approval`) | Should | 5 | 3 plugins |
 | US-347 | Fraude au changement de RIB : coordonnées bancaires vérifiées affichées dans le compte client et sur les factures Factur-X | Could | 3 | facturx |
 
@@ -74,6 +75,8 @@ graph LR
     US341 --> US343[US-343 essais de mots de passe]
     US341 --> US344[US-344 double authentification]
     US341 --> US345[US-345 mots de passe compromis]
+    US341 --> US350[US-350 ce n'était pas moi]
+    US337 --> US350
     US337 --> US342
     US337 --> US346[US-346 signaux B2B des plugins]
     US338 --> US347[US-347 RIB vérifié]
@@ -88,10 +91,13 @@ graph LR
 3. Une commande en revue bloque l'expédition seulement, pas le paiement.
 4. Plugins autonomes d'abord ; la démo vient après.
 
-## Questions ouvertes (à trancher avec Thibaut)
+## Questions tranchées par Thibaut le 2026-12-21 (après le spike US-336)
 
-1. **Géolocalisation IP** : base locale (MaxMind GeoLite2, licence à accepter, mise à jour à planifier), service externe, ou signal « pays inconnu » reporté ? Réponse attendue du spike US-336.
-2. **Appareil connu** : cookie signé de longue durée (à confirmer comme strictement nécessaire à la sécurité au sens de la CNIL) ou empreinte d'appareil (consentement probable) ? Le spike recommande ; Thibaut tranche.
-3. **Rejet par l'ADV** : la commande rejetée est-elle annulée par l'ADV dans Sylius (action manuelle de plus) ou seulement marquée, l'annulation restant au processus habituel ?
-4. **Seuil et poids des signaux** : réglés par configuration (développeur) ou dans l'administration (ADV) ? La v0.1 peut partir de la configuration.
-5. **Exports** : pour `erp-flatfile`, une commande en revue est-elle retenue jusqu'à la décision, ou exportée avec un statut « en revue » que l'ERP doit respecter ?
+Détail et sources : [rapport du spike](../../analysis/2026-12-21-spike-securite-transactions.md).
+
+1. **Géolocalisation IP** : le plugin lit un fichier MMDB dont l'intégrateur donne le chemin (GeoLite2, DB-IP Lite…) ; il n'embarque aucune donnée et n'appelle aucun service. Sans fichier, seul le signal « pays inconnu » est éteint.
+2. **Appareil connu** : cookie à identifiant aléatoire signé, 90 jours glissants (plafond 13 mois), pas d'empreinte d'appareil. Rangement dans l'exemption CNIL « sécurité de l'authentification » : interprétation signalée dans le README, à valider par le DPO de l'intégrateur.
+3. **Rejet par l'ADV** : le rejet marque la commande et l'expédition reste bloquée ; l'ADV annule ensuite par l'action Sylius habituelle. `order-risk` ne change jamais l'état de la commande.
+4. **Seuil et poids** : configuration (développeur) en v0.1 ; réglage dans l'administration seulement si une boutique le demande.
+5. **Exports** : une commande en revue est retenue par `erp-flatfile` jusqu'à la décision, via une interface facultative fournie par `order-risk`.
+6. **Redécoupage d'account-security** : US-343 réduite à 2 points, US-345 à 1 point, US-344 sur `scheb/2fa-bundle`, US-341 scindée avec la nouvelle US-350.
