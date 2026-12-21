@@ -50,7 +50,7 @@ Un signal rend un **score** et une **raison lisible** (« adresse de livraison j
 |---|---|---|---|---|
 | US-336 | Spike sécurité des transactions : ce que Symfony, Sylius, Sylius Plus et l'écosystème fournissent déjà ; géolocalisation IP ; RGPD et cookies d'appareil | Must | 3 | — |
 | US-337 | order-risk : squelette, contrat de signal facultatif, score par commande et seuil configurable | Must | 5 | order-risk |
-| US-338 | order-risk : file de revue ADV — expédition bloquée par un garde de workflow, grille « Commandes à vérifier » avec les raisons, décision valider / rejeter tracée ; commandes en revue signalées dans les exports | Must | 5 | order-risk |
+| US-338 | order-risk : file de revue ADV — expédition bloquée par un garde de workflow, grille « Commandes à vérifier » avec les raisons, décision valider / rejeter tracée ; commandes en revue ou rejetées retenues des exports tant qu'elles ne sont ni validées ni annulées | Must | 5 | order-risk |
 | US-339 | order-risk : signaux de commande (lot 1) — adresse de livraison nouvelle, première commande d'un compte, montant hors de l'historique de l'entreprise, rafale de commandes, livraison express vers une adresse nouvelle | Must | 5 | order-risk |
 | US-340 | order-risk : alertes ADV — courriel à la mise en revue, encart du tableau de bord admin, webhook facultatif (`webhook-outbox`), sonde de santé « commandes en revue depuis plus de N heures » | Should | 3 | order-risk |
 | US-341 | account-security : squelette, connexion depuis un appareil ou un pays inconnu (base MMDB fournie par l'intégrateur, cookie d'appareil signé), courriel au client, appareils connus dans le compte client | Must | 5 | account-security |
@@ -99,5 +99,5 @@ Détail et sources : [rapport du spike](../../analysis/2026-12-21-spike-securite
 2. **Appareil connu** : cookie à identifiant aléatoire signé, 90 jours glissants (plafond 13 mois), pas d'empreinte d'appareil. Rangement dans l'exemption CNIL « sécurité de l'authentification » : interprétation signalée dans le README, à valider par le DPO de l'intégrateur.
 3. **Rejet par l'ADV** : le rejet marque la commande et l'expédition reste bloquée ; l'ADV annule ensuite par l'action Sylius habituelle. `order-risk` ne change jamais l'état de la commande.
 4. **Seuil et poids** : configuration (développeur) en v0.1 ; réglage dans l'administration seulement si une boutique le demande.
-5. **Exports** : une commande en revue est retenue par `erp-flatfile` jusqu'à la décision, via une interface facultative fournie par `order-risk`.
+5. **Exports** : une commande en revue est retenue par `erp-flatfile` jusqu'à la décision, via une interface facultative fournie par `order-risk`. Une commande rejetée reste retenue tant que l'ADV ne l'a pas annulée : l'interface rend `pending_review`, `approved` ou `rejected`, et seules les commandes `approved` ou jamais mises en revue sont exportées (précision du 2026-12-21, à confirmer par Thibaut dans la revue de la PR).
 6. **Redécoupage d'account-security** : US-343 réduite à 2 points, US-345 à 1 point, US-344 sur `scheb/2fa-bundle`, US-341 scindée avec la nouvelle US-350.

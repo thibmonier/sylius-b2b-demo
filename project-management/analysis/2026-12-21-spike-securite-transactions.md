@@ -66,12 +66,13 @@ Redécoupage proposé : voir « Conséquences pour les stories ». Les décision
 | Critère | MaxMind GeoLite2 Country | DB-IP Lite Country | IPinfo Lite | Service externe (API) | Reporter le signal |
 |---|---|---|---|---|---|
 | Licence | EULA GeoLite : usage interne, attribution, anciennes versions détruites sous 30 jours | CC BY 4.0 | CC BY-SA 4.0 | CGU du service | — |
+| Coût | gratuit ; une licence GeoLite commerciale est proposée pour l'incorporer dans un produit (prix **non vérifié**) | gratuit | gratuit | ipinfo Lite : 0 $, pays seulement ; ipapi.co : 100 requêtes par jour gratuites « pas pour la production », puis à partir de 15 $ par mois pour 60 000 requêtes | 0 |
 | Compte | compte et clé de licence obligatoires | aucun annoncé (**non vérifiée**) | **non vérifiée** | clé d'API | — |
 | Mise à jour | mardi et vendredi, `geoipupdate` | mensuelle | quotidienne | en direct | — |
 | Ce qui sort de la boutique | rien à la requête | rien | rien | **l'IP de chaque connexion** | rien |
 | Lecteur PHP | `maxmind-db/reader` v1.15.0, Apache-2.0 | même format MMDB | MMDB proposé | client HTTP | — |
 
-Sources : [EULA GeoLite](https://www.maxmind.com/en/geolite2/eula), [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/), [mises à jour](https://dev.maxmind.com/geoip/updating-databases/), [DB-IP Lite](https://db-ip.com/db/download/ip-to-country-lite), [IPinfo Lite](https://ipinfo.io/lite), [maxmind-db/reader](https://packagist.org/packages/maxmind-db/reader).
+Sources : [EULA GeoLite](https://www.maxmind.com/en/geolite2/eula), [GeoLite gratuit et commercial](https://www.maxmind.com/en/geolite-free-ip-geolocation-data), [tarifs ipinfo](https://ipinfo.io/pricing), [tarifs ipapi](https://ipapi.co/pricing/), [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/), [mises à jour](https://dev.maxmind.com/geoip/updating-databases/), [DB-IP Lite](https://db-ip.com/db/download/ip-to-country-lite), [IPinfo Lite](https://ipinfo.io/lite), [maxmind-db/reader](https://packagist.org/packages/maxmind-db/reader).
 
 - Un paquet Packagist ne peut pas embarquer GeoLite2 : usage interne, divulgation encadrée, destruction des anciennes versions. C'est une déduction de l'EULA, pas une phrase de MaxMind.
 - Un service externe transfère l'IP de chaque connexion à un sous-traitant (contrat de sous-traitance, registre, information, transfert hors UE possible) et ajoute une dépendance réseau à la connexion.
@@ -102,7 +103,7 @@ Position de la CNIL :
 
 - **Question 3 — rejet par l'ADV.** Proposition : le rejet **marque** la commande et laisse le garde bloquer l'expédition ; l'ADV annule ensuite par l'action Sylius habituelle. `order-risk` ne change jamais l'état de la commande : aucune décision automatique (RGPD, article 22) et un seul chemin d'annulation (stock, remboursement, courriel restent ceux de Sylius).
 - **Question 4 — seuils et poids.** Proposition : configuration (développeur) en v0.1 ; réglage dans l'administration reporté à une story à part si une boutique le demande (YAGNI).
-- **Question 5 — exports.** Proposition : une commande en revue est **retenue** jusqu'à la décision. `erp-flatfile` interroge un `ReviewStatusInterface` facultatif fourni par `order-risk` (même mécanisme d'inversion que le contrat de signal) et saute les commandes en revue. Exporter avec un statut « en revue » suppose que chaque ERP le respecte : rien ne le garantit.
+- **Question 5 — exports.** Proposition : une commande en revue est **retenue** jusqu'à la décision ; une commande **rejetée reste retenue** tant que l'ADV ne l'a pas annulée (le rejet ne l'annule pas, question 3). `erp-flatfile` interroge un `ReviewStatusInterface` facultatif fourni par `order-risk` (même mécanisme d'inversion que le contrat de signal) et saute les commandes dont le statut est `pending_review` ou `rejected` ; seules les commandes `approved` ou jamais mises en revue partent. Une commande rejetée puis annulée n'est plus exportée, comme toute commande annulée. Exporter avec un statut « en revue » suppose que chaque ERP le respecte : rien ne le garantit.
 
 ## Conséquences pour les stories
 
