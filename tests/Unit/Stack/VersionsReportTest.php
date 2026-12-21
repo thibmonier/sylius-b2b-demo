@@ -10,7 +10,9 @@ use App\Demo\Stack\PluginRepositoriesSource;
 use App\Demo\Stack\PluginRepositoryStatus;
 use App\Demo\Stack\PluginVersionLag;
 use App\Demo\Stack\PluginVersionLagSource;
+use App\Demo\Stack\UpstreamStatus;
 use App\Demo\Stack\VersionsReport;
+use App\Demo\Stack\WorkaroundsFile;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -453,6 +455,25 @@ final class VersionsReportTest extends TestCase
         };
 
         self::assertStringContainsString('- [ ] sylius-health-plugin : pages en v0.8.0', $this->extractSection((new VersionsReport(new FakeOutdatedSource(), pluginVersions: $lags))->generate(), '📦 Plugins en retard sur Packagist'));
+    }
+
+    public function testThePendingWorkaroundsSectionIsPartOfTheReport(): void
+    {
+        $upstream = new class() implements UpstreamStatus {
+            public function issueState(string $issue): string
+            {
+                return 'OPEN';
+            }
+
+            public function latestStable(string $package): string
+            {
+                return 'v2.3.5';
+            }
+        };
+        $root = \dirname(__DIR__, 3);
+        $output = (new VersionsReport(new FakeOutdatedSource(), workarounds: new WorkaroundsFile($root . '/config/demo/workarounds.json', $root . '/composer.json', $root . '/composer.lock'), upstream: $upstream))->generate();
+
+        self::assertStringContainsString('Sylius/Sylius#19442 ouverte', $this->extractSection($output, '🩹 Contournements en attente'));
     }
 
     private function reportWithIgnores(): VersionsReport

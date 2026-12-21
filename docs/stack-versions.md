@@ -34,6 +34,10 @@ Même structure que Composer, pour les dépendances JavaScript du projet.
 
 `config/demo/version-watch-ignore.json` liste, par écosystème (`composer`, `npm`, `docker`), les paquets laissés de côté sur décision : motif, story, et échéance facultative. Un paquet exclu n'est ni listé comme mise à jour ni source de brouillon de story ; il figure avec son motif dans la sous-section « Mises à jour volontairement ignorées ». Sans `until`, la décision est définitive ; avec `until`, l'exclusion cesse de s'appliquer le lendemain de la date et le paquet réapparaît dans la veille.
 
+### 🩹 Contournements en attente
+
+A-66-2 : chaque contournement en attente d'un correctif amont est décrit dans `config/demo/workarounds.json` (sujet, paquets exclus par `conflict`, motif, issue amont, paquet amont, tâche de levée). La section donne l'état de l'issue (via `gh`) et la dernière version stable du paquet amont sur Packagist face à la version installée. Une issue fermée demande de lever le contournement ; une version amont plus récente demande de vérifier si elle corrige ; un état illisible est dit « inconnu », jamais « ouverte ». Un `conflict` de `composer.json` absent du fichier est signalé comme non documenté.
+
 ### 📦 Plugins en retard sur Packagist
 
 US-348 : pour chaque plugin publié de `config/demo/plugins.yaml`, la version affichée par `config/demo/proof.json` face à la dernière version stable de Packagist (les bêtas et RC ne comptent pas). Un retard donne les commandes `php bin/proof-refresh --only=slug` et `php bin/compat-refresh --only=slug`, à passer dans une PR de la démo. Packagist injoignable : la section le dit, sans conclure « à jour ».

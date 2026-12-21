@@ -1,0 +1,13 @@
+{
+    "_comment": "Contournements en attente d'un correctif amont, lus par la veille hebdomadaire (bin/stack-versions-report, A-66-2). Chaque exclusion « conflict » de composer.json doit y figurer : la veille signale celles qui n'y sont pas. « conflicts » nomme les paquets exclus, « upstream » le paquet dont une version doit corriger le problème, « task » la tâche qui lève le contournement.",
+    "workarounds": [
+        {
+            "subject": "API Platform 5.1 exclue (conflict >=5.1)",
+            "conflicts": ["api-platform/metadata", "api-platform/symfony"],
+            "reason": "API Platform 5.1.0 casse Sylius 2.3.5 : son IriConverter n'implémente pas UriVariablesFromIriInterface (lint:container)",
+            "issue": "Sylius/Sylius#19442",
+            "upstream": "sylius/sylius",
+            "task": "T-TECH-66-04"
+        }
+    ]
+}
