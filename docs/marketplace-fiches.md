@@ -2,7 +2,7 @@
 
 Brouillons des trois fiches à publier sur https://addons.sylius.com (vendeur `tmonier`), d'après le relevé et les décisions du 2026-12-22 (`docs/vitrine-plugins.md`, section 7). Gabarit : les fiches publiées (titre, description courte, « The problem », « Features », « Installation », « Compatibility », « Languages », catégories), en anglais comme elles. Charte de ton (section 4) : aucune comparaison avec Sylius Plus, aucune promesse que le code ne tient pas. Tous les faits viennent du README et du `composer.json` de chaque plugin.
 
-**Statut : GO de Thibaut le 2026-12-22 ; fiches déposées le 2026-12-22 (602, 603, 604), en attente de mise en ligne côté Marketplace.** Catégories retenues dans le formulaire : Integrations (company-verification) ; Accounting & Finance et Integrations (einvoice-pennylane) ; Dev tools (platform-health).
+**Statut : GO de Thibaut le 2026-12-22 ; fiches déposées le 2026-12-22 (602, 603, 604), en attente de mise en ligne côté Marketplace.** Revue CodeRabbit du 2026-12-22 : deux étapes d'installation manquaient (liaison du jeton Pennylane, cron de `tmonier:health:record`), corrigées ici ; **les fiches 603 et 604 déposées n'ont pas encore ces corrections**. Catégories retenues dans le formulaire : Integrations (company-verification) ; Accounting & Finance et Integrations (einvoice-pennylane) ; Dev tools (platform-health).
 
 Champs communs aux trois fiches : gratuit (Free, open source), licence MIT, Sylius 2.2, lien « Access the Demo » vers https://sylius-b2b.thibaut-monier.fr/en_US/plugins, lien « Read the Documentation » vers le dépôt GitHub, image produit : la même famille visuelle que les fiches existantes (à fournir ; captures citées par fiche).
 
@@ -77,7 +77,7 @@ Your invoices are generated as Factur-X in Sylius, and your accounting lives in 
 1. Install and configure `tmonier/sylius-einvoice-transmission-plugin` first, then `composer require tmonier/sylius-einvoice-pennylane-plugin`.
 2. Register `Tmonier\SyliusEinvoicePennylanePlugin\TmonierSyliusEinvoicePennylanePlugin` in `config/bundles.php`.
 3. Put the token in the environment (`PENNYLANE_API_TOKEN`, scopes `customer_invoices:all` and `customers:all`).
-4. Set the Pennylane adapter as the transmitter of the transmission plugin.
+4. In `config/packages/tmonier_einvoice_pennylane.yaml`, set the Pennylane adapter as the `transmitter` of the transmission plugin and bind the token: `tmonier_einvoice_pennylane.api_token: '%env(PENNYLANE_API_TOKEN)%'` (without it every send ends in `error`).
 
 **Compatibility** : Sylius 2.2.9+ and 2.3; PHP 8.2+; Symfony 6.4 and 7.4; requires `tmonier/sylius-einvoice-transmission-plugin` ^0.2 (which needs `tmonier/sylius-facturx-plugin`) and a Pennylane account with API access.
 
@@ -105,7 +105,7 @@ Platform health for Sylius 2: a probe contract you implement in a few lines, a r
 - Dashboard panel that answers "is everything fine?" without a click, and never makes the dashboard wait.
 - Eight environment probes and seven data probes, read-only, with no network call, plus a heartbeat of the scheduled tasks.
 - A probe contract to write your own checks; a probe that fails or runs too long never breaks the page.
-- Console command `tmonier:health:check` (JSON output for monitoring) and a 30-day history of each probe.
+- Console command `tmonier:health:check` (JSON output for monitoring), and a 30-day history of each probe written by `tmonier:health:record` from your cron.
 - Sensitive values masked (credentials, tokens, paths, stack traces) whatever a probe returns.
 - Access guarded by a dedicated role you can require in production.
 - Accessible: statuses spelled out, never by colour alone (WCAG 2.2 AA), light and dark themes.
@@ -116,6 +116,7 @@ Platform health for Sylius 2: a probe contract you implement in a few lines, a r
 2. Register `Tmonier\SyliusPlatformHealthPlugin\TmonierSyliusPlatformHealthPlugin` in `config/bundles.php`.
 3. Import the plugin's routes.
 4. Run `bin/console doctrine:migrations:migrate` (history table).
+5. Schedule `tmonier:health:record` in the host cron (for example every hour): it writes the 30-day history; visiting the page records nothing.
 
 **Compatibility** : Sylius 2.2.9+ and 2.3; PHP 8.2+.
 

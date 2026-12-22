@@ -222,7 +222,7 @@ Relevé du 2026-12-22 (T-349-01), en lecture seule : https://addons.sylius.com/e
 | Non publiés, exclus : à confirmer, décision du 2026-12-22 (1) | erp-flatfile (ligne 32) |
 | Non publiés, à publier après GO sur les textes (3) | company-verification, einvoice-pennylane, platform-health (lignes 28, 30, 33) |
 
-Fiches en retard : seule la fiche facturx affiche une version (« Latest version v1.3.0 »), à jour face à Packagist (v1.3.0). Les autres fiches n'affichent pas de version : rien à comparer. Les descriptions des 19 fiches non ouvertes n'ont pas été relues.
+Fiches en retard : seule la fiche facturx affiche une version (« Latest version v1.3.0 »), à jour face à Packagist (v1.3.0). Les autres fiches n'affichent pas de version : rien à comparer. **Reste ouvert** : les descriptions des 19 fiches non ouvertes n'ont pas été relues face aux README ; à faire avant de clore US-349 (avec la vérification en ligne de T-349-04).
 
 **Dépôt du 2026-12-22 (T-349-04)**, après le GO de Thibaut sur `docs/marketplace-fiches.md` : Company Verification (SIREN/SIRET & VIES) (fiche 602), E-Invoice Pennylane (603) et Platform Health (604) créées dans le back-office, actives, logo `spec_mesa_transparancy.png` comme les 22 autres, Sylius 2.2 et 2.3. Les aperçus de brouillon rendent les cinq rubriques et les captures. Les pages publiques répondaient encore 404 le 2026-12-22 et la page vendeur comptait toujours 22 plugins : les fiches attendent leur mise en ligne côté Marketplace. **Vérification en ligne à refaire** avant de clore US-349.
 
