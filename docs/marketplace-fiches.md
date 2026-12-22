@@ -2,7 +2,7 @@
 
 Brouillons des trois fiches à publier sur https://addons.sylius.com (vendeur `tmonier`), d'après le relevé et les décisions du 2026-12-22 (`docs/vitrine-plugins.md`, section 7). Gabarit : les fiches publiées (titre, description courte, « The problem », « Features », « Installation », « Compatibility », « Languages », catégories), en anglais comme elles. Charte de ton (section 4) : aucune comparaison avec Sylius Plus, aucune promesse que le code ne tient pas. Tous les faits viennent du README et du `composer.json` de chaque plugin.
 
-**Statut : à relire par Thibaut. Rien n'est publié avant son GO sur ces textes (T-349-04).**
+**Statut : GO de Thibaut le 2026-12-22 ; fiches déposées le 2026-12-22 (602, 603, 604), en attente de mise en ligne côté Marketplace.** Catégories retenues dans le formulaire : Integrations (company-verification) ; Accounting & Finance et Integrations (einvoice-pennylane) ; Dev tools (platform-health).
 
 Champs communs aux trois fiches : gratuit (Free, open source), licence MIT, Sylius 2.2, lien « Access the Demo » vers https://sylius-b2b.thibaut-monier.fr/en_US/plugins, lien « Read the Documentation » vers le dépôt GitHub, image produit : la même famille visuelle que les fiches existantes (à fournir ; captures citées par fiche).
 
