@@ -21,10 +21,11 @@ Document interne de suivi (sprint 13). Il peut nommer Sylius Plus ; les textes p
 | S9 | https://docs.sylius.com/sylius-plus | 2026-10-17 | Documentation technique de Plus : redirige vers une authentification (HTTP 307). | **non** |
 | S10 | https://sylius.com/editions/ et https://sylius.com/plus/features/ | 2026-10-17 | HTTP 404. | **non** |
 | S11 | https://sylius.com/wp-content/uploads/2021/06/Sylius-Features-Overview.pdf | 2026-10-17 | PDF de 2021, texte non extractible ; non utilisé. | **non** |
+| S12 | https://sylius.com/plus/, https://sylius.com/blog/sylius-plus-module-overview-b2b-suite/, https://docs.sylius.com/public | 2026-12-22 | Relecture pour US-349 : mêmes 11 modules qu'en S1 ; B2B Suite cite une « Import/Export Integration Layer » pour PIM ou ERP (importeurs et exportateurs sur mesure) ; « Audits and health checks » proposés comme **service** d'experts, pas comme logiciel ; serveur MCP de la boutique présenté hors Plus (S8). Rien sur la vérification SIREN/VIES, la facture électronique, l'analyse prédictive, un copilote d'achat ou le passeport produit. | oui |
 
 Conséquence : seule la documentation publique et marketing a pu être lue. « Non couvert » signifie « non documenté publiquement », pas « absent » (même réserve que `docs/plus-overlap.md` du plugin de parc d'équipements). La documentation technique de Plus (S9) reste à relire par l'utilisateur s'il y a accès.
 
-## 2. Inventaire et classement des 25 plugins
+## 2. Inventaire et classement des 33 plugins
 
 Classes : **concurrent** (une fonction de Plus décrite recoupe le plugin), **complémentaire** (le plugin prolonge un composant officiel ou voisin de Plus sans le recouper), **hors périmètre** (aucune fonction de Plus décrite ne recoupe), **à confirmer** (les pages ne tranchent pas ; traité comme « concurrent » pour le ton).
 
@@ -40,7 +41,7 @@ Classes : **concurrent** (une fonction de Plus décrite recoupe le plugin), **co
 | 8 | command-palette | Palette de commandes Ctrl+K dans l'admin | admin | aucun | hors périmètre | S1 |
 | 9 | company-accounts | Comptes d'entreprise : acheteurs, rôles, espace entreprise | admin, boutique | Organization Management | **concurrent** | S2 |
 | 10 | container-fill | Palettes et camions : règles de remplissage au paiement, jauge | admin, boutique | aucun | hors périmètre | S2 |
-| 11 | customer-asset-management | Parc d'équipements du client : modèles d'équipement, parc dans l'espace client, filtre « pièces compatibles » au catalogue (v0.1.0 publiée sur Packagist, installée dans la démo depuis le sprint 21) | « Mon matériel » (`/account/equipment`) et filtre sur la liste d'une catégorie (Claire) | verdict US-054 repris : non couvert, sous réserve de la doc technique | hors périmètre (**à confirmer**) ; promotion levée par Thibaut le 2026-10-22, aucun recoupement documenté | S2, S9 |
+| 11 | customer-asset-management | Parc d'équipements du client : modèles d'équipement, parc dans l'espace client, filtre « pièces compatibles » au catalogue (v0.1.0 publiée sur Packagist, installée dans la démo depuis le sprint 21) | « Mon matériel » (`/account/equipment`) et filtre sur la liste d'une catégorie (Claire) | verdict US-054 repris : non couvert, sous réserve de la doc technique | hors périmètre (doute levé par Thibaut le 2026-12-22 : S12 ne décrit aucun parc d'équipements) ; promotion levée par Thibaut le 2026-10-22 | S2, S9, S12 |
 | 12 | facturx | Factures Factur-X / ZUGFeRD sur le plugin de facturation officiel | admin (fichiers de facture) | s'appuie sur le plugin officiel ; Plus ne documente pas la facture électronique | complémentaire | S1 |
 | 13 | gpsr | Informations GPSR sur les fiches produit | admin, boutique | aucun | hors périmètre | S1 |
 | 14 | order-hold | Noyau partagé : commandes impayées retenues sans annulation | aucun | aucun | hors périmètre | S2 |
@@ -54,14 +55,24 @@ Classes : **concurrent** (une fonction de Plus décrite recoupe le plugin), **co
 | 22 | trade-credit | Paiement sur compte (net 30) avec plafond de crédit | admin, boutique | S2 ne mentionne pas de crédit | hors périmètre | S2 |
 | 23 | webhook-outbox | Webhooks sortants fiables (outbox, signatures, rejeu) | admin | couche d'import/export vers PIM/ERP (S2) : autre mécanisme | complémentaire | S2 |
 | 24 | withdrawal | Bouton de rétractation européen (directive 2023/2673) | boutique, admin | RMA (retours) ; le droit de rétractation n'est pas mentionné | **à confirmer** | S5 |
-| 25 | company-insights | Tableau de bord des achats d'une entreprise : dépenses sur 12 mois face à l'année précédente, classements des acheteurs, produits et catégories | boutique | Organization Management décrit un « historique » du compte maître (S2) sans tableau de bord des achats | hors périmètre (**à confirmer**) | S1, S2 |
+| 25 | company-insights | Tableau de bord des achats d'une entreprise : dépenses sur 12 mois face à l'année précédente, classements des acheteurs, produits et catégories | boutique | Organization Management décrit un « historique » du compte maître (S2) sans tableau de bord des achats | hors périmètre (doute levé par Thibaut le 2026-12-22 : S12 ne décrit aucun tableau de bord des achats) | S1, S2, S12 |
+| 26 | b2b-predictive-analytics | Prévision des réapprovisionnements par entreprise et référence (s'appuie sur company-accounts) | admin, boutique | aucun | hors périmètre | S12 |
+| 27 | b2b-sales-copilot | Assistant d'achat conversationnel dans l'espace client (adaptateur de rejeu) | boutique | serveur MCP de la boutique présenté hors Plus (S8, S12) | hors périmètre | S8, S12 |
+| 28 | company-verification | Contrôle SIREN/SIRET et TVA (VIES) avant validation d'un compte B2B (s'appuie sur company-accounts) | admin | aucune vérification décrite ; dépend de company-accounts, classé concurrent | hors périmètre (Thibaut, 2026-12-22 : publiable, comme company-insights et b2b-predictive-analytics) | S12 |
+| 29 | digital-product-passport | Modèle de données de durabilité (ESPR) et page passeport publique | admin, boutique | aucun | hors périmètre | S12 |
+| 30 | einvoice-pennylane | Envoi des factures Factur-X à Pennylane (adaptateur d'einvoice-transmission) | admin | aucune facture électronique décrite | hors périmètre | S12 |
+| 31 | einvoice-transmission | Port de transmission des factures Factur-X, journal des envois | admin | aucune facture électronique décrite | hors périmètre | S12 |
+| 32 | erp-flatfile | Échange de fichiers plats avec un ERP : export CSV des commandes | admin | « Import/Export Integration Layer » pour PIM ou ERP (B2B Suite) | **à confirmer**, traité comme concurrent (Thibaut, 2026-12-22 : non publié) | S2, S12 |
+| 33 | platform-health | Sondes de santé de la plateforme, page d'administration, tâches planifiées | admin | « Audits and health checks » : un service d'experts, pas un module | hors périmètre (Thibaut, 2026-12-22 : un logiciel de sondes n'est pas une prestation d'audit) | S12 |
 
-Totaux : concurrent 4 (1, 9, 17, 18), à confirmer 3 (16, 20, 24 ; traités comme concurrent), complémentaire 3 (5, 12, 23), hors périmètre 15 dont les lignes 11 et 25 restent « à confirmer » en attente de la documentation technique. Chaque classe cite au moins une source ci-dessus.
+Totaux : concurrent 4 (1, 9, 17, 18), à confirmer 3 (16, 20, 24 ; traités comme concurrent), complémentaire 3 (5, 12, 23), hors périmètre 15 dont les lignes 11 et 25 (doute levé le 2026-12-22). Chaque classe cite au moins une source ci-dessus.
+
+Lignes 26 à 33 ajoutées le 2026-12-22 (US-349, T-349-02) sur S12. Règle rappelée par Thibaut le 2026-12-22 : un plugin qui recoupe Sylius Plus n'est pas publié ; un recouvrement douteux (« à confirmer ») vaut recouvrement tant que Thibaut ne l'a pas levé.
 
 ### Questions ouvertes pour l'utilisateur
 
 1. **purchase-approval, tier-pricing, withdrawal** : les pages publiques ne tranchent pas (S2, S5). Traités comme « concurrent » pour le ton. Si vous avez accès à la documentation technique de Plus (S9), un coup d'œil lèverait le doute.
-2. **customer-asset-management** et **company-insights** (US-155, ajouté le 2026-10-21) : restent « non couvert, à confirmer » tant que S9 n'est pas relue. Pour company-insights, les pages publiques relues le 2026-10-17 (S1, S2) ne décrivent aucun tableau de bord ni reporting des achats ; ton neutre, aucune mention de Plus dans les textes publiés, aucune communication sur les canaux Sylius.
+2. **customer-asset-management** et **company-insights** : **tranché le 2026-12-22** par Thibaut, doute levé (S12 ne décrit ni parc d'équipements ni tableau de bord des achats), les deux restent publiés. Question d'origine : **customer-asset-management** et **company-insights** (US-155, ajouté le 2026-10-21) : restent « non couvert, à confirmer » tant que S9 n'est pas relue. Pour company-insights, les pages publiques relues le 2026-10-17 (S1, S2) ne décrivent aucun tableau de bord ni reporting des achats ; ton neutre, aucune mention de Plus dans les textes publiés, aucune communication sur les canaux Sylius.
 3. **Phrases existantes qui comparent** : six README publics contiennent déjà une comparaison que la charte interdit (voir section 5). Les corriger est hors du périmètre de ce sprint tant que vous ne l'avez pas décidé ; l'outil les signale en avertissement.
 
 ## 3. Critères d'image et plugins sans image
@@ -198,6 +209,24 @@ Chaque branche part de `origin/main` après `git fetch`, contient un commit (`do
 - **Avant l'ouverture des PR** : rien n'est poussé. Les captures (US-065, T-065-06) s'ajouteront sur ces mêmes branches.
 - **Dépôts écartés** : aucun. Quatre dépôts (`command-palette`, `gpsr`, `timeline`, `withdrawal`) contiennent des `.DS_Store` non suivis ; ils n'ont pas été touchés (le travail s'est fait dans un worktree séparé).
 - **À relire dans les PR** : les 6 dépôts de la section 5 (phrases retirées).
+
+## 7. Marketplace Sylius (US-349)
+
+Relevé du 2026-12-22 (T-349-01), en lecture seule : https://addons.sylius.com/en_US/vendors/tmonier (public) et le back-office vendeur (`/en_US/vendor/product-listings`), compte de Thibaut. **22 fiches publiées, toutes actives, gratuites, Sylius 2.2** ; aucun brouillon dans le back-office.
+
+| Situation | Plugins |
+|-----------|---------|
+| Publiés (22) | agentic-feeds, ai-catalog-copilot, audit-log, b2b-mcp, b2b-predictive-analytics, b2b-sales-copilot, bulk-actions, channel-access, command-palette, company-insights (« B2B Purchasing Dashboard »), container-fill (« Pallet & Truckload Builder »), customer-asset-management (« Customer Equipment & Compatible Parts »), digital-product-passport, einvoice-transmission, facturx, gpsr, order-hold, punchout-cxml, registration-approval, timeline, trade-credit, webhook-outbox |
+| Non publiés, exclus : concurrent (4) | admin-order-creation, company-accounts, quick-order, quote-request |
+| Non publiés, exclus : à confirmer (3) | purchase-approval, tier-pricing, withdrawal |
+| Non publiés, exclus : à confirmer, décision du 2026-12-22 (1) | erp-flatfile (ligne 32) |
+| Non publiés, à publier après GO sur les textes (3) | company-verification, einvoice-pennylane, platform-health (lignes 28, 30, 33) |
+
+Fiches en retard : seule la fiche facturx affiche une version (« Latest version v1.3.0 »), à jour face à Packagist (v1.3.0). Les autres fiches n'affichent pas de version : rien à comparer. **Reste ouvert** : les descriptions des 19 fiches non ouvertes n'ont pas été relues face aux README ; à faire avant de clore US-349 (avec la vérification en ligne de T-349-04).
+
+**Dépôt du 2026-12-22 (T-349-04)**, après le GO de Thibaut sur `docs/marketplace-fiches.md` : Company Verification (SIREN/SIRET & VIES) (fiche 602), E-Invoice Pennylane (603) et Platform Health (604) créées dans le back-office, actives, logo `spec_mesa_transparancy.png` comme les 22 autres, Sylius 2.2 et 2.3. Les aperçus de brouillon rendent les cinq rubriques et les captures. Les pages publiques répondaient encore 404 le 2026-12-22 et la page vendeur comptait toujours 22 plugins : les fiches attendent leur mise en ligne côté Marketplace. **Vérification en ligne à refaire** avant de clore US-349.
+
+Gabarit d'une fiche (relevé sur facturx, agentic-feeds, gpsr) : titre, image produit, description courte, « The problem », « Features », « Installation » (`composer require tmonier/…`), « Compatibility », « Languages », « Categories / tags », lien « Access the Demo » vers la page des plugins de la démo, lien « Read the Documentation » vers le dépôt GitHub, licence MIT.
 
 ## Intégrations et état (US-108, sprint 20)
 
