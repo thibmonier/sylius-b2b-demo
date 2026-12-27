@@ -54,7 +54,7 @@ COPY . .
 RUN composer dump-autoload --classmap-authoritative --no-dev
 
 # Node LTS only: from Node 26 on, the slim image no longer ships yarn, hence the guard below.
-FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS assets
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS assets
 WORKDIR /app
 COPY --from=vendor /app/vendor vendor
 COPY package.json yarn.lock webpack.config.mjs .babelrc ./
