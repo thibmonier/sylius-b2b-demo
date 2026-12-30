@@ -83,7 +83,7 @@ final class ComposerPolicyTest extends TestCase
 
         self::assertNotEmpty($image);
         self::assertNotEmpty($ci[1]);
-        self::assertSame(array_fill(0, \count($ci[1]), $image[1] ?? ''), $ci[1]);
+        self::assertSame(array_fill(0, \count($ci[1]), $image[1]), $ci[1]);
     }
 
     public function testNoDevelopmentBranchReachesProductionUnlessFrozenWithItsReason(): void

@@ -2,7 +2,7 @@
 # Demo image (ADR-0002): FrankenPHP (Caddy) serves the shop, supercronic runs the scheduled tasks.
 
 # Base images are pinned by digest (US-081); Dependabot proposes the updates (tag and digest move together).
-ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:0d25e435c535135cce6883283f5801e68dff1909eec74957d6614a01aa0af14f
+ARG PHP_IMAGE=dunglas/frankenphp:1-php8.6-bookworm@sha256:449b44f1ac0c9749c1a886395b789f50cd24193581e317c8b087b7cd659045bf
 
 FROM ${PHP_IMAGE} AS base
 ARG TARGETARCH
@@ -22,7 +22,7 @@ RUN install-php-extensions intl gd zip exif pdo_mysql opcache mbstring bcmath \
  && apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl fontconfig libjpeg62-turbo libxrender1 libxext6 xfonts-75dpi xfonts-base \
  # linux-libc-dev and libbrotli1 brought CRITICAL CVEs through older base images (CVE-2026-98621, CVE-2026-99362,
- # CVE-2026-139281, CVE-2026-145924, CVE-2026-146213, CVE-2026-111497). The base image of 2026-12-17 (FrankenPHP 1.14.2)
+ # CVE-2026-139281, CVE-2026-145924, CVE-2026-146213, CVE-2026-111497). The base image of 2026-12-24 (FrankenPHP 1.14.3)
  # already ships the fixed 6.1.195-1 and 1.0.9-2+deb12u1; the upgrade stays for the next Debian fix that lands before
  # a new base image (bump APT_SECURITY_REFRESH above for it).
  && apt-get install -y --no-install-recommends --only-upgrade linux-libc-dev libbrotli1 \
@@ -54,7 +54,7 @@ COPY . .
 RUN composer dump-autoload --classmap-authoritative --no-dev
 
 # Node LTS only: from Node 26 on, the slim image no longer ships yarn, hence the guard below.
-FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS assets
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS assets
 WORKDIR /app
 COPY --from=vendor /app/vendor vendor
 COPY package.json yarn.lock webpack.config.mjs .babelrc ./
