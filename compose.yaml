@@ -36,7 +36,7 @@ services:
                 condition: service_started
 
     mysql:
-        image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+        image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
         environment:
             MYSQL_ALLOW_EMPTY_PASSWORD: "yes"  # local only, never published
             MYSQL_DATABASE: sylius_b2b_demo
@@ -51,7 +51,7 @@ services:
             - "127.0.0.1:${MYSQL_PORT:-3340}:3306"
 
     mailpit:
-        image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+        image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
         ports:
             - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
             - "127.0.0.1:${MAILPIT_SMTP_PORT:-1026}:1025"
