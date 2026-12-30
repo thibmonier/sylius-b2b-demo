@@ -73,7 +73,7 @@
     "require-dev": {
         "nyholm/psr7": "^1.8.3",
         "phpstan/extension-installer": "^1.4.4",
-        "phpstan/phpstan": "2.4.0",
+        "phpstan/phpstan": "2.4.1",
         "phpstan/phpstan-doctrine": "^2.1.10",
         "phpstan/phpstan-webmozart-assert": "^2.0.1",
         "phpunit/phpcov": "^13.3.2",
