@@ -63,7 +63,7 @@ final class LiveAdminScreensTest extends DemoAdminWebTestCase
         self::assertStringContainsString($number, (string) $client->getResponse()->getContent());
     }
 
-    public function testTheQuoteRequestsAreNumberedWithTheCurrentYear(): void
+    public function testEveryQuoteRequestIsListedWithItsNumber(): void
     {
         $client = $this->sophieClient();
 
@@ -71,8 +71,11 @@ final class LiveAdminScreensTest extends DemoAdminWebTestCase
 
         self::assertResponseIsSuccessful();
         $content = (string) $client->getResponse()->getContent();
-        foreach (['001', '002', '003'] as $sequence) {
-            self::assertStringContainsString(sprintf('Q-%s-%s', date('Y'), $sequence), $content);
+        // The numbers carry the year of their date, which early January can be the previous one.
+        $numbers = $this->db()->fetchFirstColumn('SELECT number FROM tmonier_quote_request');
+        self::assertGreaterThanOrEqual(3, \count($numbers));
+        foreach ($numbers as $number) {
+            self::assertStringContainsString(is_scalar($number) ? (string) $number : '', $content);
         }
     }
 }
