@@ -96,7 +96,7 @@ final class LiveDemoDataSmokeTest extends WebTestCase
         );
 
         self::assertGreaterThanOrEqual(3, count($quotes));
-        self::assertSame([], (new QuoteNumberingCheck())->violations($quotes, new \DateTimeImmutable()));
+        self::assertSame([], (new QuoteNumberingCheck())->violations($quotes));
     }
 
     public function testTheCreditAccountOfAcmeShowsOpenItemsAndAnOverdueOne(): void

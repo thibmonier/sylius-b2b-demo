@@ -9,8 +9,6 @@ use PHPUnit\Framework\TestCase;
 
 final class QuoteNumberingCheckTest extends TestCase
 {
-    private const TODAY = '2026-10-18 09:00:00';
-
     public function testCoherentNumbersAreAccepted(): void
     {
         $quotes = [
@@ -63,6 +61,6 @@ final class QuoteNumberingCheckTest extends TestCase
      */
     private function check(array $quotes): array
     {
-        return (new QuoteNumberingCheck())->violations($quotes, new \DateTimeImmutable(self::TODAY));
+        return (new QuoteNumberingCheck())->violations($quotes);
     }
 }
