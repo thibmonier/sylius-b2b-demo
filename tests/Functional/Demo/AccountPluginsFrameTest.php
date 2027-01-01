@@ -12,6 +12,7 @@ use Sylius\Component\Core\Model\CustomerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
+use Tmonier\SyliusQuoteRequestPlugin\Entity\QuoteRequestInterface;
 
 /**
  * US-203: the pages of the quote, trade-credit and MCP plugins take the frame of "My account" on the B2B channel (menu of the
@@ -30,11 +31,14 @@ final class AccountPluginsFrameTest extends WebTestCase
 
     private const LEA = 'lea@demo.example';
 
+    /** Replaced by the number of the quote of Claire: it carries the year of its date (US-097). */
+    private const QUOTE_OF_CLAIRE = '{quote-of-claire}';
+
     /** @return iterable<string, array{string, string, string, string}> account, path, entry of the menu that is active, data-test of the plugin */
     public static function pages(): iterable
     {
         yield 'devis, liste' => [self::CLAIRE, '/fr_FR/account/quotes', 'tmonier_quote_requests', 'data-test-tmonier-quotes'];
-        yield 'devis, détail' => [self::CLAIRE, '/fr_FR/account/quotes/Q-2026-001', '', 'data-test-tmonier-quote'];
+        yield 'devis, détail' => [self::CLAIRE, '/fr_FR/account/quotes/' . self::QUOTE_OF_CLAIRE, '', 'data-test-tmonier-quote'];
         yield 'assistants IA' => [self::ISABELLE, '/fr_FR/account/ai-assistants', 'tmonier_b2b_mcp', 'data-test-tmonier-b2b-mcp-no-connection'];
     }
 
@@ -68,7 +72,8 @@ final class AccountPluginsFrameTest extends WebTestCase
 
         self::assertCount(1, $page->filter('[data-test-tmonier-quotes]'));
         self::assertGreaterThanOrEqual(1, $page->filter('[data-test-tmonier-quote-row]')->count());
-        self::assertCount(1, $page->filter('[data-test-tmonier-quote-row="Q-2026-001"] a[href$="/account/quotes/Q-2026-001"]'));
+        $number = $this->quoteNumberOf(self::CLAIRE);
+        self::assertCount(1, $page->filter('[data-test-tmonier-quote-row="' . $number . '"] a[href$="/account/quotes/' . $number . '"]'));
     }
 
     public function testTheTableOfQuotesScrollsInsideItsOwnRegion(): void
@@ -221,11 +226,21 @@ final class AccountPluginsFrameTest extends WebTestCase
         $this->login($client, $email);
         $client->request('GET', '/demo/channel/' . $channel);
 
-        $page = $client->request('GET', $path);
+        $page = $client->request('GET', str_replace(self::QUOTE_OF_CLAIRE, $this->quoteNumberOf(self::CLAIRE), $path));
 
         self::assertResponseIsSuccessful();
 
         return $page;
+    }
+
+    private function quoteNumberOf(string $email): string
+    {
+        $em = self::getContainer()->get('doctrine.orm.entity_manager');
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $quote = $em->getRepository(QuoteRequestInterface::class)->findOneBy(['email' => $email]);
+        self::assertInstanceOf(QuoteRequestInterface::class, $quote, 'the demo quote of ' . $email);
+
+        return (string) $quote->getNumber();
     }
 
     /** Registers an assistant the way Claude does, then builds the query of its authorization request. */

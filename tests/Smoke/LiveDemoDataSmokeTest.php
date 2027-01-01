@@ -77,9 +77,9 @@ final class LiveDemoDataSmokeTest extends WebTestCase
 
         $client->request('GET', '/fr_FR/account/quotes');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString(sprintf('Q-%s-001', date('Y')), (string) $client->getResponse()->getContent());
-
-        $quote = $this->quote(sprintf('Q-%s-001', date('Y')));
+        $quote = $this->entityManager()->getRepository(QuoteRequestInterface::class)->findOneBy(['email' => 'claire@acme.example']);
+        self::assertInstanceOf(QuoteRequestInterface::class, $quote, 'The demo quote of Claire must exist.');
+        self::assertStringContainsString((string) $quote->getNumber(), (string) $client->getResponse()->getContent());
         self::assertSame('proposed', $quote->getStatus());
         self::assertGreaterThanOrEqual(4, $quote->getMessages()->count(), 'A negotiation: request, proposal, counter-proposal and answer.');
         $authors = array_unique(array_map(static fn ($message): string => $message->getAuthorType(), $quote->getMessages()->toArray()));
@@ -96,7 +96,7 @@ final class LiveDemoDataSmokeTest extends WebTestCase
         );
 
         self::assertGreaterThanOrEqual(3, count($quotes));
-        self::assertSame([], (new QuoteNumberingCheck())->violations($quotes, new \DateTimeImmutable()));
+        self::assertSame([], (new QuoteNumberingCheck())->violations($quotes));
     }
 
     public function testTheCreditAccountOfAcmeShowsOpenItemsAndAnOverdueOne(): void
@@ -233,14 +233,6 @@ final class LiveDemoDataSmokeTest extends WebTestCase
         )->setParameter('email', $email)->setParameter('state', OrderInterface::STATE_CART)->getResult();
 
         return $carts;
-    }
-
-    private function quote(string $number): QuoteRequestInterface
-    {
-        $quote = $this->entityManager()->getRepository(QuoteRequestInterface::class)->findOneBy(['number' => $number]);
-        self::assertInstanceOf(QuoteRequestInterface::class, $quote, $number . ' must exist.');
-
-        return $quote;
     }
 
     private function creditAccount(string $companyCode): TradeCreditAccountInterface
